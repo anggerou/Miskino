@@ -1,0 +1,1399 @@
+[
+  {
+    "id": "node_14770503965287470190",
+    "screenName": "projects/10563697904196338231/screens/node_14770503965287470190",
+    "title": "Onboarding",
+    "group": "Onboarding",
+    "feature": "3-slide product introduction carousel",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_14770503965287470190.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Brand header (wallet icon + Savvr)",
+      "Skip pill button",
+      "Embedded illustration (3 slides)",
+      "Pagination dot bar",
+      "Primary pill CTA (Continue / Get started)"
+    ],
+    "states": [
+      "Slide 1: Log any expense in under 5 seconds",
+      "Slide 2: Know what is left at a glance",
+      "Slide 3: Calm habits that stick"
+    ],
+    "interactions": [
+      "Skip onboarding",
+      "Tap dot to jump slide",
+      "Continue advances slide",
+      "Get started exits onboarding"
+    ],
+    "dataShown": "Static onboarding copy and 3 embedded base64 illustrations.",
+    "notes": "All 3 slides live inside one interactive HTML screen (data-slide=0..2). First-run setup screen (currency + optional starting balance) from brief is NOT designed in Stitch."
+  },
+  {
+    "id": "node_1449588037623973905",
+    "screenName": "projects/10563697904196338231/screens/node_1449588037623973905",
+    "title": "Home Dashboard",
+    "group": "Core Tabs",
+    "feature": "Home overview with balance card, weekly chart, and recent transactions",
+    "width": 390,
+    "height": 985,
+    "htmlFile": "screens/node_1449588037623973905.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Greeting header + Insights icon button",
+      "Black hero balance card",
+      "Income/Expense split tiles",
+      "Weekly spending bar chart (Mon–Sun)",
+      "Recent transactions list",
+      "Floating bottom tab bar with central + add button"
+    ],
+    "states": [
+      "Default populated dashboard"
+    ],
+    "interactions": [
+      "Open Insights (header pie icon or card link)",
+      "See all -> History",
+      "Tap transaction row -> Detail",
+      "Tap + add -> Add Transaction",
+      "Switch bottom tabs (Home, History, Budget, Profile)"
+    ],
+    "dataShown": "Friday, 18 Dec; Good morning, Rina; Rp 4.850.000 balance; +Rp 8.500.000 income; -Rp 3.650.000 expense; Rp 845.000 this week; 3 recent transactions.",
+    "notes": "Canvas height is 985px (scrollable past 844px). Weekly bar chart uses CSS div bars (no SVG)."
+  },
+  {
+    "id": "node_1319005119233293288",
+    "screenName": "projects/10563697904196338231/screens/node_1319005119233293288",
+    "title": "Transactions History",
+    "group": "Core Tabs",
+    "feature": "Day-grouped transaction ledger with search and filter chips",
+    "width": 390,
+    "height": 970,
+    "htmlFile": "screens/node_1319005119233293288.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Page title + search icon button",
+      "Horizontal filter chips (All, Income, Expense, Receipts)",
+      "Day-grouped section headers with daily net",
+      "Transaction rows with receipt icon & Split badge",
+      "Floating bottom tab bar"
+    ],
+    "states": [
+      "All filter active",
+      "Receipt indicator badge",
+      "Split indicator badge"
+    ],
+    "interactions": [
+      "Toggle search",
+      "Filter by All / Income / Expense / Receipts",
+      "Tap transaction -> Detail (Receipt or Split)"
+    ],
+    "dataShown": "Grouped under Today (-Rp 144.500), Yesterday (+Rp 8.122.000), and 16 Dec (-Rp 284.000). Includes Indomaret (receipt), Sate Senayan (Split, Your share), GoRide, Monthly salary, Kopi Kenangan, PLN electricity, Uniqlo.",
+    "notes": "Canvas height is 970px. Empty/no-search-results state is not designed in Stitch."
+  },
+  {
+    "id": "node_6805327927297570075",
+    "screenName": "projects/10563697904196338231/screens/node_6805327927297570075",
+    "title": "Budget",
+    "group": "Core Tabs",
+    "feature": "Monthly budget overview and per-category progress bars",
+    "width": 390,
+    "height": 1074,
+    "htmlFile": "screens/node_6805327927297570075.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Header + Insights pill button",
+      "Overall monthly budget summary card with pill progress bar",
+      "Category budget cards with plain-language remaining copy",
+      "Floating bottom tab bar"
+    ],
+    "states": [
+      "Within budget (73% used)"
+    ],
+    "interactions": [
+      "Open Insights",
+      "Edit budget (not visually shown — no edit button in card)",
+      "Switch bottom tabs"
+    ],
+    "dataShown": "December 2026; Left to spend Rp 1.350.000 (Rp 3.650.000 spent of Rp 5.000.000); Food & dining, Transport, Shopping, Bills & utilities.",
+    "notes": "Canvas height is 1074px. Over-budget / warning state and budget edit sheet are not designed in Stitch."
+  },
+  {
+    "id": "node_6986413962896542312",
+    "screenName": "projects/10563697904196338231/screens/node_6986413962896542312",
+    "title": "Insights",
+    "group": "Core Tabs",
+    "feature": "Category spending donut chart and month-to-month comparison",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_6986413962896542312.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back button + header + month chip (Dec)",
+      "SVG donut chart (r=46, stroke-width=16) with center total",
+      "Category percentage legend",
+      "Month comparison horizontal bar card",
+      "Floating bottom tab bar"
+    ],
+    "states": [
+      "Spending less (-12% vs November)"
+    ],
+    "interactions": [
+      "Back navigation",
+      "Switch month chip",
+      "Switch bottom tabs"
+    ],
+    "dataShown": "Total spent Rp 3.650.000; Bills 36% (#0A0A0A), Food 34% (#C6FF3D), Shopping 19% (#52525B), Transport 11% (#A1A1AA); December Rp 3.650.000 vs November Rp 4.150.000 (12% less).",
+    "notes": "Reached from Home or Budget Insights trigger; also keeps bottom tab bar visible."
+  },
+  {
+    "id": "node_9200243943905157594",
+    "screenName": "projects/10563697904196338231/screens/node_9200243943905157594",
+    "title": "Settings & Profile",
+    "group": "Core Tabs",
+    "feature": "User profile and iOS-style grouped preferences list",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_9200243943905157594.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Initials avatar + name + email",
+      "Grouped Preferences list (Currency, Daily reminder toggle, Dark mode toggle)",
+      "Grouped Your data list (Export data, Replay intro)",
+      "Floating bottom tab bar"
+    ],
+    "states": [
+      "Default light mode with toggle switches"
+    ],
+    "interactions": [
+      "Pick currency",
+      "Toggle daily reminder",
+      "Toggle dark mode",
+      "Export data",
+      "Replay onboarding intro"
+    ],
+    "dataShown": "Rina Putri (rina.putri@email.com), Currency IDR (Rp).",
+    "notes": "Missing entries requested in brief: Money owed shortcut, Import data, Clear all data with confirmation, Load sample data."
+  },
+  {
+    "id": "node_6594792054612465694",
+    "screenName": "projects/10563697904196338231/screens/node_6594792054612465694",
+    "title": "Add Transaction",
+    "group": "Add — Tap",
+    "feature": "Legacy/simplified bottom-sheet tap entry screen (duplicate)",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_6594792054612465694.html",
+    "hasStitchScreenshot": false,
+    "status": "Unclear",
+    "components": [
+      "Dimmed home header behind sheet",
+      "Bottom sheet handle",
+      "Expense/Income segmented control",
+      "Close button",
+      "Amount display (-Rp 45.000)",
+      "5 circular category chips",
+      "Note & Date pills",
+      "Numeric keypad (1-9, 000, 0, backspace)",
+      "Save pill CTA"
+    ],
+    "states": [
+      "Expense mode"
+    ],
+    "interactions": [
+      "Switch Expense/Income",
+      "Pick category",
+      "Tap keypad",
+      "Add note/date",
+      "Save",
+      "Close"
+    ],
+    "dataShown": "Good morning, Rina; Rp 4.850.000; -Rp 45.000; Food, Transport, Shopping, Bills, Health.",
+    "notes": "CONFLICT: Appears to be an earlier iteration superseded by 'Add Transaction — Tap (Expense)' (node_11356169201568962754), which adds Tap | Voice | Scan tabs, 3x3 paginated grid, + new category, and camera shortcut."
+  },
+  {
+    "id": "node_11356169201568962754",
+    "screenName": "projects/10563697904196338231/screens/node_11356169201568962754",
+    "title": "Add Transaction — Tap (Expense)",
+    "group": "Add — Tap",
+    "feature": "Full tap entry mode for expenses with Tap/Voice/Scan switcher and 3x3 paginated category grid",
+    "width": 390,
+    "height": 916,
+    "htmlFile": "screens/node_11356169201568962754.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Close + header",
+      "3-mode segmented control (Tap | Voice | Scan)",
+      "Expense/Income pill toggle",
+      "Large amount display (-Rp 25.000)",
+      "3x3 round category grid (page 1: 9 items, page 2: 5 items + '+ new')",
+      "Pagination dots",
+      "Numeric keypad (1-9, 000, 0, backspace)",
+      "Note, Camera shortcut, Date pills",
+      "Primary Save button"
+    ],
+    "states": [
+      "Expense selected",
+      "Food selected with checkmark badge",
+      "Page 1/2 category grid"
+    ],
+    "interactions": [
+      "Switch Tap/Voice/Scan",
+      "Switch Expense/Income",
+      "Swipe/toggle category grid pages",
+      "Tap '+ new' to add custom category",
+      "Tap camera icon -> Scan",
+      "Type on numpad",
+      "Save"
+    ],
+    "dataShown": "Expense -Rp 25.000. Page 1: Food, Transport, Shopping, Bills, Health, Fun, Education, Family, Other. Page 2: Coffee, Groceries, Travel, Gifts, Pets, + new.",
+    "notes": "Canonical reference for Add Transaction Tap (Expense). Canvas height is 916px. '+ new' custom category modal is not designed in Stitch."
+  },
+  {
+    "id": "node_14633015634474280771",
+    "screenName": "projects/10563697904196338231/screens/node_14633015634474280771",
+    "title": "Add Transaction — Tap (Income)",
+    "group": "Add — Tap",
+    "feature": "Tap entry mode switched to Income categories",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_14633015634474280771.html",
+    "hasStitchScreenshot": false,
+    "status": "Unclear",
+    "components": [
+      "Close + header",
+      "Segmented control (Tap | Voice — missing Scan!)",
+      "Expense/Income pill toggle",
+      "Green income amount display (+Rp 1.250.000)",
+      "6 circular income categories",
+      "Numeric keypad",
+      "Note & Date pills",
+      "Save button"
+    ],
+    "states": [
+      "Income selected",
+      "Salary selected with checkmark badge"
+    ],
+    "interactions": [
+      "Switch mode",
+      "Switch Expense/Income",
+      "Pick income category",
+      "Type amount",
+      "Save"
+    ],
+    "dataShown": "+Rp 1.250.000; Categories: Salary, Bonus, Business, Gift, Investment, Other.",
+    "notes": "CONFLICT: Mode segmented control omits 'Scan' tab (shows only 'Tap | Voice'), unlike Tap (Expense) and Scan camera screens which show all 3 tabs."
+  },
+  {
+    "id": "node_14935062720107495523",
+    "screenName": "projects/10563697904196338231/screens/node_14935062720107495523",
+    "title": "Add Transaction — Saved",
+    "group": "Add — Tap",
+    "feature": "Confirmation state after saving a tap or voice transaction",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_14935062720107495523.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Large neon green check circle",
+      "Headline + helper copy",
+      "Summary transaction card",
+      "Done primary pill",
+      "Add another secondary pill"
+    ],
+    "states": [
+      "Success state"
+    ],
+    "interactions": [
+      "Done -> Home/previous tab",
+      "Add another -> Add Transaction"
+    ],
+    "dataShown": "Added to your records; Your balance and monthly budget are updated; Food · Today · -Rp 35.000.",
+    "notes": "Clean, complete success screen."
+  },
+  {
+    "id": "node_9940872606488885040",
+    "screenName": "projects/10563697904196338231/screens/node_9940872606488885040",
+    "title": "Add Transaction — Voice (Idle)",
+    "group": "Add — Voice",
+    "feature": "Voice logging idle state before recording",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_9940872606488885040.html",
+    "hasStitchScreenshot": false,
+    "status": "Unclear",
+    "components": [
+      "Close + header",
+      "Segmented control (Tap | Voice — missing Scan!)",
+      "Prompt headline + example hint",
+      "Large 120px circular mic button",
+      "'Tap to speak' label",
+      "'Prefer typing? Switch to tap' link"
+    ],
+    "states": [
+      "Idle / ready to record"
+    ],
+    "interactions": [
+      "Tap mic -> Listening",
+      "Switch to tap"
+    ],
+    "dataShown": "Example prompt: 'lunch 35 thousand at the warung'.",
+    "notes": "CONFLICT: Missing 'Scan' tab in segmented control. Also missing language switcher (id-ID / en-US) and unsupported-browser fallback requested in brief."
+  },
+  {
+    "id": "node_15679438117573746242",
+    "screenName": "projects/10563697904196338231/screens/node_15679438117573746242",
+    "title": "Add Transaction — Voice (Listening)",
+    "group": "Add — Voice",
+    "feature": "Active voice recording state with live transcript",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_15679438117573746242.html",
+    "hasStitchScreenshot": false,
+    "status": "Unclear",
+    "components": [
+      "Close + header",
+      "Segmented control (Tap | Voice — missing Scan!)",
+      "Listening... status label",
+      "120px pulsing mic button",
+      "Live transcript readout",
+      "'Done speaking' primary pill",
+      "'Switch to tap' link"
+    ],
+    "states": [
+      "Listening / capturing speech"
+    ],
+    "interactions": [
+      "Tap 'Done speaking' -> Parse & show confirmation",
+      "Switch to tap"
+    ],
+    "dataShown": "Live transcript: 'Lunch 35 thousand at the warung'.",
+    "notes": "CONFLICT: Missing 'Scan' tab. Processing state and animated waveform bar design are mentioned in brief (check HTML: pulsing ring present, waveform bars minimal/absent)."
+  },
+  {
+    "id": "node_5913051229281994893",
+    "screenName": "projects/10563697904196338231/screens/node_5913051229281994893",
+    "title": "Add Transaction — Voice (1 Item)",
+    "group": "Add — Voice",
+    "feature": "Editable confirmation card for a single parsed voice transaction",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_5913051229281994893.html",
+    "hasStitchScreenshot": false,
+    "status": "Unclear",
+    "components": [
+      "Close + 'Review note' header",
+      "Segmented control (Tap | Voice — missing Scan!)",
+      "Category & type card with checkmark",
+      "Editable rows (Amount, Note, Date) with edit icons",
+      "'Looks good, save' CTA",
+      "'Record again' secondary button"
+    ],
+    "states": [
+      "Single item parsed review"
+    ],
+    "interactions": [
+      "Edit category, amount, note, or date",
+      "Looks good, save -> Saved",
+      "Record again -> Idle",
+      "Switch to tap"
+    ],
+    "dataShown": "Food · Expense · Rp 35.000 · Lunch at the warung · Today.",
+    "notes": "CONFLICT: Missing 'Scan' tab in segmented control."
+  },
+  {
+    "id": "node_1474946684235474576",
+    "screenName": "projects/10563697904196338231/screens/node_1474946684235474576",
+    "title": "Add Transaction — Voice (Multiple)",
+    "group": "Add — Voice",
+    "feature": "Confirmation list for multiple transactions parsed from one voice note",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_1474946684235474576.html",
+    "hasStitchScreenshot": false,
+    "status": "Unclear",
+    "components": [
+      "Close + '3 items found' header",
+      "Segmented control (Tap | Voice — missing Scan!)",
+      "Stacked transaction preview cards with remove (close) & Edit actions",
+      "'Looks good, save all' CTA",
+      "'Record again' secondary button"
+    ],
+    "states": [
+      "Multiple items parsed review"
+    ],
+    "interactions": [
+      "Remove individual item",
+      "Edit individual item",
+      "Save all",
+      "Record again",
+      "Switch to tap"
+    ],
+    "dataShown": "Lunch at the warung (-Rp 35.000), GoRide to office (-Rp 22.000), Kopi Kenangan (-Rp 28.000).",
+    "notes": "CONFLICT: Missing 'Scan' tab in segmented control."
+  },
+  {
+    "id": "node_13453009142388281532",
+    "screenName": "projects/10563697904196338231/screens/node_13453009142388281532",
+    "title": "Scan — Camera (Searching)",
+    "group": "Add — Scan",
+    "feature": "Live camera viewfinder while looking for a receipt",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_13453009142388281532.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Dark camera shell",
+      "Close + Tap | Voice | Scan pill switcher + Flash toggle",
+      "380px receipt frame with corner brackets",
+      "Warning/hint chips ('Move closer', 'Too dark, turn on flash')",
+      "Empty detection guidance banner",
+      "Bottom controls: Photos gallery button, Shutter button, Long receipt toggle"
+    ],
+    "states": [
+      "Searching / no receipt in frame"
+    ],
+    "interactions": [
+      "Toggle flash",
+      "Pick from Photos gallery",
+      "Toggle Long receipt mode",
+      "Capture shutter",
+      "Switch mode"
+    ],
+    "dataShown": "Copy: 'Hmm, we cant see a receipt. Try placing it on a flat surface' (missing apostrophe).",
+    "notes": "Camera permission-denied error screen is not designed in Stitch."
+  },
+  {
+    "id": "node_461828081653016761",
+    "screenName": "projects/10563697904196338231/screens/node_461828081653016761",
+    "title": "Scan — Camera (Detected)",
+    "group": "Add — Scan",
+    "feature": "Camera viewfinder after receipt is framed and ready to capture",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_461828081653016761.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Dark camera shell",
+      "Tap | Voice | Scan switcher + Flash toggle",
+      "Highlighted receipt preview frame with embedded photo",
+      "Green 'Looks good' confirmation chip",
+      "Bottom controls: Photos, Shutter, Long receipt"
+    ],
+    "states": [
+      "Receipt detected / auto-capturing"
+    ],
+    "interactions": [
+      "Hold steady auto-capture -> Photo Review",
+      "Manual shutter",
+      "Switch mode"
+    ],
+    "dataShown": "Embedded sample receipt photo inside viewfinder.",
+    "notes": "Cleanly pairs with Camera (Searching)."
+  },
+  {
+    "id": "node_11529393319611635941",
+    "screenName": "projects/10563697904196338231/screens/node_11529393319611635941",
+    "title": "Scan — Photo Review",
+    "group": "Add — Scan",
+    "feature": "Preview captured receipt photo before running OCR",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_11529393319611635941.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back button + 'Check photo' header",
+      "420px rounded receipt photo preview",
+      "Guidance text",
+      "'Retake' secondary pill",
+      "'Use photo' primary pill"
+    ],
+    "states": [
+      "Photo captured, awaiting confirmation"
+    ],
+    "interactions": [
+      "Retake -> Camera",
+      "Use photo -> Processing"
+    ],
+    "dataShown": "Embedded receipt photo.",
+    "notes": "Clear, unambiguous step."
+  },
+  {
+    "id": "node_7534604644307059273",
+    "screenName": "projects/10563697904196338231/screens/node_7534604644307059273",
+    "title": "Scan — Processing",
+    "group": "Add — Scan",
+    "feature": "On-device OCR loading state with scanning line over receipt photo",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_7534604644307059273.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Close + 'Almost done' header",
+      "360px photo card with neon green scanning line",
+      "Status copy ('Reading your receipt...')",
+      "Demo preview links ('View result', 'Preview error')"
+    ],
+    "states": [
+      "OCR processing"
+    ],
+    "interactions": [
+      "Auto-advances to Scan — Result or Scan — Unreadable Error"
+    ],
+    "dataShown": "Embedded receipt photo with scan overlay.",
+    "notes": "'View result' and 'Preview error' buttons are Stitch prototype helpers — do NOT include in production UI."
+  },
+  {
+    "id": "node_12257130926948835587",
+    "screenName": "projects/10563697904196338231/screens/node_12257130926948835587",
+    "title": "Scan — Result",
+    "group": "Add — Scan",
+    "feature": "OCR result review sheet with uncertain field warning pill and split bill trigger",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_12257130926948835587.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Top receipt preview + batch badge ('2 receipts added')",
+      "Bottom confirmation sheet",
+      "Total Rp 87.500 (editable)",
+      "Merchant row with soft yellow 'Please check' warning pill",
+      "Date row (editable)",
+      "Suggested category card with 'Change'",
+      "Expandable 'Items (5)' row -> Scan Split Items",
+      "'Save' primary CTA",
+      "'Split this bill' button -> Split Step 1",
+      "'Scan another receipt' link"
+    ],
+    "states": [
+      "Parsed with uncertain field warning ('Please check' on #FEF3C7)"
+    ],
+    "interactions": [
+      "Tap photo to enlarge",
+      "Edit total/merchant/date/category",
+      "Expand items -> Split into categories",
+      "Save -> Scan Saved",
+      "Split this bill -> Split Step 1",
+      "Scan another receipt -> Camera"
+    ],
+    "dataShown": "Indomaret; Rp 87.500; Today; Food; 5 items.",
+    "notes": "Shows '2 receipts added' batch badge. Clarify whether multi-receipt queue scanning is required for v1."
+  },
+  {
+    "id": "node_5976080247694234176",
+    "screenName": "projects/10563697904196338231/screens/node_5976080247694234176",
+    "title": "Scan — Split Items",
+    "group": "Add — Scan",
+    "feature": "Assign per-item categories within a single receipt (not bill-splitting with friends)",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_5976080247694234176.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back + 'Items (5)' header with total",
+      "Item list cards with category dropdown chip per line item",
+      "'Save 5 items' primary CTA"
+    ],
+    "states": [
+      "Multi-category receipt breakdown"
+    ],
+    "interactions": [
+      "Change category per line item",
+      "Save 5 items"
+    ],
+    "dataShown": "Indomie Goreng x3 (Food, Rp 10.500), Ultra Milk 1L (Food, Rp 21.000), Tolak Angin Box (Health, Rp 24.500), Tissue Paseo (Shopping, Rp 16.500), Aqua 1.5L x2 (Food, Rp 15.000). Total Rp 87.500.",
+    "notes": "Note naming overlap: this splits one receipt into *categories*, separate from the 4-step *Split bill* across friends."
+  },
+  {
+    "id": "node_2363648265890079522",
+    "screenName": "projects/10563697904196338231/screens/node_2363648265890079522",
+    "title": "Scan — Unreadable Error",
+    "group": "Add — Scan",
+    "feature": "Error state when OCR cannot read the receipt photo clearly",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_2363648265890079522.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Close + 'Scan receipt' header",
+      "Attached receipt thumbnail",
+      "Visibility-off icon + error headline + calm copy",
+      "'Try again' primary pill",
+      "'Enter manually' secondary pill"
+    ],
+    "states": [
+      "Unreadable / blurry OCR error"
+    ],
+    "interactions": [
+      "Try again -> Camera",
+      "Enter manually -> Tap Add (keeps photo attached)"
+    ],
+    "dataShown": "Copy: 'We couldnt read this one clearly' (missing apostrophe).",
+    "notes": "Separate error screens for camera permission denied and no-receipt-detected photo are not designed in Stitch (can reuse this pattern)."
+  },
+  {
+    "id": "node_9607653388932953870",
+    "screenName": "projects/10563697904196338231/screens/node_9607653388932953870",
+    "title": "Scan — Saved",
+    "group": "Add — Scan",
+    "feature": "Confirmation state after saving a scanned receipt",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_9607653388932953870.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Batch badge ('2 receipts added')",
+      "Large neon green check circle",
+      "Saved receipt card with thumbnail",
+      "'Done' primary pill",
+      "'Scan another receipt' secondary pill"
+    ],
+    "states": [
+      "Receipt saved success"
+    ],
+    "interactions": [
+      "Done -> Home/History",
+      "Scan another receipt -> Camera"
+    ],
+    "dataShown": "Indomaret · Food · Today · -Rp 87.500 with embedded thumbnail.",
+    "notes": "Also shows '2 receipts added' batch badge."
+  },
+  {
+    "id": "node_3201022585783692298",
+    "screenName": "projects/10563697904196338231/screens/node_3201022585783692298",
+    "title": "Split — Step 1: People",
+    "group": "Split Bill",
+    "feature": "Select participants for a bill split (up to 12 people)",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_3201022585783692298.html",
+    "hasStitchScreenshot": false,
+    "status": "Unclear",
+    "components": [
+      "Back + header + counter (3 / 12)",
+      "4-step stepper bar (People, Items, Summary, Save)",
+      "Quick preset chips ('Just me and 1 friend', 'Group of 4')",
+      "Selected participant chips with initials + remove X",
+      "'Add person' button",
+      "Recent friends quick-add list",
+      "'Next' primary CTA"
+    ],
+    "states": [
+      "3 people selected (You, Rina, Dimas)"
+    ],
+    "interactions": [
+      "Quick preset selection",
+      "Remove participant",
+      "Add new person",
+      "Tap recent friend",
+      "Next -> Step 2: Items"
+    ],
+    "dataShown": "Rp 87.500 receipt; You (YN), Rina (RN), Dimas (DM); Recent: Sari (SR), Budi (BD), Ayu (AY).",
+    "notes": "AMBIGUITY: User avatar shows 'YN' ('Your Name') while Home/Settings profile is 'Rina Putri' (and 'Rina' is listed as a separate friend)."
+  },
+  {
+    "id": "node_11644857596353586112",
+    "screenName": "projects/10563697904196338231/screens/node_11644857596353586112",
+    "title": "Split — Step 2: Items",
+    "group": "Split Bill",
+    "feature": "Assign receipt line items to participants with quantity steppers",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_11644857596353586112.html",
+    "hasStitchScreenshot": false,
+    "status": "Unclear",
+    "components": [
+      "Back + header + 'Fees' button",
+      "4-step stepper bar",
+      "Quick action chips ('Split everything equally', 'Assign all to me', 'Reset')",
+      "Multi-qty item card with per-person +/- steppers",
+      "Single-qty item card with avatar toggle chips",
+      "Assignment progress footer ('Assigned 6 of 6 items')",
+      "'Shared item options' link",
+      "'Next' CTA"
+    ],
+    "states": [
+      "All items assigned (6 of 6)"
+    ],
+    "interactions": [
+      "Split equally / Assign all to me / Reset",
+      "Adjust per-person quantity steppers",
+      "Toggle avatar assignment",
+      "Open Tax & Fees",
+      "Open Shared item options",
+      "Next -> Summary"
+    ],
+    "dataShown": "Es teh manis x3 (Rp 5.000 each = Rp 15.000); Nasi goreng spesial (Rp 28.000).",
+    "notes": "DEFECT IN STITCH HTML: Literal stray text '1 with Stepper -->' renders visibly above the item card from an unclosed HTML comment. Clean up in app."
+  },
+  {
+    "id": "node_11174006314855780339",
+    "screenName": "projects/10563697904196338231/screens/node_11174006314855780339",
+    "title": "Split — Step 2: Unassigned",
+    "group": "Split Bill",
+    "feature": "Warning/validation state when items are not yet fully assigned",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_11174006314855780339.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back + 'Assign items' header",
+      "Item card with warning pill ('Please assign')",
+      "Avatar selection chips",
+      "'Add item manually' dashed/outline button",
+      "Disabled/blocked 'Next' CTA with 'Assign all items to continue' copy"
+    ],
+    "states": [
+      "Incomplete assignment (4 of 6 items)"
+    ],
+    "interactions": [
+      "Assign remaining qty",
+      "Add item manually"
+    ],
+    "dataShown": "Es teh manis x3 (1 of 3 assigned).",
+    "notes": "Great validation UX example using the #FEF3C7 warning pill."
+  },
+  {
+    "id": "node_3188616236799685621",
+    "screenName": "projects/10563697904196338231/screens/node_3188616236799685621",
+    "title": "Split — Step 2: Shared Item",
+    "group": "Split Bill",
+    "feature": "Bottom sheet / sub-screen to split a single shared item equally or custom (amount/percent)",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_3188616236799685621.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back + 'Shared item' header",
+      "Item title + total (Rp 120.000)",
+      "Participant toggle chips with checkmarks",
+      "Split equally / Custom split segmented toggle",
+      "Custom mode Amount / Percent toggle",
+      "Per-person amount inputs",
+      "Live reconciliation green badge ('Total Rp 120.000 matched')",
+      "'Done' CTA"
+    ],
+    "states": [
+      "Custom split by Amount, reconciled"
+    ],
+    "interactions": [
+      "Toggle people sharing item",
+      "Switch Equal / Custom",
+      "Switch Amount / Percent",
+      "Edit shares",
+      "Done"
+    ],
+    "dataShown": "Sharing platter Rp 120.000: You Rp 50.000, Rina Rp 40.000, Dimas Rp 30.000.",
+    "notes": "Clear math reconciliation check."
+  },
+  {
+    "id": "node_7560271537014124766",
+    "screenName": "projects/10563697904196338231/screens/node_7560271537014124766",
+    "title": "Split — Tax & Fees",
+    "group": "Split Bill",
+    "feature": "Edit and choose splitting method for tax, service charge, discount, and delivery fee",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_7560271537014124766.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back + 'Tax & fees' header",
+      "Editable charge rows (PB1 10%, Service 5%, Promo discount, Delivery fee)",
+      "Radio cards with checkmark: Proportional vs Equally",
+      "'Next' CTA"
+    ],
+    "states": [
+      "Proportional selected"
+    ],
+    "interactions": [
+      "Tap charge amount to edit",
+      "Switch Proportional / Equally",
+      "Next -> Summary"
+    ],
+    "dataShown": "Tax (PB1 10%) Rp 7.500, Service charge (5%) Rp 3.750, Promo discount -Rp 5.000, Delivery fee Rp 0. Net extra divided by 3 = Rp 2.083 each equally.",
+    "notes": "Note: math on Rp 87.500 matches nicely; ensure integer rounding rules handle remainder."
+  },
+  {
+    "id": "node_11852128535503785324",
+    "screenName": "projects/10563697904196338231/screens/node_11852128535503785324",
+    "title": "Split — Step 3: Summary",
+    "group": "Split Bill",
+    "feature": "Final breakdown per person with Rp 100 rounding toggle and share summary action",
+    "width": 390,
+    "height": 887,
+    "htmlFile": "screens/node_11852128535503785324.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back + 'Summary' + 'Edit items'",
+      "4-step stepper bar",
+      "Expandable per-person breakdown cards",
+      "'Round to nearest Rp 100' toggle",
+      "Green reconciliation bar ('Total Rp 87.500 = all shares match')",
+      "'Next' primary CTA",
+      "'Share summary' button"
+    ],
+    "states": [
+      "Rounding enabled, totals matched"
+    ],
+    "interactions": [
+      "Edit items -> Step 2",
+      "Expand person itemization",
+      "Toggle Rp 100 rounding",
+      "Share summary (copy/image)",
+      "Next -> Step 4: Record"
+    ],
+    "dataShown": "You Rp 42.500 (Nasi goreng spesial Rp 28.000 + Es teh manis + fees Rp 14.500), Rina Rp 25.000, Dimas Rp 20.000. Total Rp 87.500.",
+    "notes": "Canvas height is 887px. Missing apostrophe in 'Heres who owes what'."
+  },
+  {
+    "id": "node_14366249060478661779",
+    "screenName": "projects/10563697904196338231/screens/node_14366249060478661779",
+    "title": "Split — Step 4: Record",
+    "group": "Split Bill",
+    "feature": "Choose what personal transaction amount to record, who paid, category, and debt tracking",
+    "width": 390,
+    "height": 1202,
+    "htmlFile": "screens/node_14366249060478661779.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back + 'Record expense' header",
+      "4-step stepper bar",
+      "3 radio cards (Only my share, Full amount I paid, Choose manually)",
+      "Who paid? pill toggle (I paid / Rina paid)",
+      "Category chips (Food, Transport, Shopping)",
+      "'Track what friends owe me' toggle",
+      "Preview summary line",
+      "'Save' primary CTA"
+    ],
+    "states": [
+      "Only my share + I paid + Track debts enabled"
+    ],
+    "interactions": [
+      "Choose recording mode",
+      "Pick who paid",
+      "Pick category",
+      "Toggle debt tracking",
+      "Save -> Split Saved"
+    ],
+    "dataShown": "Saved to your records: Rp 42.500 · Food; Friends owe you: Rp 45.000 (Rina Rp 25.000, Dimas Rp 20.000).",
+    "notes": "Tallest screen in Stitch (1202px scrollable)."
+  },
+  {
+    "id": "node_17605996696579559248",
+    "screenName": "projects/10563697904196338231/screens/node_17605996696579559248",
+    "title": "Split — Step 4: Manual & Friend Paid",
+    "group": "Split Bill",
+    "feature": "Alternate Step 4 state showing manual participant selection and a friend paying the bill",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_17605996696579559248.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back + 'Record expense' header",
+      "Manual checkboxes per person + live total",
+      "Who paid? toggle (Rina paid active)",
+      "Info pill ('You owe Rina Rp 42.500')",
+      "Summary preview",
+      "'Save' primary CTA"
+    ],
+    "states": [
+      "Choose manually + Rina paid"
+    ],
+    "interactions": [
+      "Check/uncheck people to include in recorded amount",
+      "Switch who paid",
+      "Save"
+    ],
+    "dataShown": "You Rp 42.500 checked; Live total Rp 42.500; You owe Rina: Rp 42.500.",
+    "notes": "Clearly demonstrates both receivable and payable recording logic."
+  },
+  {
+    "id": "node_10182301187847393585",
+    "screenName": "projects/10563697904196338231/screens/node_10182301187847393585",
+    "title": "Split — Saved",
+    "group": "Split Bill",
+    "feature": "Confirmation screen after saving a split bill, listing pending debts",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_10182301187847393585.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Large neon green check circle",
+      "Headline + recorded share subtitle",
+      "'Waiting for payment' card with per-friend 'Mark as paid' pills",
+      "'Done' primary pill",
+      "'View money owed' secondary pill"
+    ],
+    "states": [
+      "Split bill saved with pending receivables"
+    ],
+    "interactions": [
+      "Mark friend as paid inline",
+      "Done -> Home",
+      "View money owed -> Money Owed"
+    ],
+    "dataShown": "Rp 42.500 recorded under Food; Waiting for payment Rp 45.000 (Rina Rp 25.000, Dimas Rp 20.000).",
+    "notes": "Clean, actionable completion screen."
+  },
+  {
+    "id": "node_7350456097261591305",
+    "screenName": "projects/10563697904196338231/screens/node_7350456097261591305",
+    "title": "Money Owed",
+    "group": "Money Owed & Details",
+    "feature": "Track receivables (Owed to me) and payables (I owe) with mark paid, remind, and settled section",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_7350456097261591305.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back + 'Money owed' header",
+      "Segmented tabs ('Owed to me' | 'I owe')",
+      "Black summary hero card (Waiting from 2 friends: Rp 45.000)",
+      "Pending friend cards ('Mark as paid', 'Remind')",
+      "Settled 'Paid' section"
+    ],
+    "states": [
+      "'Owed to me' tab active with pending and settled items"
+    ],
+    "interactions": [
+      "Switch Owed to me / I owe",
+      "Mark as paid",
+      "Remind (share text)",
+      "Back"
+    ],
+    "dataShown": "Rina Rp 25.000, Dimas Rp 20.000 (Sate Senayan · Today); Paid: Sari · Kopi Kenangan Rp 28.000 (Paid yesterday).",
+    "notes": "No direct top-level tab or Settings row links here in Stitch (only reached via Split — Saved or Transaction Detail Split). 'I owe' tab state is not mocked separately."
+  },
+  {
+    "id": "node_15095561845697117977",
+    "screenName": "projects/10563697904196338231/screens/node_15095561845697117977",
+    "title": "Transaction Detail (Receipt)",
+    "group": "Money Owed & Details",
+    "feature": "Transaction detail view with attached receipt photo actions",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_15095561845697117977.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back + 'Transaction' header",
+      "Category icon + merchant + amount + timestamp",
+      "Attached receipt photo card",
+      "Action list: View full size, Replace photo, Delete photo"
+    ],
+    "states": [
+      "Transaction with attached receipt photo"
+    ],
+    "interactions": [
+      "View photo full size",
+      "Replace photo",
+      "Delete photo"
+    ],
+    "dataShown": "Indomaret -Rp 87.500; Food · Today, 13:15; embedded receipt image.",
+    "notes": "Edit/Delete transaction buttons requested in brief are not shown on this screen."
+  },
+  {
+    "id": "node_16260556278352186961",
+    "screenName": "projects/10563697904196338231/screens/node_16260556278352186961",
+    "title": "Transaction Detail (Split)",
+    "group": "Money Owed & Details",
+    "feature": "Transaction detail view for a split bill showing original total, share, and debt statuses",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_16260556278352186961.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back + 'Transaction' header + 'Split' badge",
+      "Merchant + recorded share amount",
+      "Summary card (Original bill total, Your recorded share, Paid by)",
+      "'Split with' list + 'Manage debts' link -> Money Owed"
+    ],
+    "states": [
+      "Split bill detail with pending payments"
+    ],
+    "interactions": [
+      "Manage debts -> Money Owed",
+      "Back"
+    ],
+    "dataShown": "Sate Senayan -Rp 42.500 (Your share); Original total Rp 87.500; Paid by You; Rina Rp 25.000 & Dimas Rp 20.000 waiting.",
+    "notes": "Edit/Delete transaction buttons are not shown on this screen either."
+  },
+  {
+    "id": "node_17578304922597434707",
+    "screenName": "projects/10563697904196338231/screens/node_17578304922597434707",
+    "title": "Auth — Welcome",
+    "group": "Authentication",
+    "feature": "Entry gate with create account, login, and guest mode",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_17578304922597434707.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Brand wordmark + wallet icon",
+      "Hero SVG illustration",
+      "Primary neon green CTA (Create account)",
+      "Secondary pill (I already have an account)",
+      "Text action (Continue without an account)"
+    ],
+    "states": [
+      "Unauthenticated landing"
+    ],
+    "interactions": [
+      "Create account -> Register",
+      "I already have an account -> Login",
+      "Continue without an account -> Guest mode"
+    ],
+    "dataShown": "Track your money, the easy way; Log expenses in seconds and stay calm about your monthly budget.",
+    "notes": "Uses Savvr wordmark in Stitch; app uses Miskino rebrand."
+  },
+  {
+    "id": "node_11152899182906235437",
+    "screenName": "projects/10563697904196338231/screens/node_11152899182906235437",
+    "title": "Auth — Register (Empty)",
+    "group": "Authentication",
+    "feature": "Account registration form (name, email, password) with 8-char hint",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_11152899182906235437.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back button",
+      "Headline + subtitle",
+      "3x 56px pill inputs with visible labels & leading icons",
+      "Password show/hide toggle",
+      "Password hint pill (At least 8 characters)",
+      "Primary CTA (Create account)",
+      "Footer Log in link + terms/privacy links"
+    ],
+    "states": [
+      "Empty form"
+    ],
+    "interactions": [
+      "Type name/email/password",
+      "Toggle password visibility",
+      "Submit -> Register",
+      "Log in link -> Login"
+    ],
+    "dataShown": "autocomplete=name, email, new-password; placeholder texts.",
+    "notes": "No confirm-password field; terms/privacy destination pages not in Stitch."
+  },
+  {
+    "id": "node_5603623959194224798",
+    "screenName": "projects/10563697904196338231/screens/node_5603623959194224798",
+    "title": "Auth — Register (Filled)",
+    "group": "Authentication",
+    "feature": "Filled registration form showing live green checkmark on password rule",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_5603623959194224798.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "56px pill inputs with values",
+      "visibility_off icon (password shown)",
+      "Green check_circle + At least 8 characters live hint pill",
+      "Create account CTA"
+    ],
+    "states": [
+      "Valid >= 8 char password",
+      "Password visible"
+    ],
+    "interactions": [
+      "Toggle visibility",
+      "Submit"
+    ],
+    "dataShown": "Rina Putri, rina.putri@email.com, password >= 8 chars.",
+    "notes": "Live validation feedback uses icon + color."
+  },
+  {
+    "id": "node_16525015544906298560",
+    "screenName": "projects/10563697904196338231/screens/node_16525015544906298560",
+    "title": "Auth — Register (Error)",
+    "group": "Authentication",
+    "feature": "Duplicate email inline error with Log in instead shortcut pill",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_16525015544906298560.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "56px pill input with border-2 expense-text outline",
+      "aria-invalid=true",
+      "Inline error icon + message",
+      "Log in instead pill button"
+    ],
+    "states": [
+      "Duplicate email error"
+    ],
+    "interactions": [
+      "Tap Log in instead -> Login (pre-fill email)",
+      "Edit email to clear error"
+    ],
+    "dataShown": "This email is already registered.",
+    "notes": "Clear accessible error pattern (border + icon + text)."
+  },
+  {
+    "id": "node_4406431707083978345",
+    "screenName": "projects/10563697904196338231/screens/node_4406431707083978345",
+    "title": "Auth — Register (Loading)",
+    "group": "Authentication",
+    "feature": "Disabled inputs and inline spinner on primary CTA while creating account",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_4406431707083978345.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Disabled 56px pill inputs",
+      "Primary pill CTA with SVG spinner + Creating your account..."
+    ],
+    "states": [
+      "Submitting / Loading"
+    ],
+    "interactions": [
+      "Inputs disabled during async WebCrypto PBKDF2 hashing"
+    ],
+    "dataShown": "Creating your account...",
+    "notes": "Clean loading pattern."
+  },
+  {
+    "id": "node_9816368460435058424",
+    "screenName": "projects/10563697904196338231/screens/node_9816368460435058424",
+    "title": "Auth — Login (Empty)",
+    "group": "Authentication",
+    "feature": "Email + password login with Forgot password? link and Keep me logged in toggle",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_9816368460435058424.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back button",
+      "56px pill inputs with focus-within border-2 dark-card outline",
+      "Forgot password? link",
+      "Keep me logged in pill switch",
+      "Log in primary CTA",
+      "Create an account footer link"
+    ],
+    "states": [
+      "Empty login form"
+    ],
+    "interactions": [
+      "Log in",
+      "Toggle Keep me logged in",
+      "Forgot password? -> Reset",
+      "Create an account -> Register"
+    ],
+    "dataShown": "Welcome back; Log in to see your records.",
+    "notes": "autocomplete=email, current-password."
+  },
+  {
+    "id": "node_15403869737994125183",
+    "screenName": "projects/10563697904196338231/screens/node_15403869737994125183",
+    "title": "Auth — Login (Error)",
+    "group": "Authentication",
+    "feature": "Invalid credentials inline error state",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_15403869737994125183.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Inputs with border-2 expense-text + aria-invalid=true",
+      "Inline error icon + Wrong email or password"
+    ],
+    "states": [
+      "Failed login attempt"
+    ],
+    "interactions": [
+      "Retry password",
+      "Forgot password?"
+    ],
+    "dataShown": "Wrong email or password.",
+    "notes": "Rate limit delay message after 5 failed attempts will reuse this inline error slot."
+  },
+  {
+    "id": "node_17556969161292335146",
+    "screenName": "projects/10563697904196338231/screens/node_17556969161292335146",
+    "title": "Auth — Login (Face ID)",
+    "group": "Authentication",
+    "feature": "Returning user login with WebAuthn biometric unlock and switch account",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_17556969161292335146.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "User initial avatar circle",
+      "Personalized Welcome back, <Name>",
+      "Prefilled email",
+      "Use Face ID secondary pill button with face icon",
+      "Not <Name>? Switch account link"
+    ],
+    "states": [
+      "Returning user on device with Face ID enrolled"
+    ],
+    "interactions": [
+      "Use Face ID -> WebAuthn assertion",
+      "Enter password",
+      "Switch account -> clear prefill"
+    ],
+    "dataShown": "Welcome back, Rina; Use Face ID; Not Rina? Switch account.",
+    "notes": "Hide Use Face ID button when platform authenticator is unavailable."
+  },
+  {
+    "id": "node_9997432664426667290",
+    "screenName": "projects/10563697904196338231/screens/node_9997432664426667290",
+    "title": "Auth — Login (Keyboard)",
+    "group": "Authentication",
+    "feature": "Login layout with primary Log in button kept visible above software keyboard",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_9997432664426667290.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Compact header",
+      "Email & Password pill inputs",
+      "Sticky/visible Log in button above keyboard"
+    ],
+    "states": [
+      "Virtual keyboard open"
+    ],
+    "interactions": [
+      "visualViewport / dvh keeps CTA above iOS keyboard without jump"
+    ],
+    "dataShown": "Simulated iOS keyboard in Stitch.",
+    "notes": "Use visualViewport / flex layout in app so native keyboard never covers Log in."
+  },
+  {
+    "id": "node_13642023961907694035",
+    "screenName": "projects/10563697904196338231/screens/node_13642023961907694035",
+    "title": "Auth — Forgot Password",
+    "group": "Authentication",
+    "feature": "Local device password reset (email + new password, no verification)",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_13642023961907694035.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Back button",
+      "Email pill input",
+      "New password pill input + visibility toggle + 8-char hint",
+      "Save new password primary CTA"
+    ],
+    "states": [
+      "Reset password form"
+    ],
+    "interactions": [
+      "Save new password -> Password Updated"
+    ],
+    "dataShown": "Reset your password; Enter your email and choose a new password.",
+    "notes": "Local-device only; document replacement with email token if server backend is added."
+  },
+  {
+    "id": "node_9296864031229339620",
+    "screenName": "projects/10563697904196338231/screens/node_9296864031229339620",
+    "title": "Auth — Password Updated",
+    "group": "Authentication",
+    "feature": "Confirmation screen after resetting password",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_9296864031229339620.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Large neon green check circle",
+      "Headline + subtitle",
+      "Go to log in primary CTA"
+    ],
+    "states": [
+      "Password reset success"
+    ],
+    "interactions": [
+      "Go to log in -> Login"
+    ],
+    "dataShown": "Password updated; You can now log in with your new password.",
+    "notes": "Matches existing SuccessView pattern."
+  },
+  {
+    "id": "node_1290447258119706011",
+    "screenName": "projects/10563697904196338231/screens/node_1290447258119706011",
+    "title": "Auth — Success",
+    "group": "Authentication",
+    "feature": "1-second welcome transition after register/login before entering app",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_1290447258119706011.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Large neon green check circle",
+      "Headline + subtitle",
+      "Open home fallback button"
+    ],
+    "states": [
+      "Auth success auto-redirect (~1s)"
+    ],
+    "interactions": [
+      "Auto-redirects to Onboarding (first time) or Home after 1s"
+    ],
+    "dataShown": "Stitch copy: Youre all set (fix apostrophe to You\\x27re all set).",
+    "notes": "Missing apostrophe in Stitch HTML; fix in app."
+  },
+  {
+    "id": "node_8021133367797390365",
+    "screenName": "projects/10563697904196338231/screens/node_8021133367797390365",
+    "title": "Auth — Offline",
+    "group": "Authentication",
+    "feature": "Offline banner state on auth screens offering Guest mode fallback",
+    "width": 390,
+    "height": 884,
+    "htmlFile": "screens/node_8021133367797390365.html",
+    "hasStitchScreenshot": false,
+    "status": "Understood",
+    "components": [
+      "Top offline banner pill (wifi_off + No connection. You can continue without an account)",
+      "Disabled/secondary form",
+      "Continue without an account CTA",
+      "Try connecting again secondary button"
+    ],
+    "states": [
+      "navigator.onLine === false"
+    ],
+    "interactions": [
+      "Continue without an account -> Guest mode",
+      "Try connecting again -> re-check connectivity"
+    ],
+    "dataShown": "No connection. You can continue without an account.",
+    "notes": "Local accounts still work offline, while banner clearly offers guest mode."
+  }
+]

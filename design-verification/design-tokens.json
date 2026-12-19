@@ -1,0 +1,177 @@
+{
+  "source": {
+    "stitchProjectId": "10563697904196338231",
+    "stitchProjectName": "projects/10563697904196338231",
+    "stitchProjectTitle": "Savvr iOS Finance Tracker",
+    "stitchDesignSystemAsset": "assets/canvas_node_node_6396827308914740532",
+    "stitchDesignSystemName": "Savvr Personal Finance",
+    "extractedAt": "2026-12-19",
+    "notes": "All 34 screen HTML files share an identical inline tailwind.config matching the Stitch design system."
+  },
+  "colors": {
+    "brand": {
+      "primary": "#C6FF3D",
+      "onPrimary": "#0A0A0A",
+      "darkCard": "#0A0A0A",
+      "onDarkCard": "#FFFFFF",
+      "darkCardMuted": "#A1A1AA",
+      "warningSurface": "#FEF3C7",
+      "onWarningSurface": "#0A0A0A"
+    },
+    "light": {
+      "surface": "#FFFFFF",
+      "onSurface": "#0A0A0A",
+      "surfaceSecondary": "#F5F5F7",
+      "onSurfaceSecondary": "#0A0A0A",
+      "onSurfaceMuted": "#52525B",
+      "outline": "#E5E5EA",
+      "incomeText": "#15803D",
+      "expenseText": "#C62828",
+      "incomeSurface": "#DCFCE7",
+      "onIncomeSurface": "#14532D",
+      "expenseSurface": "#FEE2E2",
+      "onExpenseSurface": "#7F1D1D"
+    },
+    "dark": {
+      "surface": "#121214",
+      "onSurface": "#F5F5F7",
+      "surfaceSecondary": "#1C1C1E",
+      "onSurfaceSecondary": "#F5F5F7",
+      "onSurfaceMuted": "#A1A1AA",
+      "outline": "#2C2C2E",
+      "incomeText": "#4ADE80",
+      "expenseText": "#F87171",
+      "incomeSurface": "#14532D",
+      "onIncomeSurface": "#DCFCE7",
+      "expenseSurface": "#7F1D1D",
+      "onExpenseSurface": "#FEE2E2"
+    },
+    "charts": {
+      "weeklyBarPrimary": "#C6FF3D",
+      "donutBills": "#0A0A0A",
+      "donutFood": "#C6FF3D",
+      "donutShopping": "#52525B",
+      "donutTransport": "#A1A1AA"
+    }
+  },
+  "typography": {
+    "stitchFontFamily": "Inter",
+    "stitchGoogleFontUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+    "recommendedAppFontStack": [
+      "-apple-system",
+      "BlinkMacSystemFont",
+      "\"SF Pro Text\"",
+      "\"SF Pro Display\"",
+      "Inter",
+      "system-ui",
+      "sans-serif"
+    ],
+    "note": "Stitch designMd notes SF Pro Display/Text proportions rendered using Inter on Google Fonts with system fallback. Enforce sentence case everywhere (no uppercase, no text-transform: uppercase) and tabular-nums on monetary amounts.",
+    "scale": {
+      "display-lg": { "fontSize": "44px", "lineHeight": "48px", "letterSpacing": "-0.5px", "fontWeight": 700 },
+      "display-lg-mobile": { "fontSize": "32px", "lineHeight": "38px", "letterSpacing": "-0.5px", "fontWeight": 700 },
+      "headline-lg": { "fontSize": "34px", "lineHeight": "40px", "letterSpacing": "-0.4px", "fontWeight": 700 },
+      "headline-lg-mobile": { "fontSize": "28px", "lineHeight": "34px", "letterSpacing": "-0.3px", "fontWeight": 700 },
+      "headline-md": { "fontSize": "22px", "lineHeight": "28px", "letterSpacing": "-0.2px", "fontWeight": 600 },
+      "title-md": { "fontSize": "18px", "lineHeight": "24px", "letterSpacing": "-0.1px", "fontWeight": 600 },
+      "body-lg": { "fontSize": "17px", "lineHeight": "24px", "letterSpacing": "0px", "fontWeight": 400 },
+      "body-md": { "fontSize": "16px", "lineHeight": "22px", "letterSpacing": "0px", "fontWeight": 400 },
+      "label-lg": { "fontSize": "16px", "lineHeight": "20px", "letterSpacing": "0px", "fontWeight": 600 },
+      "label-md": { "fontSize": "14px", "lineHeight": "18px", "letterSpacing": "0px", "fontWeight": 500 },
+      "label-sm": { "fontSize": "13px", "lineHeight": "16px", "letterSpacing": "0px", "fontWeight": 500 }
+    }
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "20px",
+    "2xl": "24px",
+    "3xl": "32px",
+    "section": "28px",
+    "page": "24px"
+  },
+  "radii": {
+    "sm": "12px",
+    "DEFAULT": "16px",
+    "md": "20px",
+    "lg": "28px",
+    "xl": "32px",
+    "full": "9999px"
+  },
+  "elevation": {
+    "default": "none (flat surfaces, tonal contrast only, no inset shadows or neumorphism)",
+    "floatingNav": "0 8px 24px rgba(10, 10, 10, 0.08)",
+    "floatingAddButton": "0 6px 18px rgba(10, 10, 10, 0.12)"
+  },
+  "motion": {
+    "state-change": { "duration": "120ms", "delay": "0ms", "timingFunction": "ease-out" },
+    "surface-enter": { "duration": "280ms", "delay": "0ms", "timingFunction": "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+    "surface-exit": { "duration": "180ms", "delay": "0ms", "timingFunction": "cubic-bezier(0.3, 0, 1, 1)" }
+  },
+  "tapTargets": {
+    "minimum": "48px",
+    "primaryGridAndNumpad": "56px",
+    "note": "Several secondary inline controls in Stitch HTML use h-7/h-8/min-h-10 (28-40px); enforce min 48px tap area in app code."
+  },
+  "icons": {
+    "stitchIconSet": "Material Symbols Outlined",
+    "stitchFontUrl": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block",
+    "sizes": ["20px", "22px", "24px"],
+    "uniqueIconsFound": 69,
+    "names": [
+      "account_balance_wallet", "add", "arrow_back", "arrow_downward", "arrow_upward",
+      "backspace", "bolt", "calendar_today", "call_split", "category", "check",
+      "check_circle", "chevron_right", "close", "dark_mode", "delete", "directions_car",
+      "download", "edit", "edit_note", "error", "expand_more", "face", "family_restroom",
+      "favorite", "flash_off", "flight", "group", "groups", "height", "help", "home",
+      "ios_share", "layers", "local_cafe", "lock", "mail", "mic", "movie", "notifications",
+      "open_in_full", "payments", "person", "person_add", "pets", "photo_camera",
+      "photo_library", "pie_chart", "receipt", "receipt_long", "redeem", "remove",
+      "restaurant", "savings", "school", "search", "shift", "shopping_bag",
+      "shopping_basket", "shopping_cart", "stars", "storefront", "trending_up",
+      "visibility", "visibility_off", "warning", "wb_sunny", "wifi_off", "zoom_in"
+    ]
+  },
+  "components": {
+    "fromDesignSystem": [
+      { "id": "button", "name": "Button", "variants": ["Primary", "Icon", "With Icon"] },
+      { "id": "card", "name": "Card", "variants": ["Elevated (Hero Dark Card)", "Action (Secondary Surface Card)", "Interactive"] },
+      { "id": "chip", "name": "Chip", "variants": ["Filter", "With Icon (Category)"] },
+      { "id": "list", "name": "List", "variants": ["Transaction Row (Two Line With Icon)", "Interactive (Grouped Settings)"] }
+    ],
+    "observedAcrossScreens": [
+      "Floating bottom tab bar (Home, History, central + add button, Budget, Profile)",
+      "Hero obsidian balance card (monthly income/expense split)",
+      "Weekly spending mini bar chart (neon green bars, Mon-Sun)",
+      "Donut category chart SVG (Insights)",
+      "Month comparison bar card (Insights)",
+      "Pill segmented control (Tap | Voice | Scan and Expense | Income and Owed to me | I owe)",
+      "3x3 circular category grid (paginated with + new tile)",
+      "Custom numeric keypad (1-9, 000, 0, backspace)",
+      "Pulsing microphone button with idle/listening states",
+      "Camera receipt frame with corner brackets, helper chips, flash toggle, gallery picker",
+      "Receipt processing scan-line overlay",
+      "Warning pill badge ('Please check', 'Please assign')",
+      "4-step split bill stepper header (People, Items, Summary, Save)",
+      "Quantity stepper (- / qty / +) per participant",
+      "Person avatar initials circle with checkmark selected badge",
+      "iOS-style grouped settings list with pill toggle switches",
+      "Success confirmation view with circular neon green check",
+      "Auth 56px pill input with leading icon, thick black focus border (border-2), and soft red error outline",
+      "Password visibility toggle button inside pill input",
+      "Live password hint pill ('At least 8 characters' with check_circle when valid)",
+      "Offline banner pill (wifi_off + 'No connection. You can continue without an account')",
+      "Loading button state with inline spinner ('Creating your account...')",
+      "Returning-user Face ID unlock button ('Use Face ID')"
+    ]
+  },
+  "contentRules": {
+    "tone": "Friendly, calm, encouraging, jargon-free",
+    "casing": "Strict sentence case everywhere; no uppercase text or text-transform: uppercase",
+    "currencyFormat": "Indonesian Rupiah (Rp) with dot thousands separators, no decimals (e.g. Rp 1.250.000, -Rp 45.000, +Rp 6.500.000)",
+    "signRule": "Always pair amounts with + or - sign and an icon; never rely on color alone",
+    "selectionRule": "Selected states always show a checkmark badge"
+  }
+}

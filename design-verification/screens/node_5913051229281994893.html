@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm voice transaction — Savvr</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fe59d4688da47cb8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C6FF3D',
+        'on-primary': '#0A0A0A',
+        'dark-card': '#0A0A0A',
+        'on-dark-card': '#FFFFFF',
+        'dark-card-muted': '#A1A1AA',
+        'warning-surface': '#FEF3C7',
+        'on-warning-surface': '#0A0A0A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0A0A0A',
+        'light-surface-secondary': '#F5F5F7',
+        'light-on-surface-secondary': '#0A0A0A',
+        'light-on-surface-muted': '#52525B',
+        'light-outline': '#E5E5EA',
+        'light-income-text': '#15803D',
+        'light-expense-text': '#C62828',
+        'light-income-surface': '#DCFCE7',
+        'light-on-income-surface': '#14532D',
+        'light-expense-surface': '#FEE2E2',
+        'light-on-expense-surface': '#7F1D1D',
+        'dark-surface': '#121214',
+        'dark-on-surface': '#F5F5F7',
+        'dark-surface-secondary': '#1C1C1E',
+        'dark-on-surface-secondary': '#F5F5F7',
+        'dark-on-surface-muted': '#A1A1AA',
+        'dark-outline': '#2C2C2E',
+        'dark-income-text': '#4ADE80',
+        'dark-expense-text': '#F87171',
+        'dark-income-surface': '#14532D',
+        'dark-on-income-surface': '#DCFCE7',
+        'dark-expense-surface': '#7F1D1D',
+        'dark-on-expense-surface': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '28px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <script>try { if (localStorage.getItem('savvr_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto px-page py-2xl flex flex-col justify-between gap-xl">
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between gap-sm">
+      <a href="../home-dashboard/HomeDashboard.html" aria-label="Close add transaction" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+      </a>
+      <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Review note</h1>
+      <div class="p-xs rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary inline-flex items-center gap-xs" role="tablist" aria-label="Input mode">
+        <a href="../add-tap-expense/AddTransactionTapExpense.html" role="tab" aria-selected="false" class="min-h-10 px-md rounded-full text-light-on-surface-muted dark:text-dark-on-surface-muted inline-flex items-center font-label text-label-md">
+          <span data-design-text-token="label-md">Tap</span>
+        </a>
+        <a href="../add-voice-confirm-one/AddTransactionVoiceConfirmOne.html" role="tab" aria-selected="true" class="min-h-10 px-md rounded-full bg-dark-card text-on-dark-card inline-flex items-center font-label text-label-md">
+          <span data-design-text-token="label-md">Voice</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Single Confirmation Card -->
+    <main class="flex-1 flex flex-col justify-center gap-xl">
+      <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-center" data-design-text-token="body-md">
+        Tap any detail below if you want to tweak it.
+      </p>
+
+      <article class="w-full rounded-xl bg-light-surface dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline p-2xl flex flex-col gap-xl">
+        <!-- Category Icon + Type Pill -->
+        <div class="flex items-center justify-between gap-md">
+          <button type="button" class="flex items-center gap-md text-left active:scale-95 transition-transform duration-state-change">
+            <span class="relative w-14 h-14 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+              <span class="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-dark-card text-on-dark-card inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+              </span>
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">restaurant</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Food</span>
+              <span class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Category</span>
+            </div>
+          </button>
+
+          <button type="button" class="min-h-12 px-lg rounded-full bg-light-surface-secondary dark:bg-dark-surface font-label text-label-md text-light-expense-text dark:text-dark-expense-text inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+            <span data-design-text-token="label-md">Expense</span>
+          </button>
+        </div>
+
+        <!-- Amount (Tappable) -->
+        <button type="button" class="w-full py-md px-lg rounded-lg bg-light-surface-secondary dark:bg-dark-surface flex items-center justify-between text-left active:scale-95 transition-transform duration-state-change">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-md">Amount</span>
+            <span class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="display-lg-mobile">Rp 35.000</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true">edit</span>
+        </button>
+
+        <!-- Note & Date (Tappable Pills) -->
+        <div class="flex flex-col gap-sm">
+          <button type="button" class="w-full min-h-12 px-lg rounded-full bg-light-surface-secondary dark:bg-dark-surface flex items-center justify-between gap-md text-left">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true">edit_note</span>
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Lunch at the warung</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true">edit</span>
+          </button>
+
+          <button type="button" class="w-full min-h-12 px-lg rounded-full bg-light-surface-secondary dark:bg-dark-surface flex items-center justify-between gap-md text-left">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true">calendar_today</span>
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Today</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true">edit</span>
+          </button>
+        </div>
+      </article>
+    </main>
+
+    <!-- Actions + Switch to Tap -->
+    <footer class="flex flex-col gap-md">
+      <a href="../add-saved-success/AddTransactionSaved.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-14 px-2xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg active:scale-95 transition-transform duration-state-change">
+        <span data-design-text-token="label-lg">Looks good, save</span>
+      </a>
+
+      <a href="../add-voice-idle/AddTransactionVoiceIdle.html" class="w-full inline-flex items-center justify-center min-h-14 px-2xl py-md rounded-full border border-dark-card dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg active:scale-95 transition-transform duration-state-change">
+        <span data-design-text-token="label-lg">Record again</span>
+      </a>
+
+      <a href="../add-tap-expense/AddTransactionTapExpense.html" class="min-h-12 inline-flex items-center justify-center rounded-full font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+        <span data-design-text-token="body-md">Prefer typing? Switch to tap</span>
+      </a>
+    </footer>
+  </div>
+
+
+</body></html>

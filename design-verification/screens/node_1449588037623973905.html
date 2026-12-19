@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Savvr</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fe59d4688da47cb8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C6FF3D',
+        'on-primary': '#0A0A0A',
+        'dark-card': '#0A0A0A',
+        'on-dark-card': '#FFFFFF',
+        'dark-card-muted': '#A1A1AA',
+        'warning-surface': '#FEF3C7',
+        'on-warning-surface': '#0A0A0A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0A0A0A',
+        'light-surface-secondary': '#F5F5F7',
+        'light-on-surface-secondary': '#0A0A0A',
+        'light-on-surface-muted': '#52525B',
+        'light-outline': '#E5E5EA',
+        'light-income-text': '#15803D',
+        'light-expense-text': '#C62828',
+        'light-income-surface': '#DCFCE7',
+        'light-on-income-surface': '#14532D',
+        'light-expense-surface': '#FEE2E2',
+        'light-on-expense-surface': '#7F1D1D',
+        'dark-surface': '#121214',
+        'dark-on-surface': '#F5F5F7',
+        'dark-surface-secondary': '#1C1C1E',
+        'dark-on-surface-secondary': '#F5F5F7',
+        'dark-on-surface-muted': '#A1A1AA',
+        'dark-outline': '#2C2C2E',
+        'dark-income-text': '#4ADE80',
+        'dark-expense-text': '#F87171',
+        'dark-income-surface': '#14532D',
+        'dark-on-income-surface': '#DCFCE7',
+        'dark-expense-surface': '#7F1D1D',
+        'dark-on-expense-surface': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '28px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <script>try { if (localStorage.getItem('savvr_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto px-page pt-2xl pb-32 flex flex-col gap-section">
+    <header class="flex items-center justify-between gap-md">
+      <div class="flex flex-col gap-xs">
+        <span class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Friday, 18 Dec</span>
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">Good morning, Rina</h1>
+      </div>
+      <a href="../insights/Insights.html" aria-label="View spending insights" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-outline dark:hover:bg-dark-outline shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pie_chart</span>
+      </a>
+    </header>
+
+    <main class="flex flex-col gap-section">
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-dark-card text-on-dark-card p-2xl flex flex-col gap-xl">
+        <header class="flex items-center justify-between">
+          <span class="font-body text-body-md text-dark-card-muted" data-design-text-token="body-md">Total balance</span>
+          <span class="px-md py-xs rounded-full bg-dark-surface-secondary font-label text-label-md text-on-dark-card" data-design-text-token="label-md">December</span>
+        </header>
+        <div>
+          <p class="font-display text-display-lg-mobile text-on-dark-card tabular-nums" data-design-text-token="display-lg-mobile">Rp 4.850.000</p>
+        </div>
+        <div class="grid grid-cols-2 gap-md pt-lg border-t border-dark-outline">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-xs text-dark-card-muted">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_downward</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Income</span>
+            </div>
+            <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">+Rp 8.500.000</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-xs text-dark-card-muted">
+              <span class="material-symbols-outlined text-[16px] text-on-dark-card" aria-hidden="true">arrow_upward</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Expense</span>
+            </div>
+            <span class="font-title text-title-md text-on-dark-card tabular-nums" data-design-text-token="title-md">-Rp 3.650.000</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Weekly Spending Summary -->
+      <section class="rounded-lg bg-light-surface-secondary dark:bg-dark-surface-secondary p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">This week</h2>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="body-md">Rp 845.000 spent</p>
+          </div>
+          <a href="../insights/Insights.html" class="min-h-[48px] px-md inline-flex items-center gap-xs rounded-full font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-outline dark:hover:bg-dark-outline transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Insights</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-7 gap-sm items-end h-28 pt-sm" aria-label="Weekly spending bar chart">
+          <div class="flex flex-col items-center gap-xs h-full justify-end">
+            <div class="w-full rounded-full bg-primary h-12"></div>
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Mon</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs h-full justify-end">
+            <div class="w-full rounded-full bg-primary h-8"></div>
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Tue</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs h-full justify-end">
+            <div class="w-full rounded-full bg-primary h-20"></div>
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Wed</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs h-full justify-end">
+            <div class="w-full rounded-full bg-primary h-6"></div>
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Thu</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs h-full justify-end">
+            <div class="w-full rounded-full bg-primary h-16"></div>
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Fri</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs h-full justify-end">
+            <div class="w-full rounded-full bg-light-outline dark:bg-dark-outline h-3"></div>
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Sat</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs h-full justify-end">
+            <div class="w-full rounded-full bg-light-outline dark:bg-dark-outline h-3"></div>
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Sun</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Transactions -->
+      <section class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Recent transactions</h2>
+          <a href="../transactions-history/TransactionsHistory.html" class="min-h-[48px] px-md inline-flex items-center rounded-full font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span data-design-text-token="label-md">See all</span>
+          </a>
+        </div>
+
+        <!-- COMPONENT: list-two-line -->
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="flex flex-col gap-md">
+          <li class="flex items-center justify-between gap-md min-h-[56px] py-xs">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-12 h-12 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Lunch at Warteg</span>
+                <span class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Food · 12:30</span>
+              </div>
+            </div>
+            <span class="font-label text-label-lg text-light-expense-text dark:text-dark-expense-text tabular-nums shrink-0" data-design-text-token="label-lg">-Rp 35.000</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-md min-h-[56px] py-xs">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-12 h-12 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">directions_car</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">GoRide to office</span>
+                <span class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Transport · 08:45</span>
+              </div>
+            </div>
+            <span class="font-label text-label-lg text-light-expense-text dark:text-dark-expense-text tabular-nums shrink-0" data-design-text-token="label-lg">-Rp 22.000</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-md min-h-[56px] py-xs">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-12 h-12 rounded-full bg-light-income-surface dark:bg-dark-income-surface text-light-on-income-surface dark:text-dark-on-income-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_downward</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Monthly salary</span>
+                <span class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Income · Yesterday</span>
+              </div>
+            </div>
+            <span class="font-label text-label-lg text-light-income-text dark:text-dark-income-text tabular-nums shrink-0" data-design-text-token="label-lg">+Rp 8.500.000</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared Bottom Navigation Bar + Floating "+ add" Pill -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-[390px] mx-auto px-lg pb-lg pt-sm">
+    <div class="rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-sm py-xs flex items-center justify-between gap-xs shadow-[0_8px_24px_rgba(10,10,10,0.08)]">
+      <a href="../home-dashboard/HomeDashboard.html" aria-current="page" class="min-h-[48px] px-md rounded-full bg-primary text-on-primary inline-flex flex-col items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../transactions-history/TransactionsHistory.html" class="min-h-[48px] px-md rounded-full text-light-on-surface-muted dark:text-dark-on-surface-muted inline-flex flex-col items-center justify-center gap-xs hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+      </a>
+      <a href="../add-transaction/AddTransaction.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="min-h-[52px] px-lg rounded-full bg-primary text-on-primary inline-flex items-center justify-center gap-xs font-label text-label-lg shadow-[0_6px_18px_rgba(10,10,10,0.12)] active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">add</span>
+      </a>
+      <a href="../budget/Budget.html" class="min-h-[48px] px-md rounded-full text-light-on-surface-muted dark:text-dark-on-surface-muted inline-flex flex-col items-center justify-center gap-xs hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">savings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Budget</span>
+      </a>
+      <a href="../settings-profile/SettingsProfile.html" class="min-h-[48px] px-md rounded-full text-light-on-surface-muted dark:text-dark-on-surface-muted inline-flex flex-col items-center justify-center gap-xs hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+
+</body></html>

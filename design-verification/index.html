@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savvr — Phase 0 Design Verification Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #C6FF3D;
+      --on-primary: #0A0A0A;
+      --dark-card: #0A0A0A;
+      --surface: #FFFFFF;
+      --surface-2: #F5F5F7;
+      --muted: #52525B;
+      --outline: #E5E5EA;
+      --warning-bg: #FEF3C7;
+      --warning-fg: #0A0A0A;
+      --ok-bg: #DCFCE7;
+      --ok-fg: #14532D;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, system-ui, sans-serif;
+      background: var(--surface-2);
+      color: #0A0A0A;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: var(--dark-card);
+      color: #FFFFFF;
+      padding: 28px 24px;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .badge-muted {
+      background: rgba(255,255,255,0.12);
+      color: #F5F5F7;
+    }
+    h1 {
+      margin: 12px 0 6px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+    }
+    header p {
+      margin: 0;
+      color: #A1A1AA;
+      max-width: 760px;
+      font-size: 15px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .stat {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 14px 18px;
+    }
+    .stat-num {
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .stat-label {
+      font-size: 13px;
+      color: #D4D4D8;
+    }
+    .note-banner {
+      background: var(--warning-bg);
+      color: var(--warning-fg);
+      border-radius: 20px;
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+    main {
+      padding: 0 24px 64px;
+    }
+    section.panel {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 24px;
+      margin: 20px 0;
+    }
+    h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      letter-spacing: -0.2px;
+    }
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 12px;
+    }
+    .swatch {
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--outline);
+    }
+    .swatch-color {
+      height: 54px;
+      display: flex;
+      align-items: flex-end;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .swatch-meta {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .swatch-name { font-weight: 600; }
+    .swatch-hex { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .type-list {
+      display: grid;
+      gap: 10px;
+    }
+    .type-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+    }
+    .type-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+    }
+    .radii-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .radius-item {
+      background: var(--surface-2);
+      padding: 12px;
+      border-radius: 16px;
+      text-align: center;
+      min-width: 96px;
+    }
+    .radius-box {
+      width: 64px;
+      height: 44px;
+      background: var(--dark-card);
+      margin: 0 auto 8px;
+      border: 2px solid var(--primary);
+    }
+    .spacing-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .space-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .space-bar {
+      height: 12px;
+      background: var(--primary);
+      border: 1px solid #0A0A0A;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--surface-2);
+      color: #0A0A0A;
+      border: 1px solid transparent;
+    }
+    .filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245,245,247,0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 0;
+      margin: 12px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-btn {
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: #0A0A0A;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .filter-btn.active {
+      background: var(--dark-card);
+      color: #FFFFFF;
+      border-color: var(--dark-card);
+    }
+    .filter-btn.status-unclear.active {
+      background: var(--warning-bg);
+      color: var(--warning-fg);
+      border-color: #D97706;
+    }
+    .group-block {
+      margin-top: 28px;
+    }
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--outline);
+    }
+    .group-header h2 { margin: 0; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 680px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .screen-card { flex-direction: column; }
+      .preview-col { margin: 0 auto; }
+    }
+    .screen-card {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 18px;
+      display: flex;
+      gap: 18px;
+      border: 1px solid var(--outline);
+    }
+    .preview-col {
+      flex: 0 0 215px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .phone-frame {
+      width: 215px;
+      height: 465px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 4px solid #0A0A0A;
+      position: relative;
+    }
+    .phone-frame iframe {
+      width: 390px;
+      height: 844px;
+      border: 0;
+      transform: scale(0.5308);
+      transform-origin: top left;
+      background: #FFFFFF;
+    }
+    .open-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #0A0A0A;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: var(--surface-2);
+    }
+    .open-link:hover { background: var(--primary); }
+    .info-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .info-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .screen-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .screen-id {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
+    }
+    .status-pill {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-understood { background: var(--ok-bg); color: var(--ok-fg); }
+    .status-unclear { background: var(--warning-bg); color: var(--warning-fg); }
+    .feature-desc {
+      margin: 0;
+      font-size: 14px;
+      color: #27272A;
+    }
+    .detail-block {
+      font-size: 13px;
+    }
+    .detail-label {
+      font-weight: 600;
+      color: #0A0A0A;
+      margin-bottom: 3px;
+    }
+    .detail-block ul {
+      margin: 0;
+      padding-left: 16px;
+      color: #3F3F46;
+    }
+    .detail-block li { margin-bottom: 2px; }
+    .notes-box {
+      margin-top: auto;
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #27272A;
+    }
+    .notes-box.is-unclear {
+      background: var(--warning-bg);
+      color: var(--warning-fg);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <span class="badge">Phase 0 · Design verification</span>
+          <h1>Savvr iOS Finance Tracker</h1>
+          <p>Source of truth pulled directly from Stitch MCP project <code>projects/10563697904196338231</code> and design system <code>Savvr Personal Finance</code>. No app code has been written yet.</p>
+        </div>
+        <span class="badge badge-muted">390×844 reference viewport</span>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="note-banner">
+      <strong>Note on Stitch screenshots:</strong> This Stitch project uses <code>DESIGN_V2</code>, where the API returns full standalone HTML/CSS (plus embedded base64 photos) with empty <code>screenshot: {}</code> fields. Each phone frame below renders the exact downloaded Stitch HTML live in an isolated 390px-scaled iframe.
+    </div>
+
+    <section class="panel" id="tokens-section">
+      <h2>Design tokens</h2>
+      <p class="sub">Extracted verbatim from Stitch design system <code>assets/canvas_node_node_6396827308914740532</code> and verified identical across all 34 screen HTML files.</p>
+      <div id="tokens-content">Loading tokens...</div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="chip-wrap" id="group-filters"></div>
+      <div class="chip-wrap" id="status-filters">
+        <button class="filter-btn active" data-status="All">All statuses</button>
+        <button class="filter-btn" data-status="Understood">Understood</button>
+        <button class="filter-btn status-unclear" data-status="Unclear">Unclear</button>
+      </div>
+    </div>
+
+    <div id="gallery">Loading screens...</div>
+  </main>
+
+  <script>
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function contrastText(hex) {
+      const c = hex.replace('#', '');
+      if (c.length !== 6) return '#0A0A0A';
+      const r = parseInt(c.slice(0, 2), 16);
+      const g = parseInt(c.slice(2, 4), 16);
+      const b = parseInt(c.slice(4, 6), 16);
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return lum > 0.62 ? '#0A0A0A' : '#FFFFFF';
+    }
+
+    function renderSwatches(title, map) {
+      const items = Object.entries(map).map(([k, v]) => `
+        <div class="swatch">
+          <div class="swatch-color" style="background:${esc(v)};color:${contrastText(v)}">${esc(v)}</div>
+          <div class="swatch-meta">
+            <div class="swatch-name">${esc(k)}</div>
+            <div class="swatch-hex">${esc(v)}</div>
+          </div>
+        </div>
+      `).join('');
+      return `<h3>${esc(title)}</h3><div class="swatch-grid">${items}</div>`;
+    }
+
+    function renderTokens(tokens) {
+      const el = document.getElementById('tokens-content');
+      const typeRows = Object.entries(tokens.typography.scale).map(([name, t]) => `
+        <div class="type-row">
+          <span style="font-size:${t.fontSize};line-height:${t.lineHeight};font-weight:${t.weight ?? t.fontWeight};letter-spacing:${t.letterSpacing};font-variant-numeric:tabular-nums">
+            ${esc(name)} — Rp 1.250.000
+          </span>
+          <span class="type-meta">${esc(t.fontSize)} / ${esc(t.lineHeight)} · w${esc(t.fontWeight)} · ls ${esc(t.letterSpacing)}</span>
+        </div>
+      `).join('');
+
+      const radiiItems = Object.entries(tokens.radii).map(([k, v]) => `
+        <div class="radius-item">
+          <div class="radius-box" style="border-radius:${esc(v)}"></div>
+          <div style="font-weight:600;font-size:13px">${esc(k)}</div>
+          <div style="font-size:12px;color:#52525B">${esc(v)}</div>
+        </div>
+      `).join('');
+
+      const spacingItems = Object.entries(tokens.spacing).map(([k, v]) => `
+        <div class="space-row">
+          <span style="width:62px;font-weight:600">${esc(k)}</span>
+          <div class="space-bar" style="width:${parseInt(v, 10) * 3}px"></div>
+          <span style="color:#52525B;font-size:12px">${esc(v)}</span>
+        </div>
+      `).join('');
+
+      const comps = tokens.components.observedAcrossScreens.map((c) => `<span class="pill">${esc(c)}</span>`).join('');
+
+      el.innerHTML = [
+        renderSwatches('Brand & highlight colors', tokens.colors.brand),
+        renderSwatches('Light mode palette', tokens.colors.light),
+        renderSwatches('Dark mode palette', tokens.colors.dark),
+        renderSwatches('Chart colors (Insights donut & weekly bar)', tokens.colors.charts),
+        `<h3>Typography scale (Stitch: ${esc(tokens.typography.stitchFontFamily)} · app stack: SF Pro + Inter fallback)</h3><div class="type-list">${typeRows}</div>`,
+        `<h3>Corner radii</h3><div class="radii-grid">${radiiItems}</div>`,
+        `<h3>Spacing scale</h3><div class="spacing-list">${spacingItems}</div>`,
+        `<h3>Component inventory (observed across 34 screens)</h3><div class="chip-wrap">${comps}</div>`,
+      ].join('');
+    }
+
+    let allScreens = [];
+    let selectedGroup = 'All';
+    let selectedStatus = 'All';
+
+    function renderGallery() {
+      const container = document.getElementById('gallery');
+      const filtered = allScreens.filter((s) => {
+        if (selectedGroup !== 'All' && s.group !== selectedGroup) return false;
+        if (selectedStatus !== 'All' && s.status !== selectedStatus) return false;
+        return true;
+      });
+
+      const byGroup = new Map();
+      for (const s of filtered) {
+        if (!byGroup.has(s.group)) byGroup.set(s.group, []);
+        byGroup.get(s.group).push(s);
+      }
+
+      if (byGroup.size === 0) {
+        container.innerHTML = '<section class="panel"><p>No screens match the selected filters.</p></section>';
+        return;
+      }
+
+      container.innerHTML = [...byGroup.entries()].map(([group, items]) => `
+        <div class="group-block">
+          <div class="group-header">
+            <h2>${esc(group)}</h2>
+            <span class="pill">${items.length} screen${items.length === 1 ? '' : 's'}</span>
+          </div>
+          <div class="cards-grid">
+            ${items.map((s) => {
+              const idx = allScreens.indexOf(s);
+              const lazyAttr = idx >= 8 ? 'loading="lazy"' : '';
+              const isUnclear = s.status === 'Unclear';
+              const frameScale = 207 / 390;
+              const frameHeight = Math.round(Math.min(Math.max(s.height, 844), 980) * frameScale);
+              return `
+                <article class="screen-card">
+                  <div class="preview-col">
+                    <div class="phone-frame" style="height:${frameHeight + 8}px">
+                      <iframe
+                        src="./${esc(s.htmlFile)}"
+                        ${lazyAttr}
+                        title="${esc(s.title)}"
+                        sandbox="allow-scripts allow-same-origin"
+                        style="height:${Math.min(Math.max(s.height, 844), 980)}px;transform:scale(${frameScale.toFixed(4)})"
+                      ></iframe>
+                    </div>
+                    <a class="open-link" href="./${esc(s.htmlFile)}" target="_blank" rel="noopener">Open full screen ↗</a>
+                  </div>
+                  <div class="info-col">
+                    <div class="info-top">
+                      <div>
+                        <h3 class="screen-title">${esc(s.title)}</h3>
+                        <div class="screen-id">${esc(s.id)} · ${s.width}×${s.height}</div>
+                      </div>
+                      <span class="status-pill ${isUnclear ? 'status-unclear' : 'status-understood'}">${esc(s.status)}</span>
+                    </div>
+                    <p class="feature-desc">${esc(s.feature)}</p>
+                    <div class="detail-block">
+                      <div class="detail-label">Components</div>
+                      <ul>${s.components.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+                    </div>
+                    <div class="detail-block">
+                      <div class="detail-label">States &amp; interactions</div>
+                      <ul>
+                        <li><strong>States:</strong> ${esc(s.states.join('; '))}</li>
+                        <li><strong>Actions:</strong> ${esc(s.interactions.join('; '))}</li>
+                      </ul>
+                    </div>
+                    <div class="detail-block">
+                      <div class="detail-label">Data shown</div>
+                      <div style="color:#3F3F46">${esc(s.dataShown)}</div>
+                    </div>
+                    <div class="notes-box ${isUnclear ? 'is-unclear' : ''}">
+                      <strong>${isUnclear ? 'Flagged: ' : 'Notes: '}</strong>${esc(s.notes)}
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function init() {
+      const [tokens, screens] = await Promise.all([
+        fetch('./design-tokens.json').then((r) => r.json()),
+        fetch('./screens.json').then((r) => r.json()),
+      ]);
+      allScreens = screens;
+
+      const understood = screens.filter((s) => s.status === 'Understood').length;
+      const unclear = screens.filter((s) => s.status === 'Unclear').length;
+      const groups = [...new Set(screens.map((s) => s.group))];
+
+      document.getElementById('stats').innerHTML = `
+        <div class="stat"><div class="stat-num">${screens.length}</div><div class="stat-label">Stitch screens verified</div></div>
+        <div class="stat"><div class="stat-num">${understood}</div><div class="stat-label">Understood</div></div>
+        <div class="stat"><div class="stat-num">${unclear}</div><div class="stat-label">Unclear / conflicts flagged</div></div>
+        <div class="stat"><div class="stat-num">${groups.length}</div><div class="stat-label">Feature groups</div></div>
+        <div class="stat"><div class="stat-num">${tokens.icons.uniqueIconsFound}</div><div class="stat-label">Material icons used</div></div>
+      `;
+
+      renderTokens(tokens);
+
+      const gf = document.getElementById('group-filters');
+      gf.innerHTML = ['All', ...groups].map((g) => `<button class="filter-btn ${g === 'All' ? 'active' : ''}" data-group="${esc(g)}">${esc(g)}</button>`).join('');
+      gf.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-group]');
+        if (!btn) return;
+        selectedGroup = btn.getAttribute('data-group');
+        gf.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderGallery();
+      });
+
+      const sf = document.getElementById('status-filters');
+      sf.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-status]');
+        if (!btn) return;
+        selectedStatus = btn.getAttribute('data-status');
+        sf.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderGallery();
+      });
+
+      const params = new URLSearchParams(location.search);
+      if (params.get('group')) {
+        selectedGroup = params.get('group');
+        gf.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-group') === selectedGroup));
+      }
+      if (params.get('status')) {
+        selectedStatus = params.get('status');
+        sf.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-status') === selectedStatus));
+      }
+      if (params.get('view') === 'screens') {
+        const ts = document.getElementById('tokens-section');
+        if (ts) ts.style.display = 'none';
+      }
+      renderGallery();
+      if (location.hash === '#gallery') {
+        document.getElementById('gallery')?.scrollIntoView();
+      }
+    }
+
+    init().catch((err) => {
+      document.getElementById('gallery').innerHTML = `<section class="panel">Failed to load verification data: ${esc(err.message)}</section>`;
+    });
+  </script>
+</body>
+</html>
