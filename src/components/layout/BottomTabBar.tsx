@@ -18,7 +18,7 @@ const RIGHT_TABS: TabDef[] = [
   { to: '/settings', label: 'Profile', icon: 'person' },
 ];
 
-function TabItem({ tab }: { tab: TabDef }) {
+function TabItem({ tab, reducedMotion }: { tab: TabDef; reducedMotion: boolean | null }) {
   return (
     <NavLink
       to={tab.to}
@@ -26,14 +26,32 @@ function TabItem({ tab }: { tab: TabDef }) {
       aria-label={tab.label}
       className={({ isActive }) =>
         [
-          'flex-1 min-w-0 min-h-[48px] px-1 rounded-full inline-flex items-center justify-center transition-colors duration-state-change ease-state-change',
+          'relative flex-1 min-w-0 min-h-[48px] px-1 rounded-full inline-flex items-center justify-center transition-colors duration-200',
           isActive
-            ? 'bg-primary text-on-primary'
+            ? 'text-on-primary'
             : 'text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface',
         ].join(' ')
       }
     >
-      <Icon name={tab.icon} size={22} strokeWidth={2} />
+      {({ isActive }) => (
+        <>
+          {isActive && (
+            <motion.span
+              layoutId="bottom-tab-active-pill"
+              transition={
+                reducedMotion
+                  ? { duration: 0 }
+                  : { type: 'spring', stiffness: 420, damping: 34, mass: 0.8 }
+              }
+              className="absolute inset-0 rounded-full bg-primary"
+              aria-hidden="true"
+            />
+          )}
+          <span className="relative z-10 inline-flex items-center justify-center">
+            <Icon name={tab.icon} size={22} strokeWidth={2} />
+          </span>
+        </>
+      )}
     </NavLink>
   );
 }
@@ -49,7 +67,7 @@ export function BottomTabBar() {
     >
       <div className="pointer-events-auto rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline p-1 flex items-center justify-between gap-1 shadow-floating-nav">
         {LEFT_TABS.map((tab) => (
-          <TabItem key={tab.to} tab={tab} />
+          <TabItem key={tab.to} tab={tab} reducedMotion={reducedMotion} />
         ))}
 
         <motion.button
@@ -58,13 +76,13 @@ export function BottomTabBar() {
           aria-label="Add transaction"
           whileTap={reducedMotion ? undefined : { scale: 0.94 }}
           transition={{ duration: 0.12, ease: 'easeOut' }}
-          className="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-primary text-on-primary inline-flex items-center justify-center shadow-floating-add shrink-0"
+          className="relative z-20 w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-primary text-on-primary inline-flex items-center justify-center shadow-floating-add shrink-0"
         >
           <Icon name="add" size={24} strokeWidth={2.5} />
         </motion.button>
 
         {RIGHT_TABS.map((tab) => (
-          <TabItem key={tab.to} tab={tab} />
+          <TabItem key={tab.to} tab={tab} reducedMotion={reducedMotion} />
         ))}
       </div>
     </nav>

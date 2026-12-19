@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useDragControls, useReducedMotion } from 'framer-motion';
 
 export interface BottomSheetProps {
   open: boolean;
@@ -11,6 +11,7 @@ export interface BottomSheetProps {
 
 export function BottomSheet({ open, onClose, title, children, className = '' }: BottomSheetProps) {
   const reducedMotion = useReducedMotion();
+  const dragControls = useDragControls();
 
   useEffect(() => {
     if (!open) return;
@@ -45,6 +46,8 @@ export function BottomSheet({ open, onClose, title, children, className = '' }: 
           />
           <motion.div
             drag="y"
+            dragControls={dragControls}
+            dragListener={false}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.45 }}
             onDragEnd={(_, info) => {
@@ -56,17 +59,24 @@ export function BottomSheet({ open, onClose, title, children, className = '' }: 
             animate={reducedMotion ? { opacity: 1 } : { y: 0 }}
             exit={reducedMotion ? { opacity: 0 } : { y: '100%' }}
             transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
-            className={`relative z-10 w-full max-h-[92dvh] overflow-y-auto rounded-t-[32px] bg-light-surface dark:bg-dark-surface px-page pt-md pb-safe flex flex-col gap-lg ${className}`}
+            className={`relative z-10 w-full max-h-[92dvh] rounded-t-[32px] bg-light-surface dark:bg-dark-surface flex flex-col overflow-hidden ${className}`}
           >
-            <div className="flex justify-center" aria-hidden="true">
-              <div className="w-10 h-1.5 rounded-full bg-light-outline dark:bg-dark-outline" />
+            <div
+              onPointerDown={(e) => dragControls.start(e)}
+              className="px-page pt-md pb-sm flex flex-col gap-md shrink-0 touch-none cursor-grab active:cursor-grabbing"
+            >
+              <div className="flex justify-center" aria-hidden="true">
+                <div className="w-10 h-1.5 rounded-full bg-light-outline dark:bg-dark-outline" />
+              </div>
+              {title && (
+                <h2 className="text-headline-md font-headline text-light-on-surface dark:text-dark-on-surface">
+                  {title}
+                </h2>
+              )}
             </div>
-            {title && (
-              <h2 className="text-headline-md font-headline text-light-on-surface dark:text-dark-on-surface">
-                {title}
-              </h2>
-            )}
-            {children}
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y px-page pb-safe pt-xs flex flex-col gap-lg">
+              {children}
+            </div>
           </motion.div>
         </div>
       )}

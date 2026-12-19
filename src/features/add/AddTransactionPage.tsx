@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { BottomSheet } from '../../components/layout';
 import {
   Button,
@@ -31,6 +31,7 @@ export function AddTransactionPage() {
   const addCategory = useDataStore((s) => s.addCategory);
 
   const [mode, setMode] = useState<InputMode>('tap');
+  const [step, setStep] = useState<'amount' | 'category'>('amount');
   const [txType, setTxType] = useState<TransactionType>('expense');
   const [rawDigits, setRawDigits] = useState('0');
   const [selectedCatId, setSelectedCatId] = useState('cat_food');
@@ -212,75 +213,129 @@ export function AddTransactionPage() {
           <span className="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
             {formattedDigits}
           </span>
-          <span
-            aria-hidden="true"
-            className="inline-block w-0.5 h-10 bg-primary animate-pulse align-middle"
-          />
+          {step === 'amount' && (
+            <span
+              aria-hidden="true"
+              className="inline-block w-0.5 h-10 bg-primary animate-pulse align-middle"
+            />
+          )}
         </div>
-      </section>
-
-      {/* 3x3 Swipeable Category Grid */}
-      <CategoryGrid
-        categories={typeCategories}
-        selectedId={selectedCatId}
-        onSelect={setSelectedCatId}
-        onAddNew={() => setNewCatOpen(true)}
-      />
-
-      {/* Numeric Keypad */}
-      <NumericKeypad onDigit={handleDigit} onBackspace={handleBackspace} />
-
-      {/* Note + Date */}
-      <div className="grid grid-cols-2 gap-sm">
-          <div className="min-h-[48px] pl-lg pr-1.5 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary flex items-center gap-xs">
-            <Icon
-              name="edit_note"
-              size={18}
-              className="text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0"
-            />
-            <input
-              type="text"
-              placeholder="Note"
-              aria-label="Optional note"
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              className="w-full min-w-0 bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={() => navigate('/scan')}
-              aria-label="Scan receipt shortcut"
-              className="w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0"
-            >
-              <Icon name="photo_camera" size={18} />
-            </button>
-          </div>
-
+        {step === 'category' && (
           <button
             type="button"
-            onClick={() => setDateSheetOpen(true)}
-            className="min-h-[48px] px-lg rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary flex items-center justify-center gap-sm text-light-on-surface dark:text-dark-on-surface font-body text-body-md"
+            onClick={() => {
+              setStep('amount');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="mt-xs inline-flex items-center gap-xs px-md py-1 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted active:scale-95 transition-transform"
           >
-            <Icon
-              name="calendar_today"
-              size={18}
-              className="text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0"
-            />
-            <span className="truncate">{formatDayHeading(date)}</span>
+            <Icon name="edit" size={14} />
+            <span>Edit amount</span>
           </button>
-      </div>
+        )}
+      </section>
+
+      <AnimatePresence mode="wait">
+        {step === 'amount' ? (
+          <motion.div
+            key="step-amount"
+            initial={reducedMotion ? undefined : { opacity: 0, x: -16 }}
+            animate={reducedMotion ? undefined : { opacity: 1, x: 0 }}
+            exit={reducedMotion ? undefined : { opacity: 0, x: -16 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="flex flex-col gap-md"
+          >
+            {/* Numeric Keypad */}
+            <NumericKeypad onDigit={handleDigit} onBackspace={handleBackspace} />
+
+            {/* Note + Date */}
+            <div className="grid grid-cols-2 gap-sm">
+              <div className="min-h-[48px] pl-lg pr-1.5 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary flex items-center gap-xs">
+                <Icon
+                  name="edit_note"
+                  size={18}
+                  className="text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0"
+                />
+                <input
+                  type="text"
+                  placeholder="Note"
+                  aria-label="Optional note"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  className="w-full min-w-0 bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => navigate('/scan')}
+                  aria-label="Scan receipt shortcut"
+                  className="w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shrink-0"
+                >
+                  <Icon name="photo_camera" size={18} />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setDateSheetOpen(true)}
+                className="min-h-[48px] px-lg rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary flex items-center justify-center gap-sm text-light-on-surface dark:text-dark-on-surface font-body text-body-md"
+              >
+                <Icon
+                  name="calendar_today"
+                  size={18}
+                  className="text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0"
+                />
+                <span className="truncate">{formatDayHeading(date)}</span>
+              </button>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="step-category"
+            initial={reducedMotion ? undefined : { opacity: 0, x: 16 }}
+            animate={reducedMotion ? undefined : { opacity: 1, x: 0 }}
+            exit={reducedMotion ? undefined : { opacity: 0, x: 16 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="flex flex-col gap-md"
+          >
+            <p className="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-center">
+              Choose a category
+            </p>
+            {/* 3x3 Swipeable Category Grid */}
+            <CategoryGrid
+              categories={typeCategories}
+              selectedId={selectedCatId}
+              onSelect={setSelectedCatId}
+              onAddNew={() => setNewCatOpen(true)}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
       </div>
 
-      {/* Sticky Save Button */}
+      {/* Sticky Action Button */}
       <footer className="sticky bottom-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm -mx-page px-page pt-sm pb-safe">
-        <Button
-          fullWidth
-          size="lg"
-          disabled={numericAmount <= 0 || saving}
-          onClick={handleSave}
-        >
-          {saving ? 'Saving...' : 'Save'}
-        </Button>
+        {step === 'amount' ? (
+          <Button
+            fullWidth
+            size="lg"
+            disabled={numericAmount <= 0}
+            onClick={() => {
+              setStep('category');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          >
+            Continue
+          </Button>
+        ) : (
+          <Button
+            fullWidth
+            size="lg"
+            disabled={numericAmount <= 0 || saving}
+            onClick={handleSave}
+          >
+            {saving ? 'Saving...' : 'Save'}
+          </Button>
+        )}
       </footer>
 
       {/* Date Picker Bottom Sheet */}
