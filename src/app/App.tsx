@@ -31,6 +31,7 @@ import { SplitRecordPage } from '../features/split/SplitRecordPage';
 import { SplitSavedPage } from '../features/split/SplitSavedPage';
 import { MoneyOwedPage } from '../features/money-owed/MoneyOwedPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
+import { CameraDebugPage } from '../features/debug/CameraDebugPage';
 import { OnboardingPage } from '../features/onboarding/OnboardingPage';
 import { OnboardingSetupPage } from '../features/onboarding/OnboardingSetupPage';
 import { useAuthStore } from '../stores/useAuthStore';
@@ -87,6 +88,7 @@ export function App() {
             </Route>
 
             <Route path="/auth/password-updated" element={<AuthPasswordUpdatedPage />} />
+            <Route path="/debug/camera" element={<CameraDebugPage />} />
 
             <Route element={<RequireAuth />}>
               <Route path="/auth/success" element={<AuthSuccessPage />} />

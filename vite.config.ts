@@ -26,6 +26,9 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    target: 'safari14',
+  },
   server: {
     port: 5173,
     host: true,

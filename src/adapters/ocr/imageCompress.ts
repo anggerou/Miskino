@@ -45,6 +45,9 @@ export async function compressReceiptImage(
     );
   });
 
+  canvas.width = 0;
+  canvas.height = 0;
+
   return {
     blob,
     mimeType: 'image/jpeg',

@@ -1,7 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { compressReceiptImage } from '../../adapters/ocr/imageCompress';
 import { Badge, Button, Icon, IconButton, PillSegmentedControl } from '../../components/ui';
+import {
+  captureVideoFrame,
+  checkCameraSupport,
+  mapCameraError,
+  requestCameraStream,
+  stopMediaStream,
+  type CameraErrorInfo,
+} from '../../lib/camera';
 import { useScanStore } from '../../stores/useScanStore';
 import { useUiStore } from '../../stores/useUiStore';
 
@@ -14,56 +22,73 @@ export function ScanCameraPage() {
   const streamRef = useRef<MediaStream | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [camState, setCamState] = useState<'loading' | 'ready' | 'denied' | 'unavailable'>('loading');
+  const [camState, setCamState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [camError, setCamError] = useState<CameraErrorInfo | null>(null);
   const [flashOn, setFlashOn] = useState(false);
   const [torchSupported, setTorchSupported] = useState(false);
   const [longReceipt, setLongReceipt] = useState(false);
 
-  useEffect(() => {
-    let active = true;
+  const stopCamera = useCallback(() => {
+    stopMediaStream(streamRef.current);
+    streamRef.current = null;
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    setFlashOn(false);
+  }, []);
 
-    async function startCamera() {
-      if (!navigator.mediaDevices?.getUserMedia) {
-        if (active) setCamState('unavailable');
-        return;
-      }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 1920 } },
-          audio: false,
-        });
-        if (!active) {
-          stream.getTracks().forEach((t) => t.stop());
-          return;
-        }
-        streamRef.current = stream;
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          await videoRef.current.play().catch(() => {});
-        }
-        const track = stream.getVideoTracks()[0];
-        const caps = track?.getCapabilities?.() as { torch?: boolean } | undefined;
-        setTorchSupported(Boolean(caps?.torch));
-        setCamState('ready');
-      } catch (err) {
-        if (!active) return;
-        const name = err instanceof Error ? err.name : '';
-        if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-          setCamState('denied');
-        } else {
-          setCamState('unavailable');
-        }
-      }
+  const startCamera = useCallback(async () => {
+    stopCamera();
+    setCamState('loading');
+    setCamError(null);
+
+    const support = checkCameraSupport();
+    if (!support.ok) {
+      setCamError(support.error);
+      setCamState('error');
+      return;
     }
 
+    try {
+      const stream = await requestCameraStream();
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        videoRef.current.setAttribute('playsinline', 'true');
+        videoRef.current.muted = true;
+        await videoRef.current.play().catch(() => {});
+      }
+      const track = stream.getVideoTracks()[0];
+      const caps = track?.getCapabilities?.() as { torch?: boolean } | undefined;
+      setTorchSupported(Boolean(caps?.torch));
+      setCamState('ready');
+    } catch (err) {
+      setCamError(mapCameraError(err));
+      setCamState('error');
+    }
+  }, [stopCamera]);
+
+  useEffect(() => {
     void startCamera();
 
-    return () => {
-      active = false;
-      streamRef.current?.getTracks().forEach((t) => t.stop());
-      streamRef.current = null;
+    const onVisibility = () => {
+      if (document.hidden) {
+        stopCamera();
+      } else {
+        void startCamera();
+      }
     };
-  }, []);
+    const onPageHide = () => stopCamera();
+
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', onPageHide);
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', onPageHide);
+      stopCamera();
+    };
+  }, [startCamera, stopCamera]);
 
   const toggleFlash = async () => {
     const track = streamRef.current?.getVideoTracks()[0];
@@ -99,15 +124,7 @@ export function ScanCameraPage() {
       fileInputRef.current?.click();
       return;
     }
-    const canvas = document.createElement('canvas');
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.drawImage(video, 0, 0);
-    const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, 'image/jpeg', 0.9)
-    );
+    const blob = await captureVideoFrame(video, 1600, 0.85);
     if (blob) await handleBlob(blob);
   };
 
@@ -118,16 +135,16 @@ export function ScanCameraPage() {
 
   return (
     <div className="min-h-[100dvh] w-full bg-[#0A0A0A] text-white px-page pt-safe pb-safe flex flex-col justify-between gap-lg relative overflow-hidden">
-      {/* Live Camera Video Background */}
-      {camState === 'ready' && (
-        <video
-          ref={videoRef}
-          playsInline
-          muted
-          autoPlay
-          className="absolute inset-0 w-full h-full object-cover opacity-80"
-        />
-      )}
+      {/* Live Camera Video Background — always mounted so videoRef.current is ready before srcObject */}
+      <video
+        ref={videoRef}
+        playsInline
+        muted
+        autoPlay
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity ${
+          camState === 'ready' ? 'opacity-80' : 'opacity-0 pointer-events-none'
+        }`}
+      />
 
       {/* Top Controls */}
       <header className="relative z-10 flex items-center justify-between gap-sm">
@@ -149,37 +166,39 @@ export function ScanCameraPage() {
             { value: 'scan', label: 'Scan' },
           ]}
         />
-        <IconButton
-          icon={flashOn ? 'flash_on' : 'flash_off'}
-          variant="camera"
-          aria-label={flashOn ? 'Turn off flash' : 'Turn on flash'}
-          onClick={toggleFlash}
-        />
+        {torchSupported ? (
+          <IconButton
+            icon={flashOn ? 'flash_on' : 'flash_off'}
+            variant="camera"
+            aria-label={flashOn ? 'Turn off flash' : 'Turn on flash'}
+            onClick={toggleFlash}
+          />
+        ) : (
+          <span className="w-11 h-11 shrink-0" aria-hidden="true" />
+        )}
       </header>
 
       {/* Center Receipt Frame or Permission Fallback */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center gap-md">
-        {camState === 'denied' || camState === 'unavailable' ? (
-          <div className="rounded-xl bg-dark-surface-secondary border border-dark-outline p-2xl text-white flex flex-col items-center text-center gap-md w-full max-w-[330px]">
+        {camState === 'error' ? (
+          <div className="rounded-[24px] bg-dark-surface-secondary border border-dark-outline p-2xl text-white flex flex-col items-center text-center gap-md w-full max-w-[330px]">
             <div className="w-14 h-14 rounded-full bg-warning-surface text-on-warning-surface inline-flex items-center justify-center">
               <Icon name="visibility_off" size={26} />
             </div>
             <div className="flex flex-col gap-xs">
               <h2 className="font-title text-title-md text-white">
-                {camState === 'denied' ? 'Camera access denied' : 'Camera unavailable'}
+                {camError?.title ?? 'Live camera unavailable'}
               </h2>
               <p className="font-body text-body-md text-dark-card-muted">
-                {camState === 'denied'
-                  ? 'Allow camera access in your browser settings, or upload a receipt photo from your gallery.'
-                  : 'You can pick a receipt photo from your gallery or enter the transaction manually.'}
+                {camError?.message ?? "Live camera isn't available here. Take a photo instead."}
               </p>
             </div>
             <Button
               fullWidth
-              leadingIcon={<Icon name="photo_library" size={18} />}
+              leadingIcon={<Icon name="photo_camera" size={18} />}
               onClick={() => fileInputRef.current?.click()}
             >
-              Choose from photos
+              Take a photo
             </Button>
             <Button
               fullWidth
