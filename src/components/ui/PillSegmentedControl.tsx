@@ -48,7 +48,6 @@ export function PillSegmentedControl<T extends string>({
             type="button"
             role="tab"
             aria-selected={selected}
-            className="relative px-4 py-1.5 min-h-[34px] rounded-full font-label text-label-md whitespace-nowrap transition-colors"
             aria-label={opt.ariaLabel ?? opt.label}
             onClick={() => onChange(opt.value)}
             className={[

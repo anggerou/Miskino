@@ -57,7 +57,7 @@ function AppInit({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     return subscribeMultiTabEvents((event) => {
       if (event.type === 'TX_UPDATED') {
-        void useDataStore.getState().loadAll?.();
+        void useDataStore.getState().refresh?.();
       } else if (event.type === 'AUTH_LOGOUT') {
         void useAuthStore.getState().logout?.();
       } else if (event.type === 'SPLIT_DRAFT_UPDATED') {

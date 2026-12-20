@@ -17,6 +17,7 @@ import { todayIso } from '../../domain/dates';
 import { downloadFile, parseImportJson, transactionsToCsv } from '../../domain/exportImport';
 import { makeInitials } from '../../domain/money';
 import { useAuthStore } from '../../stores/useAuthStore';
+import { useDataStore } from '../../stores/useDataStore';
 import { getNewTabNavigationEnabled, setNewTabNavigationEnabled } from '../../config/featureFlags';
 import { useUiStore } from '../../stores/useUiStore';
 
@@ -43,6 +44,7 @@ export function SettingsPage() {
   const deleteAccount = useAuthStore((s) => s.deleteAccount);
   const setWebAuthnCredential = useAuthStore((s) => s.setWebAuthnCredential);
 
+  const [profileOpen, setProfileOpen] = useState(false);
   const [newTabNav, setNewTabNav] = useState(() => getNewTabNavigationEnabled());
   const [exportOpen, setExportOpen] = useState(false);
   const [clearOpen, setClearOpen] = useState(false);
