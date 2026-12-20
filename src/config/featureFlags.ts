@@ -92,3 +92,30 @@ export function setCloudOcrConfig(config: CloudOcrConfig): void {
     // ignore
   }
 }
+
+export type SmartReaderConsent = 'unset' | 'allowed' | 'offline_only';
+const SMART_READER_CONSENT_KEY = 'miskino.scanner.consent';
+
+export function getSmartReaderConsent(): SmartReaderConsent {
+  if (typeof window === 'undefined') return 'unset';
+  try {
+    const raw = window.localStorage.getItem(SMART_READER_CONSENT_KEY);
+    if (raw === 'allowed' || raw === 'offline_only') return raw;
+  } catch {
+    // ignore
+  }
+  return 'unset';
+}
+
+export function setSmartReaderConsent(value: SmartReaderConsent): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (value === 'unset') {
+      window.localStorage.removeItem(SMART_READER_CONSENT_KEY);
+    } else {
+      window.localStorage.setItem(SMART_READER_CONSENT_KEY, value);
+    }
+  } catch {
+    // ignore
+  }
+}

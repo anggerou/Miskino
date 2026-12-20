@@ -1,0 +1,155 @@
+import { compressReceiptImage } from './imageCompress';
+import type { ReceiptReader } from './ReceiptReader';
+import { ScannerV2ReceiptReader } from './ScannerV2ReceiptReader';
+import type { ParsedReceipt, ReceiptUncertainField } from '../../domain/receiptParser';
+import { reconcileReceiptMath } from '../../domain/receiptParserV2';
+import { applyLearnedMerchant } from '../../data/learnedCorrections';
+import { todayIso } from '../../domain/dates';
+import { generateId } from '../../domain/money';
+import type { Category, ReceiptLineItem } from '../../domain/types';
+
+interface ProxyReceiptPayload {
+  merchant: string | null;
+  date: string | null;
+  items: Array<{ name: string; quantity: number; unitPrice: number; subtotal: number }>;
+  discount: number | null;
+  tax: number | null;
+  serviceCharge: number | null;
+  deliveryFee: number | null;
+  total: number | null;
+  suggestedCategory: string | null;
+  confidence: { merchant: number; date: number; total: number; items: number };
+}
+
+export function mapGeminiToParsedReceipt(
+  data: ProxyReceiptPayload,
+  categories: Category[],
+  now: Date = new Date()
+): ParsedReceipt {
+  const items: ReceiptLineItem[] = (data.items ?? []).map((it) => {
+    const qty = Math.max(1, Math.round(it.quantity || 1));
+    const lineTotal = Math.max(0, Math.round(it.subtotal || 0));
+    const unitPrice = Math.max(0, Math.round(it.unitPrice || lineTotal / qty));
+    return {
+      id: generateId('item'),
+      name: it.name.trim(),
+      qty,
+      unitPrice,
+      lineTotal,
+      categoryId: data.suggestedCategory ?? 'cat_food',
+    };
+  });
+
+  const taxAmount = Math.max(0, Math.round(data.tax ?? 0));
+  const serviceAmount = Math.max(0, Math.round(data.serviceCharge ?? 0));
+  const discountAmount = Math.max(0, Math.round(data.discount ?? 0));
+  const deliveryAmount = Math.max(0, Math.round(data.deliveryFee ?? 0));
+  const totalAmount = Math.max(0, Math.round(data.total ?? 0));
+
+  const { reconciled } = reconcileReceiptMath(
+    items,
+    taxAmount,
+    serviceAmount,
+    discountAmount,
+    deliveryAmount,
+    totalAmount
+  );
+
+  const uncertainFields: ReceiptUncertainField[] = [];
+  const rawMerchant = data.merchant?.trim() ?? '';
+  const merchant = rawMerchant ? applyLearnedMerchant(rawMerchant) : 'Unknown merchant';
+  if (!rawMerchant || (data.confidence?.merchant ?? 1) < 0.7) uncertainFields.push('merchant');
+
+  let date = todayIso(now);
+  let dateValid = false;
+  if (data.date && /^\d{4}-\d{2}-\d{2}$/.test(data.date)) {
+    const d = new Date(`${data.date}T12:00:00Z`);
+    const maxTime = now.getTime() + 86400000;
+    const minTime = now.getTime() - 5 * 365 * 86400000;
+    if (!Number.isNaN(d.getTime()) && d.getTime() <= maxTime && d.getTime() >= minTime) {
+      date = data.date;
+      dateValid = true;
+    }
+  }
+  if (!dateValid || (data.confidence?.date ?? 1) < 0.7) uncertainFields.push('date');
+  if (totalAmount <= 0 || !reconciled || (data.confidence?.total ?? 1) < 0.75) {
+    uncertainFields.push('total');
+  }
+  if (items.length === 0 || (data.confidence?.items ?? 1) < 0.7) {
+    uncertainFields.push('items');
+  }
+
+  const suggestedCategoryId =
+    (data.suggestedCategory && categories.some((c) => c.id === data.suggestedCategory)
+      ? data.suggestedCategory
+      : categories.find((c) => c.id === 'cat_food')?.id) ?? 'cat_other';
+
+  return {
+    rawText: JSON.stringify(data),
+    merchant,
+    date,
+    items,
+    taxAmount,
+    serviceAmount,
+    discountAmount,
+    deliveryAmount,
+    totalAmount,
+    suggestedCategoryId,
+    uncertainFields,
+    unreadable: totalAmount <= 0 && items.length === 0,
+  };
+}
+
+export class GeminiReceiptReader implements ReceiptReader {
+  readonly name = 'gemini-vision-proxy';
+  private fallback = new ScannerV2ReceiptReader();
+
+  async read(
+    image: Blob,
+    categories: Category[],
+    onProgress?: (progressPct: number) => void
+  ): Promise<ParsedReceipt> {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return this.fallback.read(image, categories, onProgress);
+    }
+
+    try {
+      onProgress?.(15);
+      const compressed = await compressReceiptImage(image, 1600, 0.85);
+      const base64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const str = String(reader.result);
+          const idx = str.indexOf(',');
+          resolve(idx >= 0 ? str.slice(idx + 1) : str);
+        };
+        reader.onerror = () => reject(new Error('Failed to encode image'));
+        reader.readAsDataURL(compressed.blob);
+      });
+
+      onProgress?.(45);
+      const res = await fetch('/api/scan-receipt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mimeType: compressed.mimeType === 'image/png' ? 'image/png' : 'image/jpeg',
+          imageBase64: base64,
+        }),
+      });
+
+      if (!res.ok) {
+        return this.fallback.read(image, categories, onProgress);
+      }
+
+      const json = (await res.json()) as { ok?: boolean; receipt?: ProxyReceiptPayload };
+      if (!json.ok || !json.receipt) {
+        return this.fallback.read(image, categories, onProgress);
+      }
+
+      onProgress?.(100);
+      return mapGeminiToParsedReceipt(json.receipt, categories);
+    } catch {
+      return this.fallback.read(image, categories, onProgress);
+    }
+  }
+}
