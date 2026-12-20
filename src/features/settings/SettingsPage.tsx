@@ -15,7 +15,7 @@ import { enrollFaceId, isFaceIdSupported } from '../../adapters/auth/webauthn';
 import { isValidPassword } from '../../domain/authValidation';
 import { todayIso } from '../../domain/dates';
 import { downloadFile, parseImportJson, transactionsToCsv } from '../../domain/exportImport';
-import { makeInitials } from '../../domain/money';
+// makeInitials removed with AvatarCircle
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useDataStore } from '../../stores/useDataStore';
 import { getNewTabNavigationEnabled, setNewTabNavigationEnabled } from '../../config/featureFlags';
