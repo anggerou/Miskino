@@ -68,7 +68,7 @@ export function SettingsPage() {
   const displayName = authUser?.name || settings.userName.trim() || (isGuest ? 'Guest' : 'Your profile');
   const displayEmail =
     authUser?.email || settings.userEmail.trim() || (isGuest ? 'Local-only guest mode' : 'Tap to personalize');
-  const initials = makeInitials(displayName || 'You');
+  // initials removed with AvatarCircle
 
   const handleToggleReminder = async (checked: boolean) => {
     if (checked && typeof Notification !== 'undefined' && Notification.permission === 'default') {
