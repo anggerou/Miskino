@@ -1,10 +1,73 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+
+function localApiDevPlugin(): Plugin {
+  return {
+    name: 'local-api-dev',
+    configureServer(server) {
+      const env = loadEnv('development', process.cwd(), '');
+      for (const [k, v] of Object.entries(env)) {
+        if (!process.env[k]) process.env[k] = v;
+      }
+
+      server.middlewares.use('/api/scan-receipt', async (req, res) => {
+        const chunks: Buffer[] = [];
+        req.on('data', (c: Buffer) => chunks.push(c));
+        req.on('end', async () => {
+          try {
+            const raw = Buffer.concat(chunks).toString('utf8');
+            const body = raw ? JSON.parse(raw) : {};
+            const { default: handler } = await import('./api/scan-receipt');
+            const mockRes = {
+              statusCode: 200,
+              status(code: number) {
+                this.statusCode = code;
+                res.statusCode = code;
+                return this;
+              },
+              setHeader(name: string, value: string) {
+                res.setHeader(name, value);
+              },
+              json(data: unknown) {
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify(data));
+              },
+              end() {
+                res.end();
+              },
+            };
+            await handler({ method: req.method, headers: req.headers, body }, mockRes);
+          } catch (err) {
+            res.statusCode = 500;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ error: String(err) }));
+          }
+        });
+      });
+
+      server.middlewares.use('/api/scan-health', async (req, res) => {
+        const { default: handler } = await import('./api/scan-health');
+        const mockRes = {
+          status(code: number) {
+            res.statusCode = code;
+            return this;
+          },
+          json(data: unknown) {
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify(data));
+          },
+        };
+        handler({ method: req.method, headers: req.headers }, mockRes);
+      });
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
     react(),
+    localApiDevPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
       manifest: false, // Use public/site.webmanifest directly with user's Miskino icons
