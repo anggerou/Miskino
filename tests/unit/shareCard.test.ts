@@ -34,9 +34,9 @@ describe('shareCard', () => {
 
     const text = buildSplitSummaryText(bill, people);
     expect(text).toContain('Sate Senayan');
-    expect(text).toContain('Total: Rp 67.500');
-    expect(text).toContain('You: Rp 42.500');
-    expect(text).toContain('Sari: Rp 25.000');
+    expect(text).toContain('Total: Rp\u00A067.500');
+    expect(text).toContain('You: Rp\u00A042.500');
+    expect(text).toContain('Sari: Rp\u00A025.000');
     expect(text).toContain('Shared with Miskino');
   });
 
@@ -54,7 +54,7 @@ describe('shareCard', () => {
     };
     const msg = buildRemindText(debt, 'Sari');
     expect(msg).toContain('Sari');
-    expect(msg).toContain('Rp 25.000');
+    expect(msg).toContain('Rp\u00A025.000');
     expect(msg).toContain('Sate Senayan');
   });
 });

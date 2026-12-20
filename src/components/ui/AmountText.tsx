@@ -31,13 +31,23 @@ export function AmountText({
         ? 'text-light-expense-text dark:text-dark-expense-text'
         : 'text-light-on-surface dark:text-dark-on-surface';
 
+  const formatted = formatRp(amount);
+  const scaleClass =
+    formatted.length >= 13
+      ? 'text-[0.9em]'
+      : formatted.length >= 10
+        ? 'text-[0.95em]'
+        : '';
+
   return (
-    <span className={`inline-flex items-center gap-xs tabular-nums ${colorClass} ${className}`}>
+    <span
+      className={`inline-flex items-center justify-end gap-xs tabular-nums whitespace-nowrap text-right ${scaleClass} ${colorClass} ${className}`}
+    >
       {showIcon && kind === 'income' && <Icon name="arrow_downward" size={16} />}
       {showIcon && kind === 'expense' && <Icon name="arrow_upward" size={16} />}
       <span>
         {sign}
-        {formatRp(amount)}
+        {formatted}
       </span>
     </span>
   );

@@ -10,16 +10,16 @@ import {
 
 describe('money utilities', () => {
   it('formats Indonesian Rupiah with dot separators and no decimals', () => {
-    expect(formatRp(0)).toBe('Rp 0');
-    expect(formatRp(35000)).toBe('Rp 35.000');
-    expect(formatRp(1250000)).toBe('Rp 1.250.000');
-    expect(formatRp(8500000)).toBe('Rp 8.500.000');
+    expect(formatRp(0)).toBe('Rp\u00A00');
+    expect(formatRp(35000)).toBe('Rp\u00A035.000');
+    expect(formatRp(1250000)).toBe('Rp\u00A01.250.000');
+    expect(formatRp(8500000)).toBe('Rp\u00A08.500.000');
   });
 
   it('formats signed Rupiah amounts clearly', () => {
-    expect(formatSignedRp(8500000, 'income')).toBe('+Rp 8.500.000');
-    expect(formatSignedRp(45000, 'expense')).toBe('-Rp 45.000');
-    expect(formatSignedRp(1250000, 'neutral')).toBe('Rp 1.250.000');
+    expect(formatSignedRp(8500000, 'income')).toBe('+Rp\u00A08.500.000');
+    expect(formatSignedRp(45000, 'expense')).toBe('-Rp\u00A045.000');
+    expect(formatSignedRp(1250000, 'neutral')).toBe('Rp\u00A01.250.000');
   });
 
   it('parses raw numeric strings into safe integer Rp', () => {

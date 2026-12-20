@@ -1,6 +1,8 @@
 # Savvr / Miskino — Navigation & User Flow Map
 
-All 47 screens from Stitch project **`Savvr iOS Finance Tracker`** (`projects/10563697904196338231`), including the 13 new **Authentication** screens.
+> **Design Sync (2026-12-20):** All 47 screens and `DESIGN.md` were re-fetched fresh from Stitch project **`Savvr iOS Finance Tracker`** (`projects/10563697904196338231`). Navigation flows remain unchanged; all 47 screens were visually updated (compact scale, plain `chevron_left` back buttons, avatars removed, `rounded-card` 24px for multi-line cards).
+
+All 47 screens from Stitch project **`Savvr iOS Finance Tracker`** (`projects/10563697904196338231`), including the 13 **Authentication** screens.
 Nodes marked with `(missing in Stitch)` come from the product brief and have no dedicated Stitch screen yet.
 
 ```mermaid

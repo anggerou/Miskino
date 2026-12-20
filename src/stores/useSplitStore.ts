@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import type { ParsedReceipt } from '../domain/receiptParser';
 import { todayIso } from '../domain/dates';
 import { generateId } from '../domain/money';
@@ -73,7 +74,9 @@ const initialState = {
   categoryId: 'cat_food',
 };
 
-export const useSplitStore = create<SplitWizardState>((set) => ({
+export const useSplitStore = create<SplitWizardState>()(
+  persist(
+    (set) => ({
   ...initialState,
 
   initFromReceipt(parsed, receiptImageId) {
@@ -116,4 +119,9 @@ export const useSplitStore = create<SplitWizardState>((set) => ({
   setRoundTo100: (roundTo100) => set({ roundTo100 }),
   setRecordOptions: (patch) => set((s) => ({ ...s, ...patch })),
   reset: () => set({ ...initialState, billId: generateId('split'), date: todayIso() }),
-}));
+    }),
+    {
+      name: 'miskino.split.draft',
+    }
+  )
+);

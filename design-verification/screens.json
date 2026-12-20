@@ -9,7 +9,7 @@
     "height": 884,
     "htmlFile": "screens/node_14770503965287470190.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Brand header (wallet icon + Savvr)",
       "Skip pill button",
@@ -29,7 +29,9 @@
       "Get started exits onboarding"
     ],
     "dataShown": "Static onboarding copy and 3 embedded base64 illustrations.",
-    "notes": "All 3 slides live inside one interactive HTML screen (data-slide=0..2). First-run setup screen (currency + optional starting balance) from brief is NOT designed in Stitch."
+    "notes": "All 3 slides live inside one interactive HTML screen (data-slide=0..2). First-run setup screen (currency + optional starting balance) from brief is NOT designed in Stitch.",
+    "sourceUri": "screens/onboarding/Onboarding.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_1449588037623973905",
@@ -41,7 +43,7 @@
     "height": 985,
     "htmlFile": "screens/node_1449588037623973905.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Greeting header + Insights icon button",
       "Black hero balance card",
@@ -61,7 +63,9 @@
       "Switch bottom tabs (Home, History, Budget, Profile)"
     ],
     "dataShown": "Friday, 18 Dec; Good morning, Rina; Rp 4.850.000 balance; +Rp 8.500.000 income; -Rp 3.650.000 expense; Rp 845.000 this week; 3 recent transactions.",
-    "notes": "Canvas height is 985px (scrollable past 844px). Weekly bar chart uses CSS div bars (no SVG)."
+    "notes": "Canvas height is 985px (scrollable past 844px). Weekly bar chart uses CSS div bars (no SVG).",
+    "sourceUri": "screens/home-dashboard/HomeDashboard.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_1319005119233293288",
@@ -73,7 +77,7 @@
     "height": 970,
     "htmlFile": "screens/node_1319005119233293288.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Page title + search icon button",
       "Horizontal filter chips (All, Income, Expense, Receipts)",
@@ -92,7 +96,9 @@
       "Tap transaction -> Detail (Receipt or Split)"
     ],
     "dataShown": "Grouped under Today (-Rp 144.500), Yesterday (+Rp 8.122.000), and 16 Dec (-Rp 284.000). Includes Indomaret (receipt), Sate Senayan (Split, Your share), GoRide, Monthly salary, Kopi Kenangan, PLN electricity, Uniqlo.",
-    "notes": "Canvas height is 970px. Empty/no-search-results state is not designed in Stitch."
+    "notes": "Canvas height is 970px. Empty/no-search-results state is not designed in Stitch.",
+    "sourceUri": "screens/transactions-history/TransactionsHistory.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_6805327927297570075",
@@ -104,7 +110,7 @@
     "height": 1074,
     "htmlFile": "screens/node_6805327927297570075.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Header + Insights pill button",
       "Overall monthly budget summary card with pill progress bar",
@@ -120,7 +126,9 @@
       "Switch bottom tabs"
     ],
     "dataShown": "December 2026; Left to spend Rp 1.350.000 (Rp 3.650.000 spent of Rp 5.000.000); Food & dining, Transport, Shopping, Bills & utilities.",
-    "notes": "Canvas height is 1074px. Over-budget / warning state and budget edit sheet are not designed in Stitch."
+    "notes": "Canvas height is 1074px. Over-budget / warning state and budget edit sheet are not designed in Stitch.",
+    "sourceUri": "screens/budget/Budget.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_6986413962896542312",
@@ -132,7 +140,7 @@
     "height": 884,
     "htmlFile": "screens/node_6986413962896542312.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back button + header + month chip (Dec)",
       "SVG donut chart (r=46, stroke-width=16) with center total",
@@ -149,7 +157,9 @@
       "Switch bottom tabs"
     ],
     "dataShown": "Total spent Rp 3.650.000; Bills 36% (#0A0A0A), Food 34% (#C6FF3D), Shopping 19% (#52525B), Transport 11% (#A1A1AA); December Rp 3.650.000 vs November Rp 4.150.000 (12% less).",
-    "notes": "Reached from Home or Budget Insights trigger; also keeps bottom tab bar visible."
+    "notes": "Reached from Home or Budget Insights trigger; also keeps bottom tab bar visible.",
+    "sourceUri": "screens/insights/Insights.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_9200243943905157594",
@@ -161,9 +171,9 @@
     "height": 884,
     "htmlFile": "screens/node_9200243943905157594.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
-      "Initials avatar + name + email",
+      "Plain text profile row (no avatar): name + email",
       "Grouped Preferences list (Currency, Daily reminder toggle, Dark mode toggle)",
       "Grouped Your data list (Export data, Replay intro)",
       "Floating bottom tab bar"
@@ -179,7 +189,9 @@
       "Replay onboarding intro"
     ],
     "dataShown": "Rina Putri (rina.putri@email.com), Currency IDR (Rp).",
-    "notes": "Missing entries requested in brief: Money owed shortcut, Import data, Clear all data with confirmation, Load sample data."
+    "notes": "Missing entries requested in brief: Money owed shortcut, Import data, Clear all data with confirmation, Load sample data.",
+    "sourceUri": "screens/settings-profile/SettingsProfile.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_6594792054612465694",
@@ -215,7 +227,9 @@
       "Close"
     ],
     "dataShown": "Good morning, Rina; Rp 4.850.000; -Rp 45.000; Food, Transport, Shopping, Bills, Health.",
-    "notes": "CONFLICT: Appears to be an earlier iteration superseded by 'Add Transaction — Tap (Expense)' (node_11356169201568962754), which adds Tap | Voice | Scan tabs, 3x3 paginated grid, + new category, and camera shortcut."
+    "notes": "CONFLICT: Appears to be an earlier iteration superseded by 'Add Transaction — Tap (Expense)' (node_11356169201568962754), which adds Tap | Voice | Scan tabs, 3x3 paginated grid, + new category, and camera shortcut.",
+    "sourceUri": "screens/add-transaction/AddTransaction.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_11356169201568962754",
@@ -227,7 +241,7 @@
     "height": 916,
     "htmlFile": "screens/node_11356169201568962754.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Close + header",
       "3-mode segmented control (Tap | Voice | Scan)",
@@ -254,7 +268,9 @@
       "Save"
     ],
     "dataShown": "Expense -Rp 25.000. Page 1: Food, Transport, Shopping, Bills, Health, Fun, Education, Family, Other. Page 2: Coffee, Groceries, Travel, Gifts, Pets, + new.",
-    "notes": "Canonical reference for Add Transaction Tap (Expense). Canvas height is 916px. '+ new' custom category modal is not designed in Stitch."
+    "notes": "Canonical reference for Add Transaction Tap (Expense). Canvas height is 916px. '+ new' custom category modal is not designed in Stitch.",
+    "sourceUri": "screens/add-tap-expense/AddTransactionTapExpense.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_14633015634474280771",
@@ -289,7 +305,9 @@
       "Save"
     ],
     "dataShown": "+Rp 1.250.000; Categories: Salary, Bonus, Business, Gift, Investment, Other.",
-    "notes": "CONFLICT: Mode segmented control omits 'Scan' tab (shows only 'Tap | Voice'), unlike Tap (Expense) and Scan camera screens which show all 3 tabs."
+    "notes": "CONFLICT: Mode segmented control omits 'Scan' tab (shows only 'Tap | Voice'), unlike Tap (Expense) and Scan camera screens which show all 3 tabs.",
+    "sourceUri": "screens/add-tap-income/AddTransactionTapIncome.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_14935062720107495523",
@@ -301,7 +319,7 @@
     "height": 884,
     "htmlFile": "screens/node_14935062720107495523.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Large neon green check circle",
       "Headline + helper copy",
@@ -317,7 +335,9 @@
       "Add another -> Add Transaction"
     ],
     "dataShown": "Added to your records; Your balance and monthly budget are updated; Food · Today · -Rp 35.000.",
-    "notes": "Clean, complete success screen."
+    "notes": "Clean, complete success screen.",
+    "sourceUri": "screens/add-saved-success/AddTransactionSaved.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_9940872606488885040",
@@ -346,7 +366,9 @@
       "Switch to tap"
     ],
     "dataShown": "Example prompt: 'lunch 35 thousand at the warung'.",
-    "notes": "CONFLICT: Missing 'Scan' tab in segmented control. Also missing language switcher (id-ID / en-US) and unsupported-browser fallback requested in brief."
+    "notes": "CONFLICT: Missing 'Scan' tab in segmented control. Also missing language switcher (id-ID / en-US) and unsupported-browser fallback requested in brief.",
+    "sourceUri": "screens/add-voice-idle/AddTransactionVoiceIdle.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_15679438117573746242",
@@ -376,7 +398,9 @@
       "Switch to tap"
     ],
     "dataShown": "Live transcript: 'Lunch 35 thousand at the warung'.",
-    "notes": "CONFLICT: Missing 'Scan' tab. Processing state and animated waveform bar design are mentioned in brief (check HTML: pulsing ring present, waveform bars minimal/absent)."
+    "notes": "CONFLICT: Missing 'Scan' tab. Processing state and animated waveform bar design are mentioned in brief (check HTML: pulsing ring present, waveform bars minimal/absent).",
+    "sourceUri": "screens/add-voice-listening/AddTransactionVoiceListening.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_5913051229281994893",
@@ -407,7 +431,9 @@
       "Switch to tap"
     ],
     "dataShown": "Food · Expense · Rp 35.000 · Lunch at the warung · Today.",
-    "notes": "CONFLICT: Missing 'Scan' tab in segmented control."
+    "notes": "CONFLICT: Missing 'Scan' tab in segmented control.",
+    "sourceUri": "screens/add-voice-confirm-one/AddTransactionVoiceConfirmOne.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_1474946684235474576",
@@ -438,7 +464,9 @@
       "Switch to tap"
     ],
     "dataShown": "Lunch at the warung (-Rp 35.000), GoRide to office (-Rp 22.000), Kopi Kenangan (-Rp 28.000).",
-    "notes": "CONFLICT: Missing 'Scan' tab in segmented control."
+    "notes": "CONFLICT: Missing 'Scan' tab in segmented control.",
+    "sourceUri": "screens/add-voice-confirm-multi/AddTransactionVoiceConfirmMulti.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_13453009142388281532",
@@ -450,7 +478,7 @@
     "height": 884,
     "htmlFile": "screens/node_13453009142388281532.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Dark camera shell",
       "Close + Tap | Voice | Scan pill switcher + Flash toggle",
@@ -470,7 +498,9 @@
       "Switch mode"
     ],
     "dataShown": "Copy: 'Hmm, we cant see a receipt. Try placing it on a flat surface' (missing apostrophe).",
-    "notes": "Camera permission-denied error screen is not designed in Stitch."
+    "notes": "Camera permission-denied error screen is not designed in Stitch.",
+    "sourceUri": "screens/scan-camera-searching/ScanCameraSearching.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_461828081653016761",
@@ -482,7 +512,7 @@
     "height": 884,
     "htmlFile": "screens/node_461828081653016761.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Dark camera shell",
       "Tap | Voice | Scan switcher + Flash toggle",
@@ -499,7 +529,9 @@
       "Switch mode"
     ],
     "dataShown": "Embedded sample receipt photo inside viewfinder.",
-    "notes": "Cleanly pairs with Camera (Searching)."
+    "notes": "Cleanly pairs with Camera (Searching).",
+    "sourceUri": "screens/scan-camera-detected/ScanCameraDetected.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_11529393319611635941",
@@ -511,7 +543,7 @@
     "height": 884,
     "htmlFile": "screens/node_11529393319611635941.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back button + 'Check photo' header",
       "420px rounded receipt photo preview",
@@ -527,7 +559,9 @@
       "Use photo -> Processing"
     ],
     "dataShown": "Embedded receipt photo.",
-    "notes": "Clear, unambiguous step."
+    "notes": "Clear, unambiguous step.",
+    "sourceUri": "screens/scan-photo-review/ScanPhotoReview.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_7534604644307059273",
@@ -539,7 +573,7 @@
     "height": 884,
     "htmlFile": "screens/node_7534604644307059273.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Close + 'Almost done' header",
       "360px photo card with neon green scanning line",
@@ -553,7 +587,9 @@
       "Auto-advances to Scan — Result or Scan — Unreadable Error"
     ],
     "dataShown": "Embedded receipt photo with scan overlay.",
-    "notes": "'View result' and 'Preview error' buttons are Stitch prototype helpers — do NOT include in production UI."
+    "notes": "'View result' and 'Preview error' buttons are Stitch prototype helpers — do NOT include in production UI.",
+    "sourceUri": "screens/scan-processing/ScanProcessing.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_12257130926948835587",
@@ -565,7 +601,7 @@
     "height": 884,
     "htmlFile": "screens/node_12257130926948835587.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Top receipt preview + batch badge ('2 receipts added')",
       "Bottom confirmation sheet",
@@ -590,7 +626,9 @@
       "Scan another receipt -> Camera"
     ],
     "dataShown": "Indomaret; Rp 87.500; Today; Food; 5 items.",
-    "notes": "Shows '2 receipts added' batch badge. Clarify whether multi-receipt queue scanning is required for v1."
+    "notes": "Shows '2 receipts added' batch badge. Clarify whether multi-receipt queue scanning is required for v1.",
+    "sourceUri": "screens/scan-result/ScanResult.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_5976080247694234176",
@@ -602,7 +640,7 @@
     "height": 884,
     "htmlFile": "screens/node_5976080247694234176.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back + 'Items (5)' header with total",
       "Item list cards with category dropdown chip per line item",
@@ -616,7 +654,9 @@
       "Save 5 items"
     ],
     "dataShown": "Indomie Goreng x3 (Food, Rp 10.500), Ultra Milk 1L (Food, Rp 21.000), Tolak Angin Box (Health, Rp 24.500), Tissue Paseo (Shopping, Rp 16.500), Aqua 1.5L x2 (Food, Rp 15.000). Total Rp 87.500.",
-    "notes": "Note naming overlap: this splits one receipt into *categories*, separate from the 4-step *Split bill* across friends."
+    "notes": "Note naming overlap: this splits one receipt into *categories*, separate from the 4-step *Split bill* across friends.",
+    "sourceUri": "screens/scan-result-split/ScanResultSplit.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_2363648265890079522",
@@ -628,7 +668,7 @@
     "height": 884,
     "htmlFile": "screens/node_2363648265890079522.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Close + 'Scan receipt' header",
       "Attached receipt thumbnail",
@@ -644,7 +684,9 @@
       "Enter manually -> Tap Add (keeps photo attached)"
     ],
     "dataShown": "Copy: 'We couldnt read this one clearly' (missing apostrophe).",
-    "notes": "Separate error screens for camera permission denied and no-receipt-detected photo are not designed in Stitch (can reuse this pattern)."
+    "notes": "Separate error screens for camera permission denied and no-receipt-detected photo are not designed in Stitch (can reuse this pattern).",
+    "sourceUri": "screens/scan-error/ScanError.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_9607653388932953870",
@@ -656,7 +698,7 @@
     "height": 884,
     "htmlFile": "screens/node_9607653388932953870.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Batch badge ('2 receipts added')",
       "Large neon green check circle",
@@ -672,7 +714,9 @@
       "Scan another receipt -> Camera"
     ],
     "dataShown": "Indomaret · Food · Today · -Rp 87.500 with embedded thumbnail.",
-    "notes": "Also shows '2 receipts added' batch badge."
+    "notes": "Also shows '2 receipts added' batch badge.",
+    "sourceUri": "screens/scan-saved/ScanSaved.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_3201022585783692298",
@@ -689,7 +733,7 @@
       "Back + header + counter (3 / 12)",
       "4-step stepper bar (People, Items, Summary, Save)",
       "Quick preset chips ('Just me and 1 friend', 'Group of 4')",
-      "Selected participant chips with initials + remove X",
+      "Selected participant text name pills (no avatar) + remove X",
       "'Add person' button",
       "Recent friends quick-add list",
       "'Next' primary CTA"
@@ -705,7 +749,9 @@
       "Next -> Step 2: Items"
     ],
     "dataShown": "Rp 87.500 receipt; You (YN), Rina (RN), Dimas (DM); Recent: Sari (SR), Budi (BD), Ayu (AY).",
-    "notes": "AMBIGUITY: User avatar shows 'YN' ('Your Name') while Home/Settings profile is 'Rina Putri' (and 'Rina' is listed as a separate friend)."
+    "notes": "AMBIGUITY: User avatar shows 'YN' ('Your Name') while Home/Settings profile is 'Rina Putri' (and 'Rina' is listed as a separate friend).",
+    "sourceUri": "screens/split-step1-people/SplitStep1People.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_11644857596353586112",
@@ -723,7 +769,7 @@
       "4-step stepper bar",
       "Quick action chips ('Split everything equally', 'Assign all to me', 'Reset')",
       "Multi-qty item card with per-person +/- steppers",
-      "Single-qty item card with avatar toggle chips",
+      "Single-qty item card with text name pills (no avatar)",
       "Assignment progress footer ('Assigned 6 of 6 items')",
       "'Shared item options' link",
       "'Next' CTA"
@@ -740,7 +786,9 @@
       "Next -> Summary"
     ],
     "dataShown": "Es teh manis x3 (Rp 5.000 each = Rp 15.000); Nasi goreng spesial (Rp 28.000).",
-    "notes": "DEFECT IN STITCH HTML: Literal stray text '1 with Stepper -->' renders visibly above the item card from an unclosed HTML comment. Clean up in app."
+    "notes": "DEFECT IN STITCH HTML: Literal stray text '1 with Stepper -->' renders visibly above the item card from an unclosed HTML comment. Clean up in app.",
+    "sourceUri": "screens/split-step2-items/SplitStep2Items.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_11174006314855780339",
@@ -752,11 +800,11 @@
     "height": 884,
     "htmlFile": "screens/node_11174006314855780339.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back + 'Assign items' header",
       "Item card with warning pill ('Please assign')",
-      "Avatar selection chips",
+      "Text name pills (no avatar)",
       "'Add item manually' dashed/outline button",
       "Disabled/blocked 'Next' CTA with 'Assign all items to continue' copy"
     ],
@@ -768,7 +816,9 @@
       "Add item manually"
     ],
     "dataShown": "Es teh manis x3 (1 of 3 assigned).",
-    "notes": "Great validation UX example using the #FEF3C7 warning pill."
+    "notes": "Great validation UX example using the #FEF3C7 warning pill.",
+    "sourceUri": "screens/split-step2-unassigned/SplitStep2Unassigned.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_3188616236799685621",
@@ -780,7 +830,7 @@
     "height": 884,
     "htmlFile": "screens/node_3188616236799685621.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back + 'Shared item' header",
       "Item title + total (Rp 120.000)",
@@ -802,7 +852,9 @@
       "Done"
     ],
     "dataShown": "Sharing platter Rp 120.000: You Rp 50.000, Rina Rp 40.000, Dimas Rp 30.000.",
-    "notes": "Clear math reconciliation check."
+    "notes": "Clear math reconciliation check.",
+    "sourceUri": "screens/split-step2-shared/SplitStep2Shared.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_7560271537014124766",
@@ -814,7 +866,7 @@
     "height": 884,
     "htmlFile": "screens/node_7560271537014124766.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back + 'Tax & fees' header",
       "Editable charge rows (PB1 10%, Service 5%, Promo discount, Delivery fee)",
@@ -830,7 +882,9 @@
       "Next -> Summary"
     ],
     "dataShown": "Tax (PB1 10%) Rp 7.500, Service charge (5%) Rp 3.750, Promo discount -Rp 5.000, Delivery fee Rp 0. Net extra divided by 3 = Rp 2.083 each equally.",
-    "notes": "Note: math on Rp 87.500 matches nicely; ensure integer rounding rules handle remainder."
+    "notes": "Note: math on Rp 87.500 matches nicely; ensure integer rounding rules handle remainder.",
+    "sourceUri": "screens/split-step2b-fees/SplitStep2bFees.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_11852128535503785324",
@@ -842,7 +896,7 @@
     "height": 887,
     "htmlFile": "screens/node_11852128535503785324.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back + 'Summary' + 'Edit items'",
       "4-step stepper bar",
@@ -863,7 +917,9 @@
       "Next -> Step 4: Record"
     ],
     "dataShown": "You Rp 42.500 (Nasi goreng spesial Rp 28.000 + Es teh manis + fees Rp 14.500), Rina Rp 25.000, Dimas Rp 20.000. Total Rp 87.500.",
-    "notes": "Canvas height is 887px. Missing apostrophe in 'Heres who owes what'."
+    "notes": "Canvas height is 887px. Missing apostrophe in 'Heres who owes what'.",
+    "sourceUri": "screens/split-step3-summary/SplitStep3Summary.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_14366249060478661779",
@@ -875,7 +931,7 @@
     "height": 1202,
     "htmlFile": "screens/node_14366249060478661779.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back + 'Record expense' header",
       "4-step stepper bar",
@@ -897,7 +953,9 @@
       "Save -> Split Saved"
     ],
     "dataShown": "Saved to your records: Rp 42.500 · Food; Friends owe you: Rp 45.000 (Rina Rp 25.000, Dimas Rp 20.000).",
-    "notes": "Tallest screen in Stitch (1202px scrollable)."
+    "notes": "Tallest screen in Stitch (1202px scrollable).",
+    "sourceUri": "screens/split-step4-record/SplitStep4Record.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_17605996696579559248",
@@ -909,7 +967,7 @@
     "height": 884,
     "htmlFile": "screens/node_17605996696579559248.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back + 'Record expense' header",
       "Manual checkboxes per person + live total",
@@ -927,7 +985,9 @@
       "Save"
     ],
     "dataShown": "You Rp 42.500 checked; Live total Rp 42.500; You owe Rina: Rp 42.500.",
-    "notes": "Clearly demonstrates both receivable and payable recording logic."
+    "notes": "Clearly demonstrates both receivable and payable recording logic.",
+    "sourceUri": "screens/split-step4-manual/SplitStep4Manual.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_10182301187847393585",
@@ -939,7 +999,7 @@
     "height": 884,
     "htmlFile": "screens/node_10182301187847393585.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Large neon green check circle",
       "Headline + recorded share subtitle",
@@ -956,7 +1016,9 @@
       "View money owed -> Money Owed"
     ],
     "dataShown": "Rp 42.500 recorded under Food; Waiting for payment Rp 45.000 (Rina Rp 25.000, Dimas Rp 20.000).",
-    "notes": "Clean, actionable completion screen."
+    "notes": "Clean, actionable completion screen.",
+    "sourceUri": "screens/split-saved/SplitSaved.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_7350456097261591305",
@@ -968,7 +1030,7 @@
     "height": 884,
     "htmlFile": "screens/node_7350456097261591305.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back + 'Money owed' header",
       "Segmented tabs ('Owed to me' | 'I owe')",
@@ -986,7 +1048,9 @@
       "Back"
     ],
     "dataShown": "Rina Rp 25.000, Dimas Rp 20.000 (Sate Senayan · Today); Paid: Sari · Kopi Kenangan Rp 28.000 (Paid yesterday).",
-    "notes": "No direct top-level tab or Settings row links here in Stitch (only reached via Split — Saved or Transaction Detail Split). 'I owe' tab state is not mocked separately."
+    "notes": "No direct top-level tab or Settings row links here in Stitch (only reached via Split — Saved or Transaction Detail Split). 'I owe' tab state is not mocked separately.",
+    "sourceUri": "screens/money-owed/MoneyOwed.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_15095561845697117977",
@@ -998,7 +1062,7 @@
     "height": 884,
     "htmlFile": "screens/node_15095561845697117977.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back + 'Transaction' header",
       "Category icon + merchant + amount + timestamp",
@@ -1014,7 +1078,9 @@
       "Delete photo"
     ],
     "dataShown": "Indomaret -Rp 87.500; Food · Today, 13:15; embedded receipt image.",
-    "notes": "Edit/Delete transaction buttons requested in brief are not shown on this screen."
+    "notes": "Edit/Delete transaction buttons requested in brief are not shown on this screen.",
+    "sourceUri": "screens/transaction-detail/TransactionDetail.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_16260556278352186961",
@@ -1026,7 +1092,7 @@
     "height": 884,
     "htmlFile": "screens/node_16260556278352186961.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back + 'Transaction' header + 'Split' badge",
       "Merchant + recorded share amount",
@@ -1041,7 +1107,9 @@
       "Back"
     ],
     "dataShown": "Sate Senayan -Rp 42.500 (Your share); Original total Rp 87.500; Paid by You; Rina Rp 25.000 & Dimas Rp 20.000 waiting.",
-    "notes": "Edit/Delete transaction buttons are not shown on this screen either."
+    "notes": "Edit/Delete transaction buttons are not shown on this screen either.",
+    "sourceUri": "screens/split-transaction-detail/SplitTransactionDetail.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_17578304922597434707",
@@ -1053,7 +1121,7 @@
     "height": 884,
     "htmlFile": "screens/node_17578304922597434707.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Brand wordmark + wallet icon",
       "Hero SVG illustration",
@@ -1070,7 +1138,9 @@
       "Continue without an account -> Guest mode"
     ],
     "dataShown": "Track your money, the easy way; Log expenses in seconds and stay calm about your monthly budget.",
-    "notes": "Uses Savvr wordmark in Stitch; app uses Miskino rebrand."
+    "notes": "Uses Savvr wordmark in Stitch; app uses Miskino rebrand.",
+    "sourceUri": "screens/auth-welcome/AuthWelcome.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_11152899182906235437",
@@ -1082,7 +1152,7 @@
     "height": 884,
     "htmlFile": "screens/node_11152899182906235437.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back button",
       "Headline + subtitle",
@@ -1102,7 +1172,9 @@
       "Log in link -> Login"
     ],
     "dataShown": "autocomplete=name, email, new-password; placeholder texts.",
-    "notes": "No confirm-password field; terms/privacy destination pages not in Stitch."
+    "notes": "No confirm-password field; terms/privacy destination pages not in Stitch.",
+    "sourceUri": "screens/auth-register-empty/AuthRegisterEmpty.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_5603623959194224798",
@@ -1114,7 +1186,7 @@
     "height": 884,
     "htmlFile": "screens/node_5603623959194224798.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "56px pill inputs with values",
       "visibility_off icon (password shown)",
@@ -1130,7 +1202,9 @@
       "Submit"
     ],
     "dataShown": "Rina Putri, rina.putri@email.com, password >= 8 chars.",
-    "notes": "Live validation feedback uses icon + color."
+    "notes": "Live validation feedback uses icon + color.",
+    "sourceUri": "screens/auth-register-filled/AuthRegisterFilled.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_16525015544906298560",
@@ -1142,7 +1216,7 @@
     "height": 884,
     "htmlFile": "screens/node_16525015544906298560.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "56px pill input with border-2 expense-text outline",
       "aria-invalid=true",
@@ -1157,7 +1231,9 @@
       "Edit email to clear error"
     ],
     "dataShown": "This email is already registered.",
-    "notes": "Clear accessible error pattern (border + icon + text)."
+    "notes": "Clear accessible error pattern (border + icon + text).",
+    "sourceUri": "screens/auth-register-error/AuthRegisterError.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_4406431707083978345",
@@ -1169,7 +1245,7 @@
     "height": 884,
     "htmlFile": "screens/node_4406431707083978345.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Disabled 56px pill inputs",
       "Primary pill CTA with SVG spinner + Creating your account..."
@@ -1181,7 +1257,9 @@
       "Inputs disabled during async WebCrypto PBKDF2 hashing"
     ],
     "dataShown": "Creating your account...",
-    "notes": "Clean loading pattern."
+    "notes": "Clean loading pattern.",
+    "sourceUri": "screens/auth-register-loading/AuthRegisterLoading.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_9816368460435058424",
@@ -1193,7 +1271,7 @@
     "height": 884,
     "htmlFile": "screens/node_9816368460435058424.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back button",
       "56px pill inputs with focus-within border-2 dark-card outline",
@@ -1212,7 +1290,9 @@
       "Create an account -> Register"
     ],
     "dataShown": "Welcome back; Log in to see your records.",
-    "notes": "autocomplete=email, current-password."
+    "notes": "autocomplete=email, current-password.",
+    "sourceUri": "screens/auth-login-empty/AuthLoginEmpty.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_15403869737994125183",
@@ -1224,7 +1304,7 @@
     "height": 884,
     "htmlFile": "screens/node_15403869737994125183.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Inputs with border-2 expense-text + aria-invalid=true",
       "Inline error icon + Wrong email or password"
@@ -1237,7 +1317,9 @@
       "Forgot password?"
     ],
     "dataShown": "Wrong email or password.",
-    "notes": "Rate limit delay message after 5 failed attempts will reuse this inline error slot."
+    "notes": "Rate limit delay message after 5 failed attempts will reuse this inline error slot.",
+    "sourceUri": "screens/auth-login-error/AuthLoginError.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_17556969161292335146",
@@ -1249,7 +1331,7 @@
     "height": 884,
     "htmlFile": "screens/node_17556969161292335146.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "User initial avatar circle",
       "Personalized Welcome back, <Name>",
@@ -1266,7 +1348,9 @@
       "Switch account -> clear prefill"
     ],
     "dataShown": "Welcome back, Rina; Use Face ID; Not Rina? Switch account.",
-    "notes": "Hide Use Face ID button when platform authenticator is unavailable."
+    "notes": "Hide Use Face ID button when platform authenticator is unavailable.",
+    "sourceUri": "screens/auth-login-returning/AuthLoginReturning.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_9997432664426667290",
@@ -1278,7 +1362,7 @@
     "height": 884,
     "htmlFile": "screens/node_9997432664426667290.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Compact header",
       "Email & Password pill inputs",
@@ -1291,7 +1375,9 @@
       "visualViewport / dvh keeps CTA above iOS keyboard without jump"
     ],
     "dataShown": "Simulated iOS keyboard in Stitch.",
-    "notes": "Use visualViewport / flex layout in app so native keyboard never covers Log in."
+    "notes": "Use visualViewport / flex layout in app so native keyboard never covers Log in.",
+    "sourceUri": "screens/auth-login-keyboard/AuthLoginKeyboard.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_13642023961907694035",
@@ -1303,7 +1389,7 @@
     "height": 884,
     "htmlFile": "screens/node_13642023961907694035.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Back button",
       "Email pill input",
@@ -1317,7 +1403,9 @@
       "Save new password -> Password Updated"
     ],
     "dataShown": "Reset your password; Enter your email and choose a new password.",
-    "notes": "Local-device only; document replacement with email token if server backend is added."
+    "notes": "Local-device only; document replacement with email token if server backend is added.",
+    "sourceUri": "screens/auth-forgot-password/AuthForgotPassword.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_9296864031229339620",
@@ -1329,7 +1417,7 @@
     "height": 884,
     "htmlFile": "screens/node_9296864031229339620.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Large neon green check circle",
       "Headline + subtitle",
@@ -1342,7 +1430,9 @@
       "Go to log in -> Login"
     ],
     "dataShown": "Password updated; You can now log in with your new password.",
-    "notes": "Matches existing SuccessView pattern."
+    "notes": "Matches existing SuccessView pattern.",
+    "sourceUri": "screens/auth-password-updated/AuthPasswordUpdated.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_1290447258119706011",
@@ -1354,7 +1444,7 @@
     "height": 884,
     "htmlFile": "screens/node_1290447258119706011.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Large neon green check circle",
       "Headline + subtitle",
@@ -1367,7 +1457,9 @@
       "Auto-redirects to Onboarding (first time) or Home after 1s"
     ],
     "dataShown": "Stitch copy: Youre all set (fix apostrophe to You\\x27re all set).",
-    "notes": "Missing apostrophe in Stitch HTML; fix in app."
+    "notes": "Missing apostrophe in Stitch HTML; fix in app.",
+    "sourceUri": "screens/auth-success/AuthSuccess.html",
+    "changedSinceLastTime": true
   },
   {
     "id": "node_8021133367797390365",
@@ -1379,7 +1471,7 @@
     "height": 884,
     "htmlFile": "screens/node_8021133367797390365.html",
     "hasStitchScreenshot": false,
-    "status": "Understood",
+    "status": "Changed since last time",
     "components": [
       "Top offline banner pill (wifi_off + No connection. You can continue without an account)",
       "Disabled/secondary form",
@@ -1394,6 +1486,8 @@
       "Try connecting again -> re-check connectivity"
     ],
     "dataShown": "No connection. You can continue without an account.",
-    "notes": "Local accounts still work offline, while banner clearly offers guest mode."
+    "notes": "Local accounts still work offline, while banner clearly offers guest mode.",
+    "sourceUri": "screens/auth-offline/AuthOffline.html",
+    "changedSinceLastTime": true
   }
 ]

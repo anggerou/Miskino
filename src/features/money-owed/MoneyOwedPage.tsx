@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppShell, TopHeader } from '../../components/layout';
 import {
-  AvatarCircle,
   Button,
   Card,
   EmptyState,
@@ -95,16 +94,13 @@ export function MoneyOwedPage() {
                   return (
                     <Card key={debt.id} variant="secondary" className="flex flex-col gap-md">
                       <div className="flex items-center justify-between gap-md">
-                        <div className="flex items-center gap-md min-w-0">
-                          <AvatarCircle initials={p?.initials ?? 'FR'} size="md" />
-                          <div className="flex flex-col min-w-0">
-                            <span className="font-title text-title-md truncate">
-                              {p?.name ?? 'Friend'}
-                            </span>
-                            <span className="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">
-                              {debt.merchant} · {formatDayHeading(debt.date)}
-                            </span>
-                          </div>
+                        <div className="flex flex-col min-w-0">
+                          <span className="font-title text-title-md truncate">
+                            {p?.name ?? 'Friend'}
+                          </span>
+                          <span className="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">
+                            {debt.merchant} · {formatDayHeading(debt.date)}
+                          </span>
                         </div>
                         <span className="font-headline text-headline-md tabular-nums shrink-0">
                           {formatRp(debt.amount)}

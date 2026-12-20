@@ -28,8 +28,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  md: 'min-h-[48px] px-xl text-label-lg',
-  lg: 'min-h-[56px] px-2xl text-label-lg',
+  md: 'min-h-[44px] px-lg text-label-md',
+  lg: 'min-h-[48px] px-xl text-label-lg',
 };
 
 export function Button({
@@ -53,7 +53,7 @@ export function Button({
       whileTap={disabled || reducedMotion ? undefined : { scale: 0.97 }}
       transition={{ duration: 0.12, ease: 'easeOut' }}
       className={[
-        'inline-flex items-center justify-center gap-sm rounded-full font-label transition-colors duration-state-change ease-state-change',
+        'inline-flex items-center justify-center gap-sm rounded-full font-label whitespace-nowrap transition-colors duration-state-change ease-state-change',
         'disabled:opacity-45 disabled:pointer-events-none select-none',
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],

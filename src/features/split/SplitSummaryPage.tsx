@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BottomSheet, TopHeader } from '../../components/layout';
 import {
-  AvatarCircle,
   Badge,
   Button,
   Card,
@@ -154,12 +153,6 @@ export function SplitSummaryPage() {
           return (
             <Card key={share.personId} variant="secondary" className="flex flex-col gap-xs">
               <div className="flex items-center justify-between gap-md">
-                <div className="flex items-center gap-md min-w-0">
-                  <AvatarCircle
-                    initials={p?.initials ?? 'FR'}
-                    size="md"
-                    tone={p?.isMe ? 'primary' : 'neutral'}
-                  />
                   <div className="flex flex-col min-w-0">
                     <span className="font-title text-title-md truncate">
                       {p?.isMe ? 'Your share' : p?.name ?? 'Friend'}
@@ -174,7 +167,6 @@ export function SplitSummaryPage() {
                         : ''}
                     </span>
                   </div>
-                </div>
                 <span className="font-headline text-headline-md tabular-nums shrink-0">
                   {formatRp(share.total)}
                 </span>

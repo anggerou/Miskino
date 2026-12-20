@@ -1,5 +1,10 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { resolveDocumentTitle } from '../lib/navigation';
+import { subscribeMultiTabEvents } from '../lib/multiTabSync';
+import { useDataStore } from '../stores/useDataStore';
+import { useSplitStore } from '../stores/useSplitStore';
+import { useUiStore } from '../stores/useUiStore';
 import { PhoneViewportFrame } from './PhoneViewportFrame';
 import { ToastViewport } from '../components/ui';
 import { HomePage } from '../features/home/HomePage';
@@ -39,9 +44,31 @@ import { AuthSuccessPage } from '../features/auth/AuthSuccessPage';
 
 function AppInit({ children }: { children: React.ReactNode }) {
   const initAuth = useAuthStore((s) => s.initAuth);
+  const location = useLocation();
+
   useEffect(() => {
     void initAuth();
   }, [initAuth]);
+
+  useEffect(() => {
+    document.title = resolveDocumentTitle(location.pathname);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    return subscribeMultiTabEvents((event) => {
+      if (event.type === 'TX_UPDATED') {
+        void useDataStore.getState().loadAll?.();
+      } else if (event.type === 'AUTH_LOGOUT') {
+        void useAuthStore.getState().logout?.();
+      } else if (event.type === 'SPLIT_DRAFT_UPDATED') {
+        void useSplitStore.persist.rehydrate();
+        useUiStore.getState().showToast('Updated in another tab', 'info');
+      } else if (event.type === 'DB_VERSION_CHANGE') {
+        useUiStore.getState().showToast('App updated in another tab. Please reload.', 'info');
+      }
+    });
+  }, []);
+
   return <>{children}</>;
 }
 

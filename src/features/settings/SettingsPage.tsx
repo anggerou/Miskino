@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppShell, BottomSheet } from '../../components/layout';
 import {
-  AvatarCircle,
   Badge,
   Button,
   Card,
@@ -18,7 +17,7 @@ import { todayIso } from '../../domain/dates';
 import { downloadFile, parseImportJson, transactionsToCsv } from '../../domain/exportImport';
 import { makeInitials } from '../../domain/money';
 import { useAuthStore } from '../../stores/useAuthStore';
-import { useDataStore } from '../../stores/useDataStore';
+import { getNewTabNavigationEnabled, setNewTabNavigationEnabled } from '../../config/featureFlags';
 import { useUiStore } from '../../stores/useUiStore';
 
 export function SettingsPage() {
@@ -44,7 +43,7 @@ export function SettingsPage() {
   const deleteAccount = useAuthStore((s) => s.deleteAccount);
   const setWebAuthnCredential = useAuthStore((s) => s.setWebAuthnCredential);
 
-  const [profileOpen, setProfileOpen] = useState(false);
+  const [newTabNav, setNewTabNav] = useState(() => getNewTabNavigationEnabled());
   const [exportOpen, setExportOpen] = useState(false);
   const [clearOpen, setClearOpen] = useState(false);
   const [changePassOpen, setChangePassOpen] = useState(false);
@@ -118,7 +117,6 @@ export function SettingsPage() {
           }}
           className="flex items-center gap-md text-left min-w-0 flex-1"
         >
-          <AvatarCircle initials={initials} size="lg" tone="primary" />
           <div className="flex flex-col min-w-0">
             <h1 className="font-headline text-headline-md truncate">{displayName}</h1>
             <p className="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">
@@ -253,6 +251,29 @@ export function SettingsPage() {
               </div>
               <Icon name="chevron_right" size={20} />
             </button>
+          </Card>
+        </section>
+
+        {/* Experimental */}
+        <section className="flex flex-col gap-sm">
+          <h2 className="font-title text-title-md px-xs">Experimental</h2>
+          <Card variant="secondary" className="p-0 overflow-hidden divide-y divide-light-outline dark:divide-dark-outline">
+            <div className="min-h-[56px] px-xl py-xs flex items-center justify-between gap-md">
+              <div className="flex flex-col min-w-0">
+                <span className="font-body text-body-lg">Open pages in new tabs</span>
+                <span className="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                  Works in the browser only
+                </span>
+              </div>
+              <ToggleSwitch
+                checked={newTabNav}
+                onChange={(v) => {
+                  setNewTabNav(v);
+                  setNewTabNavigationEnabled(v);
+                }}
+                ariaLabel="Toggle open pages in new tabs"
+              />
+            </div>
           </Card>
         </section>
 

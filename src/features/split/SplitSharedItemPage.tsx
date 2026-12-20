@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { TopHeader } from '../../components/layout';
 import {
-  AvatarCircle,
+  NamePill,
   Badge,
   Button,
   Card,
@@ -117,19 +117,14 @@ export function SplitSharedItemPage() {
           {participantIds.map((pid) => {
             const p = people.find((x) => x.id === pid);
             const selected = selectedIds.includes(pid);
-            return (
-              <button
-                key={pid}
-                type="button"
-                onClick={() => togglePerson(pid)}
-                className="flex flex-col items-center gap-1"
-              >
-                <AvatarCircle initials={p?.initials ?? 'FR'} size="lg" selected={selected} />
-                <span className="font-label text-label-sm">
-                  {p?.isMe ? 'You' : p?.name ?? 'Friend'}
-                </span>
-              </button>
-            );
+              return (
+                <NamePill
+                  key={pid}
+                  name={p?.isMe ? 'You' : p?.name ?? 'Friend'}
+                  selected={selected}
+                  onClick={() => togglePerson(pid)}
+                />
+              );
           })}
         </div>
 
@@ -165,12 +160,9 @@ export function SplitSharedItemPage() {
                   const p = people.find((x) => x.id === pid);
                   return (
                     <div key={pid} className="flex items-center justify-between gap-md">
-                      <div className="flex items-center gap-sm shrink-0">
-                        <AvatarCircle initials={p?.initials ?? 'FR'} size="sm" />
-                        <span className="font-body text-body-md">
-                          {p?.isMe ? 'You' : p?.name ?? 'Friend'}
-                        </span>
-                      </div>
+                      <span className="font-body text-body-md shrink-0">
+                        {p?.isMe ? 'You' : p?.name ?? 'Friend'}
+                      </span>
                       <TextInputPill
                         inputMode="numeric"
                         placeholder={customMode === 'amount' ? 'Rp' : '%'}

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BottomSheet, TopHeader } from '../../components/layout';
 import {
-  AvatarCircle,
+  NamePill,
   Button,
   Card,
   Chip,
@@ -177,12 +177,9 @@ export function SplitItemsPage() {
                     const count = asgn?.mode === 'qty' ? asgn.byPerson[pid] ?? 0 : 0;
                     return (
                       <div key={pid} className="flex items-center justify-between gap-md">
-                        <div className="flex items-center gap-sm min-w-0">
-                          <AvatarCircle initials={p?.initials ?? 'FR'} size="sm" selected={count > 0} />
-                          <span className="font-body text-body-md truncate">
-                            {p?.isMe ? 'You' : p?.name ?? 'Friend'}
-                          </span>
-                        </div>
+                        <span className="font-body text-body-md truncate">
+                          {p?.isMe ? 'You' : p?.name ?? 'Friend'}
+                        </span>
                         <QuantityStepper
                           value={count}
                           min={0}
@@ -200,22 +197,12 @@ export function SplitItemsPage() {
                     const p = people.find((x) => x.id === pid);
                     const isSelected = Boolean(asgn && (asgn.byPerson[pid] ?? 0) > 0);
                     return (
-                      <button
+                      <NamePill
                         key={pid}
-                        type="button"
+                        name={p?.isMe ? 'You' : p?.name ?? 'Friend'}
+                        selected={isSelected}
                         onClick={() => toggleSinglePerson(item.id, pid)}
-                        aria-pressed={isSelected}
-                        className="flex flex-col items-center gap-1"
-                      >
-                        <AvatarCircle
-                          initials={p?.initials ?? 'FR'}
-                          size="md"
-                          selected={isSelected}
-                        />
-                        <span className="text-label-sm">
-                          {p?.isMe ? 'You' : p?.name.split(' ')[0] ?? 'Friend'}
-                        </span>
-                      </button>
+                      />
                     );
                   })}
                 </div>

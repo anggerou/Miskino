@@ -3,7 +3,6 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AppShell, BottomSheet, TopHeader } from '../../components/layout';
 import {
   AmountText,
-  AvatarCircle,
   Badge,
   Button,
   Card,
@@ -222,16 +221,13 @@ export function TransactionDetailPage() {
                     const person = people.find((p) => p.id === debt.personId);
                     return (
                       <div key={debt.id} className="flex items-center justify-between gap-md">
-                        <div className="flex items-center gap-md min-w-0">
-                          <AvatarCircle initials={person?.initials ?? 'FR'} size="md" />
-                          <div className="flex flex-col min-w-0">
-                            <span className="font-label text-label-lg truncate">
-                              {person?.name ?? 'Friend'}
-                            </span>
-                            <Badge tone={debt.status === 'paid' ? 'income' : 'warning'}>
-                              {debt.status === 'paid' ? 'Paid' : 'Waiting for payment'}
-                            </Badge>
-                          </div>
+                        <div className="flex flex-col min-w-0">
+                          <span className="font-label text-label-lg truncate">
+                            {person?.name ?? 'Friend'}
+                          </span>
+                          <Badge tone={debt.status === 'paid' ? 'income' : 'warning'}>
+                            {debt.status === 'paid' ? 'Paid' : 'Waiting for payment'}
+                          </Badge>
                         </div>
                         <span className="font-label text-label-lg tabular-nums shrink-0">
                           {formatRp(debt.amount)}

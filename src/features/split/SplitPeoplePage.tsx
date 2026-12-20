@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BottomSheet, TopHeader } from '../../components/layout';
 import {
-  AvatarCircle,
+  NamePill,
   Badge,
   Button,
   Card,
@@ -116,16 +116,13 @@ export function SplitPeoplePage() {
               const p = people.find((x) => x.id === pid);
               const label = p?.isMe ? 'You' : p?.name ?? 'Friend';
               return (
-                <div key={pid} className="flex flex-col items-center gap-xs">
-                  <AvatarCircle
-                    initials={p?.initials ?? (pid === meId ? 'YO' : 'FR')}
-                    size="lg"
-                    tone={p?.isMe ? 'primary' : 'dark'}
-                    onRemove={pid === meId ? undefined : () => toggleFriend(pid)}
-                    removeLabel={`Remove ${label}`}
-                  />
-                  <span className="font-label text-label-sm max-w-[64px] truncate">{label}</span>
-                </div>
+                <NamePill
+                  key={pid}
+                  name={label}
+                  selected
+                  removable={pid !== meId}
+                  onRemove={pid === meId ? undefined : () => toggleFriend(pid)}
+                />
               );
             })}
 
@@ -156,10 +153,7 @@ export function SplitPeoplePage() {
                   onClick={() => toggleFriend(f.id)}
                   className="w-full min-h-[56px] px-xl flex items-center justify-between gap-md text-left hover:bg-light-outline/40 dark:hover:bg-dark-outline/40"
                 >
-                  <div className="flex items-center gap-md">
-                    <AvatarCircle initials={f.initials} size="sm" />
-                    <span className="font-body text-body-lg">{f.name}</span>
-                  </div>
+                  <span className="font-body text-body-lg">{f.name}</span>
                   <Icon name="add" size={20} />
                 </button>
               ))}

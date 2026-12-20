@@ -48,7 +48,7 @@ export const AuthInputPill = forwardRef<HTMLInputElement, AuthInputPillProps>(
 
         <div
           className={[
-            'min-h-14 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary flex items-center gap-sm transition-colors',
+            'min-h-12 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary flex items-center gap-sm transition-colors',
             isPassword ? 'pl-lg pr-sm' : 'px-lg',
             hasError
               ? 'border-2 border-light-expense-text dark:border-dark-expense-text'

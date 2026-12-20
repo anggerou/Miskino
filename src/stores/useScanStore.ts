@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import type { CompressedImageResult } from '../adapters/ocr/imageCompress';
 import type { ParsedReceipt } from '../domain/receiptParser';
 
@@ -13,7 +14,9 @@ interface ScanState {
   clearCapture: () => void;
 }
 
-export const useScanStore = create<ScanState>((set, get) => ({
+export const useScanStore = create<ScanState>()(
+  persist(
+    (set, get) => ({
   compressed: null,
   previewUrl: null,
   parsed: null,
@@ -40,4 +43,10 @@ export const useScanStore = create<ScanState>((set, get) => ({
     if (oldUrl) URL.revokeObjectURL(oldUrl);
     set({ compressed: null, previewUrl: null, parsed: null });
   },
-}));
+    }),
+    {
+      name: 'miskino.scan.draft',
+      partialize: (state) => ({ parsed: state.parsed, sessionCount: state.sessionCount }),
+    }
+  )
+);

@@ -10,7 +10,7 @@ export function ensureIntRp(value: number): number {
 export function formatRp(amount: number): string {
   const intVal = ensureIntRp(Math.abs(amount));
   const formatted = intVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return `Rp ${formatted}`;
+  return `Rp\u00A0${formatted}`;
 }
 
 export function formatSignedRp(amount: number, type: 'income' | 'expense' | 'neutral'): string {

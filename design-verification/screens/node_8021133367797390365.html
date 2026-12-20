@@ -1,108 +1,13 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Offline — Savvr</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" data-stitch-original-src="fe59d4688da47cb8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#C6FF3D',
-        'on-primary': '#0A0A0A',
-        'dark-card': '#0A0A0A',
-        'on-dark-card': '#FFFFFF',
-        'dark-card-muted': '#A1A1AA',
-        'warning-surface': '#FEF3C7',
-        'on-warning-surface': '#0A0A0A',
-        'light-surface': '#FFFFFF',
-        'light-on-surface': '#0A0A0A',
-        'light-surface-secondary': '#F5F5F7',
-        'light-on-surface-secondary': '#0A0A0A',
-        'light-on-surface-muted': '#52525B',
-        'light-outline': '#E5E5EA',
-        'light-income-text': '#15803D',
-        'light-expense-text': '#C62828',
-        'light-income-surface': '#DCFCE7',
-        'light-on-income-surface': '#14532D',
-        'light-expense-surface': '#FEE2E2',
-        'light-on-expense-surface': '#7F1D1D',
-        'dark-surface': '#121214',
-        'dark-on-surface': '#F5F5F7',
-        'dark-surface-secondary': '#1C1C1E',
-        'dark-on-surface-secondary': '#F5F5F7',
-        'dark-on-surface-muted': '#A1A1AA',
-        'dark-outline': '#2C2C2E',
-        'dark-income-text': '#4ADE80',
-        'dark-expense-text': '#F87171',
-        'dark-income-surface': '#14532D',
-        'dark-on-income-surface': '#DCFCE7',
-        'dark-expense-surface': '#7F1D1D',
-        'dark-on-expense-surface': '#FEE2E2',
-      },
-      borderRadius: {
-        'sm': '12px',
-        'DEFAULT': '16px',
-        'md': '20px',
-        'lg': '28px',
-        'xl': '32px',
-        'full': '9999px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        '2xl': '24px',
-        '3xl': '32px',
-        'section': '28px',
-        'page': '24px',
-      },
-      fontFamily: {
-        'display': ['"Inter"', 'sans-serif'],
-        'headline': ['"Inter"', 'sans-serif'],
-        'title': ['"Inter"', 'sans-serif'],
-        'body': ['"Inter"', 'sans-serif'],
-        'label': ['"Inter"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
-        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
-        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
-        'body-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-        'label-sm': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '280ms',
-        'surface-exit': '180ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
   <script>try { if (localStorage.getItem('savvr_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>
 </head>
@@ -110,14 +15,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-screen max-w-[390px] mx-auto px-page py-2xl flex flex-col justify-between gap-section">
     <div class="flex flex-col gap-xl">
       <!-- Offline Banner Pill -->
-      <div class="px-lg py-sm rounded-full bg-warning-surface text-on-warning-surface flex items-center gap-sm" role="status">
+      <div class="px-xl py-sm rounded-full bg-warning-surface text-on-warning-surface flex items-center gap-sm" role="status">
         <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">wifi_off</span>
         <span class="font-label text-label-md" data-design-text-token="label-md">No connection. You can continue without an account</span>
       </div>
 
       <header class="flex items-center justify-between">
-        <a href="../auth-welcome/AuthWelcome.html" aria-label="Back to welcome" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface">
-          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        <a
+          href="../auth-welcome/AuthWelcome.html"
+          aria-label="Back to welcome"
+          class="inline-flex items-center justify-center w-11 h-11 text-light-on-surface dark:text-dark-on-surface"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
         </a>
         <div class="w-12"></div>
       </header>
@@ -131,7 +40,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Email -->
         <div class="flex flex-col gap-xs">
           <label for="loginEmail" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface px-sm" data-design-text-token="label-md">Email</label>
-          <div class="min-h-14 px-lg rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline flex items-center gap-sm">
+          <div class="min-h-12 px-xl rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline flex items-center gap-sm">
             <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true">mail</span>
             <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:ring-0">
           </div>
@@ -140,7 +49,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Password -->
         <div class="flex flex-col gap-xs">
           <label for="loginPassword" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface px-sm" data-design-text-token="label-md">Password</label>
-          <div class="min-h-14 pl-lg pr-sm rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline flex items-center gap-sm">
+          <div class="min-h-12 pl-lg pr-sm rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline flex items-center gap-sm">
             <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true">lock</span>
             <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:ring-0">
             <button type="button" aria-label="Show password" class="w-10 h-10 rounded-full text-light-on-surface-muted dark:text-dark-on-surface-muted inline-flex items-center justify-center shrink-0">
@@ -149,7 +58,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-14 px-2xl rounded-full bg-primary text-on-primary font-label text-label-lg active:scale-95 transition-transform duration-state-change mt-sm">
+        <a
+          href="../home-dashboard/HomeDashboard.html"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="w-full inline-flex items-center justify-center min-h-12 px-2xl rounded-full bg-primary text-on-primary font-label text-label-lg active:scale-95 transition-transform duration-state-change mt-sm"
+        >
           <span data-design-text-token="label-lg">Continue without an account</span>
         </a>
       </form>
@@ -159,6 +74,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <button type="button" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface underline" data-design-text-token="label-md">Try connecting again</button>
     </footer>
   </div>
-
-
-</body></html>
+</body>
+</html>

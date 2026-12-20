@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { AvatarCircle, Card, SuccessView } from '../../components/ui';
+import { Card, SuccessView } from '../../components/ui';
 import { formatRp } from '../../domain/money';
 import type { DebtRecord } from '../../domain/types';
 import { useDataStore } from '../../stores/useDataStore';
@@ -43,14 +43,11 @@ export function SplitSavedPage() {
               const p = people.find((x) => x.id === debt.personId);
               return (
                 <div key={debt.id} className="flex items-center justify-between gap-sm">
-                  <div className="flex items-center gap-sm min-w-0">
-                    <AvatarCircle initials={p?.initials ?? 'FR'} size="sm" />
-                    <div className="flex flex-col min-w-0">
-                      <span className="font-label text-label-md truncate">{p?.name ?? 'Friend'}</span>
-                      <span className="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">
-                        {formatRp(debt.amount)}
-                      </span>
-                    </div>
+                  <div className="flex flex-col min-w-0">
+                    <span className="font-label text-label-md truncate">{p?.name ?? 'Friend'}</span>
+                    <span className="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">
+                      {formatRp(debt.amount)}
+                    </span>
                   </div>
                   <button
                     type="button"
