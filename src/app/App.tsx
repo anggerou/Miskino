@@ -56,6 +56,19 @@ function AppInit({ children }: { children: React.ReactNode }) {
   }, [location.pathname]);
 
   useEffect(() => {
+    const onContextMenu = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest('input, textarea, [contenteditable="true"], [contenteditable=""], .selectable')) {
+        return;
+      }
+      e.preventDefault();
+    };
+    document.addEventListener('contextmenu', onContextMenu);
+    return () => document.removeEventListener('contextmenu', onContextMenu);
+  }, []);
+
+  useEffect(() => {
     return subscribeMultiTabEvents((event) => {
       if (event.type === 'TX_UPDATED') {
         void useDataStore.getState().refresh?.();

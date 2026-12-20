@@ -75,7 +75,7 @@ export function BottomTabBar() {
       aria-label="Primary navigation"
       className="fixed bottom-0 inset-x-0 z-30 max-w-[430px] mx-auto px-md pb-safe pt-sm pointer-events-none"
     >
-      <div className="pointer-events-auto rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline p-1 flex items-center justify-between gap-1 shadow-floating-nav">
+      <div className="pointer-events-auto rounded-full ios-blur-surface border border-light-outline dark:border-dark-outline p-1 flex items-center justify-between gap-1 shadow-floating-nav">
         {LEFT_TABS.map((tab) => (
           <TabItem key={tab.to} tab={tab} reducedMotion={reducedMotion} />
         ))}

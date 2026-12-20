@@ -18,7 +18,13 @@ import { downloadFile, parseImportJson, transactionsToCsv } from '../../domain/e
 // makeInitials removed with AvatarCircle
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useDataStore } from '../../stores/useDataStore';
-import { getNewTabNavigationEnabled, setNewTabNavigationEnabled } from '../../config/featureFlags';
+import {
+  getNewTabNavigationEnabled,
+  getScannerV2Enabled,
+  setNewTabNavigationEnabled,
+  setScannerV2Enabled,
+} from '../../config/featureFlags';
+import { resetLearnedCorrections } from '../../data/learnedCorrections';
 import { useUiStore } from '../../stores/useUiStore';
 
 export function SettingsPage() {
@@ -46,6 +52,7 @@ export function SettingsPage() {
 
   const [profileOpen, setProfileOpen] = useState(false);
   const [newTabNav, setNewTabNav] = useState(() => getNewTabNavigationEnabled());
+  const [scannerV2, setScannerV2] = useState(() => getScannerV2Enabled());
   const [exportOpen, setExportOpen] = useState(false);
   const [clearOpen, setClearOpen] = useState(false);
   const [changePassOpen, setChangePassOpen] = useState(false);
@@ -276,6 +283,35 @@ export function SettingsPage() {
                 ariaLabel="Toggle open pages in new tabs"
               />
             </div>
+
+            <div className="min-h-[56px] px-xl py-xs flex items-center justify-between gap-md">
+              <div className="flex flex-col min-w-0">
+                <span className="font-body text-body-lg">Enhanced receipt scanner (V2)</span>
+                <span className="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                  On-device preprocessing &amp; math check
+                </span>
+              </div>
+              <ToggleSwitch
+                checked={scannerV2}
+                onChange={(v) => {
+                  setScannerV2(v);
+                  setScannerV2Enabled(v);
+                }}
+                ariaLabel="Toggle enhanced receipt scanner V2"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                resetLearnedCorrections(authUser?.id ?? 'guest');
+                showToast('Learned corrections reset', 'success');
+              }}
+              className="w-full min-h-[56px] px-xl py-md flex items-center justify-between gap-md text-left hover:bg-light-outline/40 dark:hover:bg-dark-outline/40"
+            >
+              <span className="font-body text-body-lg">Reset learned corrections</span>
+              <Icon name="chevron_right" size={20} className="text-light-on-surface-muted" />
+            </button>
           </Card>
         </section>
 

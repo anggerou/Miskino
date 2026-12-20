@@ -32,3 +32,63 @@ export const NEW_TAB_NAVIGATION = {
   },
   set: setNewTabNavigationEnabled,
 };
+
+const SCANNER_V2_KEY = 'miskino.flag.SCANNER_V2';
+const CLOUD_OCR_KEY = 'miskino.flag.CLOUD_OCR';
+
+export function getScannerV2Enabled(): boolean {
+  if (typeof window === 'undefined') return isNewTabNavigationDefault();
+  try {
+    const raw = window.localStorage.getItem(SCANNER_V2_KEY);
+    if (raw === 'true') return true;
+    if (raw === 'false') return false;
+  } catch {
+    // ignore
+  }
+  return isNewTabNavigationDefault();
+}
+
+export function setScannerV2Enabled(enabled: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(SCANNER_V2_KEY, enabled ? 'true' : 'false');
+  } catch {
+    // ignore
+  }
+}
+
+export interface CloudOcrConfig {
+  enabled: boolean;
+  apiKey: string;
+  endpoint: string;
+}
+
+export function getCloudOcrConfig(): CloudOcrConfig {
+  const fallback: CloudOcrConfig = {
+    enabled: false,
+    apiKey: '',
+    endpoint: 'https://api.openai.com/v1/chat/completions',
+  };
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = window.localStorage.getItem(CLOUD_OCR_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw) as Partial<CloudOcrConfig>;
+    return {
+      enabled: Boolean(parsed.enabled),
+      apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey : '',
+      endpoint: typeof parsed.endpoint === 'string' && parsed.endpoint ? parsed.endpoint : fallback.endpoint,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+export function setCloudOcrConfig(config: CloudOcrConfig): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(CLOUD_OCR_KEY, JSON.stringify(config));
+  } catch {
+    // ignore
+  }
+}
