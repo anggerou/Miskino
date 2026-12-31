@@ -4,12 +4,46 @@ import { Icon, type IconName } from '../../components/ui';
 import { formatRp } from '../../domain/money';
 import type { Wallet, WalletKind } from '../../domain/types';
 
-const KIND_META: Record<WalletKind, { label: string; icon: IconName; accent: string }> = {
-  cash: { label: 'Cash', icon: 'payments', accent: 'bg-primary text-on-primary' },
-  bank: { label: 'Bank account', icon: 'account_balance', accent: 'bg-sky-400/90 text-black' },
-  ewallet: { label: 'E-wallet', icon: 'qr_code', accent: 'bg-violet-400/90 text-black' },
-  card: { label: 'Card', icon: 'credit_card', accent: 'bg-amber-300/90 text-black' },
-  other: { label: 'Wallet', icon: 'account_balance_wallet', accent: 'bg-white/80 text-black' },
+const KIND_META: Record<
+  WalletKind,
+  { label: string; icon: IconName; accent: string; cardClass: string; mutedClass: string }
+> = {
+  cash: {
+    label: 'Cash',
+    icon: 'payments',
+    accent: 'bg-black/10 text-on-primary',
+    cardClass: 'bg-wallet-cash text-on-primary border border-black/10',
+    mutedClass: 'text-on-primary/75',
+  },
+  bank: {
+    label: 'Bank account',
+    icon: 'account_balance',
+    accent: 'bg-white/15 text-on-dark-card',
+    cardClass: 'bg-wallet-bank text-on-dark-card border border-dark-outline',
+    mutedClass: 'text-dark-card-muted',
+  },
+  ewallet: {
+    label: 'E-wallet',
+    icon: 'qr_code',
+    accent: 'bg-black/10 dark:bg-white/15 text-light-on-surface dark:text-dark-on-surface',
+    cardClass:
+      'bg-wallet-ewallet dark:bg-wallet-ewallet-dark text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline',
+    mutedClass: 'text-light-on-surface-muted dark:text-dark-on-surface-muted',
+  },
+  card: {
+    label: 'Card',
+    icon: 'credit_card',
+    accent: 'bg-white/15 text-on-dark-card',
+    cardClass: 'bg-wallet-savings text-on-dark-card border border-white/10',
+    mutedClass: 'text-white/75',
+  },
+  other: {
+    label: 'Wallet',
+    icon: 'account_balance_wallet',
+    accent: 'bg-white/15 text-on-dark-card',
+    cardClass: 'bg-wallet-other text-on-dark-card border border-white/10',
+    mutedClass: 'text-white/75',
+  },
 };
 
 export const MASKED_BALANCE = 'Rp\u00A0••••••';
@@ -22,6 +56,7 @@ export function formatWalletBalance(amount: number, hidden: boolean): string {
 export interface WalletStackProps {
   wallets: Wallet[];
   hideBalances: boolean;
+  onToggleHideBalances?: () => void;
   onEdit: (wallet: Wallet) => void;
   onAdd: () => void;
 }
@@ -40,7 +75,13 @@ const SPRING_TRANSITION = {
   mass: 0.85,
 };
 
-export function WalletStack({ wallets, hideBalances, onEdit, onAdd }: WalletStackProps) {
+export function WalletStack({
+  wallets,
+  hideBalances,
+  onToggleHideBalances,
+  onEdit,
+  onAdd,
+}: WalletStackProps) {
   const [activeId, setActiveId] = useState<string>(wallets[0]?.id ?? '');
   const [isFocused, setIsFocused] = useState(false);
   const [swipeDirection, setSwipeDirection] = useState<1 | -1>(1);
@@ -175,7 +216,7 @@ export function WalletStack({ wallets, hideBalances, onEdit, onAdd }: WalletStac
                   }
                 }}
                 transition={SPRING_TRANSITION}
-                className="absolute inset-x-0 rounded-xl bg-dark-card text-on-dark-card border border-dark-outline text-left shadow-[0_10px_30px_rgba(0,0,0,0.28)] select-none"
+                className={`absolute inset-x-0 rounded-card ${meta.cardClass} text-left shadow-[0_10px_30px_rgba(0,0,0,0.28)] select-none`}
                 style={{
                   top: i * PEEK,
                   height: CARD_HEIGHT,
@@ -186,7 +227,7 @@ export function WalletStack({ wallets, hideBalances, onEdit, onAdd }: WalletStac
               >
                 <div className="flex h-full flex-col justify-between p-xl">
                   <div className="flex items-center justify-between gap-sm">
-                    <span className="inline-flex items-center gap-xs text-label-sm text-dark-card-muted">
+                    <span className={`inline-flex items-center gap-xs text-label-sm ${meta.mutedClass}`}>
                       <span
                         className={`inline-flex h-7 w-7 items-center justify-center rounded-full ${meta.accent}`}
                       >
@@ -195,17 +236,17 @@ export function WalletStack({ wallets, hideBalances, onEdit, onAdd }: WalletStac
                       {meta.label}
                     </span>
                     {wallet.last4 && (
-                      <span className="text-label-sm text-dark-card-muted tabular-nums">
+                      <span className={`text-label-sm ${meta.mutedClass} tabular-nums`}>
                         •••• {wallet.last4}
                       </span>
                     )}
                   </div>
 
                   <div className="flex flex-col gap-0.5">
-                    <span className="font-label text-label-md text-dark-card-muted truncate">
+                    <span className={`font-label text-label-md ${meta.mutedClass} truncate`}>
                       {wallet.name}
                     </span>
-                    <span className="font-display text-display-lg-mobile text-on-dark-card tabular-nums">
+                    <span className="font-display text-display-lg-mobile tabular-nums">
                       {formatWalletBalance(wallet.balance, hideBalances)}
                     </span>
                   </div>
@@ -286,9 +327,11 @@ export function WalletStack({ wallets, hideBalances, onEdit, onAdd }: WalletStac
                   {(() => {
                     const meta = KIND_META[activeWallet.kind] ?? KIND_META.other;
                     return (
-                      <div className="flex h-full flex-col justify-between p-2xl">
+                      <div
+                        className={`flex h-full flex-col justify-between p-2xl rounded-card ${meta.cardClass}`}
+                      >
                         <div className="flex items-center justify-between gap-sm">
-                          <span className="inline-flex items-center gap-xs text-label-md text-dark-card-muted">
+                          <span className={`inline-flex items-center gap-xs text-label-md ${meta.mutedClass}`}>
                             <span
                               className={`inline-flex h-8 w-8 items-center justify-center rounded-full ${meta.accent}`}
                             >
@@ -297,19 +340,35 @@ export function WalletStack({ wallets, hideBalances, onEdit, onAdd }: WalletStac
                             {meta.label}
                           </span>
                           {activeWallet.last4 && (
-                            <span className="text-label-md text-dark-card-muted tabular-nums">
+                            <span className={`text-label-md ${meta.mutedClass} tabular-nums`}>
                               •••• {activeWallet.last4}
                             </span>
                           )}
                         </div>
 
                         <div className="flex flex-col gap-1">
-                          <span className="font-label text-label-lg text-dark-card-muted truncate">
+                          <span className={`font-label text-label-lg ${meta.mutedClass} truncate`}>
                             {activeWallet.name}
                           </span>
-                          <span className="font-display text-display-lg-mobile text-on-dark-card tabular-nums">
-                            {formatWalletBalance(activeWallet.balance, hideBalances)}
-                          </span>
+                          <div className="flex items-center gap-sm">
+                            <span className="font-display text-display-lg-mobile tabular-nums">
+                              {formatWalletBalance(activeWallet.balance, hideBalances)}
+                            </span>
+                            {onToggleHideBalances && (
+                              <button
+                                type="button"
+                                aria-label={hideBalances ? 'Show balances' : 'Hide balances'}
+                                aria-pressed={hideBalances}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  onToggleHideBalances();
+                                }}
+                                className="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-black/10 dark:hover:bg-white/10 active:scale-95 transition-transform"
+                              >
+                                <Icon name={hideBalances ? 'visibility_off' : 'visibility'} size={20} />
+                              </button>
+                            )}
+                          </div>
                         </div>
                       </div>
                     );

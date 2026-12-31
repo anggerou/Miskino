@@ -48,6 +48,14 @@ const config: Config = {
         'dark-expense-surface': '#7F1D1D',
         'dark-on-expense-surface': '#FEE2E2',
       },
+      backgroundImage: {
+        'wallet-cash': 'linear-gradient(135deg, #C6FF3D 0%, #A8F000 100%)',
+        'wallet-bank': 'linear-gradient(135deg, #0A0A0A 0%, #2B2B2B 100%)',
+        'wallet-ewallet': 'linear-gradient(135deg, #FFFFFF 0%, #E9E9EE 100%)',
+        'wallet-ewallet-dark': 'linear-gradient(135deg, #2C2C2E 0%, #3A3A3C 100%)',
+        'wallet-savings': 'linear-gradient(135deg, #0F3D2E 0%, #1F6B4F 100%)',
+        'wallet-other': 'linear-gradient(135deg, #3A3A3C 0%, #5A5A5E 100%)',
+      },
       borderRadius: {
         sm: '12px',
         DEFAULT: '16px',

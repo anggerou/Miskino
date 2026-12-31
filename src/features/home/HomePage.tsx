@@ -139,6 +139,7 @@ export function HomePage() {
                 <WalletStack
                   wallets={wallets}
                   hideBalances={hideBalances}
+                  onToggleHideBalances={toggleHideBalances}
                   onEdit={() => navigate('/wallets')}
                   onAdd={() => navigate('/wallets')}
                 />
