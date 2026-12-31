@@ -79,6 +79,7 @@ export default async function handler(req: ReqLike, res: ResLike) {
   const timeoutMs = Number(process.env.DEEPSEEK_REQUEST_TIMEOUT_MS) || 25000;
   const candidates = pool.getOrderForRequest();
 
+  let lastFailure = 'unknown error';
   for (let i = 0; i < candidates.length; i++) {
     const entry = candidates[i];
     pool.recordRequest(entry);
@@ -96,8 +97,13 @@ export default async function handler(req: ReqLike, res: ResLike) {
 
     if (result.invalidKey) {
       pool.markUnhealthy(entry);
+      lastFailure = 'invalid API key';
+    } else if (result.invalidJson) {
+      pool.markCooldown(entry, 30);
+      lastFailure = 'AI returned invalid JSON';
     } else {
       pool.markCooldown(entry, result.retryAfterSec ?? 60);
+      lastFailure = `upstream HTTP ${result.status}`;
     }
   }
 
@@ -105,5 +111,5 @@ export default async function handler(req: ReqLike, res: ResLike) {
     return res.status(429).json({ error: 'Scanner key is cooling down. Please try again shortly.' });
   }
 
-  return res.status(502).json({ error: 'Scanner key failed or is cooling down' });
+  return res.status(502).json({ error: `DeepSeek scan failed: ${lastFailure}` });
 }

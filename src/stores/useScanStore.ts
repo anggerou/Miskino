@@ -8,8 +8,10 @@ interface ScanState {
   previewUrl: string | null;
   parsed: ParsedReceipt | null;
   sessionCount: number;
+  scanError: string | null;
   setCaptured: (compressed: CompressedImageResult, previewUrl: string) => void;
   setParsed: (parsed: ParsedReceipt | null) => void;
+  setScanError: (error: string | null) => void;
   incrementSession: () => void;
   clearCapture: () => void;
 }
@@ -21,17 +23,22 @@ export const useScanStore = create<ScanState>()(
   previewUrl: null,
   parsed: null,
   sessionCount: 0,
+  scanError: null,
 
   setCaptured(compressed, previewUrl) {
     const oldUrl = get().previewUrl;
     if (oldUrl && oldUrl !== previewUrl) {
       URL.revokeObjectURL(oldUrl);
     }
-    set({ compressed, previewUrl, parsed: null });
+    set({ compressed, previewUrl, parsed: null, scanError: null });
   },
 
   setParsed(parsed) {
     set({ parsed });
+  },
+
+  setScanError(error) {
+    set({ scanError: error });
   },
 
   incrementSession() {
@@ -41,7 +48,7 @@ export const useScanStore = create<ScanState>()(
   clearCapture() {
     const oldUrl = get().previewUrl;
     if (oldUrl) URL.revokeObjectURL(oldUrl);
-    set({ compressed: null, previewUrl: null, parsed: null });
+    set({ compressed: null, previewUrl: null, parsed: null, scanError: null });
   },
     }),
     {

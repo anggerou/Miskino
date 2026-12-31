@@ -13,6 +13,7 @@ export function ScanProcessingPage() {
   const compressed = useScanStore((s) => s.compressed);
   const previewUrl = useScanStore((s) => s.previewUrl);
   const setParsed = useScanStore((s) => s.setParsed);
+  const setScanError = useScanStore((s) => s.setScanError);
   const categories = useDataStore((s) => s.categories);
 
   const [progress, setProgress] = useState(5);
@@ -37,8 +38,11 @@ export function ScanProcessingPage() {
         } else {
           navigate('/scan/result', { replace: true });
         }
-      } catch {
-        if (!cancelled) navigate('/scan/error', { replace: true });
+      } catch (err) {
+        if (!cancelled) {
+          setScanError(err instanceof Error ? err.message : String(err));
+          navigate('/scan/error', { replace: true });
+        }
       }
     }
 

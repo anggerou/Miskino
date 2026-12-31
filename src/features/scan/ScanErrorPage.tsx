@@ -6,6 +6,7 @@ import { useScanStore } from '../../stores/useScanStore';
 export function ScanErrorPage() {
   const navigate = useNavigate();
   const previewUrl = useScanStore((s) => s.previewUrl);
+  const scanError = useScanStore((s) => s.scanError);
 
   return (
     <div className="min-h-[100dvh] w-full px-page pt-safe pb-safe flex flex-col justify-between gap-lg">
@@ -23,6 +24,11 @@ export function ScanErrorPage() {
           <p className="font-body text-body-md">
             Your photo is still attached. You can try another shot or type the amount yourself.
           </p>
+          {scanError && (
+            <p className="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted break-words">
+              {scanError}
+            </p>
+          )}
         </Card>
       </main>
 

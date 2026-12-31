@@ -158,8 +158,15 @@ export class DeepSeekReceiptReader implements ReceiptReader {
     });
 
     if (!res.ok) {
+      let bodyError = '';
+      try {
+        const body = (await res.json()) as { error?: string };
+        if (body?.error) bodyError = ` — ${body.error}`;
+      } catch {
+        // ignore non-JSON error body
+      }
       const detail = res.status === 503 ? ' (DEEPSEEK_API_KEY not configured on the server)' : '';
-      throw new Error(`DeepSeek scan failed: HTTP ${res.status}${detail}`);
+      throw new Error(`DeepSeek scan failed: HTTP ${res.status}${detail}${bodyError}`);
     }
 
     const json = (await res.json()) as { ok?: boolean; receipt?: ProxyReceiptPayload };
