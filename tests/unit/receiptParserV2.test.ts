@@ -68,4 +68,30 @@ Total 99.000
     expect(res.uncertainFields).toContain('total');
     expect(reconcileReceiptMath(res.items, 0, 0, 0, 0, 99000).reconciled).toBe(false);
   });
+
+  it('handles multi-line qty@price items and ignores dates, queue numbers, modifiers and payment lines', () => {
+    const raw = `
+Kopi Konnichiwa Tomang
+Tanggal : 29-12-2026
+Matcha Latte R
+1x @30.000 30.000
+Normal
+1x @0
+1 item
+Grand Total : 30.000
+OVO : 30.000
+- Thank You -
+Nomor antrian
+20
+Tunggu nomor kamu dipanggil
+`;
+    const res = parseReceiptTextV2(raw, CATEGORIES, new Date('2026-12-29T12:00:00Z'));
+    expect(res.merchant).toBe('Kopi Konnichiwa Tomang');
+    expect(res.date).toBe('2026-12-29');
+    expect(res.items).toHaveLength(1);
+    expect(res.items[0]).toMatchObject({ name: 'Matcha Latte R', qty: 1, lineTotal: 30000 });
+    expect(res.totalAmount).toBe(30000);
+    expect(res.uncertainFields).not.toContain('total');
+    expect(res.uncertainFields).not.toContain('items');
+  });
 });

@@ -224,40 +224,92 @@ export function parseReceiptTextV2(
   let explicitTotalFound = false;
   const items: ReceiptLineItem[] = [];
 
+  // Lines that are clearly NOT product items, even though they may end in a number.
+  const DATE_LINE_RE = /^(?:tanggal|tgl|date)?\s*[:\-]?\s*\d{1,2}[-/.]\d{1,2}(?:[-/.]\d{2,4})?$/i;
+  const NON_ITEM_RE =
+    /\b(?:tanggal|tgl|date|waktu|time|kasir|cashier|antrian|queue|nomor|nomer|no\.?\s*(?:trans|struk|order|nota|ref|pesanan)?|item|items|jumlah\s*item|thank|terima\s*kasih|npwp|telp|tel\b|phone|hp|wa|www|http|instagram|member|poin|point|voucher|promo|order|pesanan|meja|table|normal|less\s*sugar|hot|iced|large|small|regular)\b/i;
+
+  let pendingName: string | null = null;
+
   for (const line of lines) {
-    if (/^\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}$/.test(line)) continue;
+    if (DATE_LINE_RE.test(line)) {
+      pendingName = null;
+      continue;
+    }
+
     const amtMatch = line.match(/(?:-?\s*(?:rp|idr)?\.?\s*)([0-9OoIl|SsBZ][0-9OoIl|SsBZ.,]{1,14})\s*$/i);
-    if (!amtMatch) continue;
+    if (!amtMatch) {
+      // A line without an amount may be the product name for the next quantity line.
+      const candidate = line.replace(/^[^A-Za-z0-9]+/, '').trim();
+      if (
+        candidate.length >= 2 &&
+        candidate.length <= 40 &&
+        /[A-Za-z]{2,}/.test(candidate) &&
+        !NON_ITEM_RE.test(candidate)
+      ) {
+        pendingName = candidate;
+      } else {
+        pendingName = null;
+      }
+      continue;
+    }
+
     const amt = parseIndonesianRp(amtMatch[1]);
     if (amt <= 0) continue;
 
     if (/\b(?:pb\s*1|ppn|pajak|tax)\b/i.test(line)) {
       taxAmount += amt;
+      pendingName = null;
       continue;
     }
     if (/\b(?:service|svc|sc)\b/i.test(line)) {
       serviceAmount += amt;
+      pendingName = null;
       continue;
     }
     if (/\b(?:diskon|discount|promo|potongan|hemat)\b/i.test(line)) {
       discountAmount += amt;
+      pendingName = null;
       continue;
     }
     if (/\b(?:ongkir|delivery|biaya\s*layanan)\b/i.test(line)) {
       deliveryAmount += amt;
+      pendingName = null;
       continue;
     }
     if (TOTAL_PRIORITY_RE.test(line) && !PAYMENT_OR_SUBTOTAL_RE.test(line)) {
       grandTotal = amt;
       explicitTotalFound = true;
+      pendingName = null;
       continue;
     }
     if (PAYMENT_OR_SUBTOTAL_RE.test(line)) {
+      pendingName = null;
       continue;
     }
 
     const namePart = line.slice(0, amtMatch.index).trim();
+
+    // Quantity/unit-price-only lines like "1x @30.000" or "@30.000" take their name from the previous line.
+    const priceOnly = namePart.match(/^(?:(\d+)\s*[xX*]\s*)?@?\s*[0-9OoIl|SsBZ.,]*$/);
+    if (priceOnly) {
+      if (!pendingName) continue;
+      const qty = Math.max(1, Number.parseInt(priceOnly[1] ?? '1', 10) || 1);
+      items.push({
+        id: generateId('item'),
+        name: pendingName,
+        qty,
+        unitPrice: Math.max(0, Math.round(amt / qty)),
+        lineTotal: amt,
+        categoryId: merchantMatch.categoryId ?? 'cat_food',
+      });
+      pendingName = null;
+      continue;
+    }
+
+    if (NON_ITEM_RE.test(namePart)) continue;
     if (namePart.length < 2) continue;
+
     const qtyMatch = namePart.match(/^(\d+)\s*[xX*]\s+(.+)$/) ?? namePart.match(/^(.+?)\s+[xX*]?\s*(\d+)$/);
     let qty = 1;
     let name = namePart;
@@ -270,6 +322,7 @@ export function parseReceiptTextV2(
         qty = Math.max(1, Number.parseInt(qtyMatch[2], 10));
       }
     }
+    if (!/[A-Za-z]{2,}/.test(name)) continue;
 
     items.push({
       id: generateId('item'),
@@ -279,6 +332,7 @@ export function parseReceiptTextV2(
       lineTotal: amt,
       categoryId: merchantMatch.categoryId ?? 'cat_food',
     });
+    pendingName = null;
   }
 
   const itemsSum = items.reduce((s, i) => s + i.lineTotal, 0);

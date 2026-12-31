@@ -165,11 +165,16 @@ export class DeepSeekReceiptReader implements ReceiptReader {
       });
 
       if (!res.ok) {
+        console.warn(
+          `[scan] DeepSeek scan failed (HTTP ${res.status}); falling back to on-device OCR.` +
+            (res.status === 503 ? ' Is DEEPSEEK_API_KEY set?' : '')
+        );
         return this.fallback.read(image, categories, onProgress);
       }
 
       const json = (await res.json()) as { ok?: boolean; receipt?: ProxyReceiptPayload };
       if (!json.ok || !json.receipt) {
+        console.warn('[scan] DeepSeek returned no receipt data; falling back to on-device OCR.');
         return this.fallback.read(image, categories, onProgress);
       }
 
