@@ -281,7 +281,7 @@ export function SettingsPage() {
               />
             </div>
 
-            <div className="min-h-[56px] px-xl py-xs flex items-center justify-between gap-md">
+            <button
               type="button"
               onClick={() => {
                 resetLearnedCorrections(authUser?.id ?? 'guest');

@@ -4,6 +4,8 @@ import { TopHeader } from '../../components/layout';
 import { Button, Card } from '../../components/ui';
 import { isStandalonePwa } from '../../lib/navigation';
 import { getNewTabNavigationEnabled } from '../../config/featureFlags';
+import { getReceiptReader } from '../../adapters/ocr';
+import { useDataStore } from '../../stores/useDataStore';
 import { useUiStore } from '../../stores/useUiStore';
 
 function detectWasmSimd(): boolean {
@@ -113,15 +115,13 @@ export function CameraDebugPage() {
       if (!blob) throw new Error('canvas.toBlob returned null');
       setCaptureResult(`PASS: ${blob.type}, ${blob.size} bytes`);
 
-      setOcrResult('Loading Tesseract...');
-      const { createWorker } = await import('tesseract.js');
-      const worker = await createWorker('eng');
-      try {
-        const res = await worker.recognize(blob);
-        setOcrResult(`PASS: Recognized ${res.data.text.trim().length} chars`);
-      } finally {
-        await worker.terminate();
-      }
+      setOcrResult('Scanning with DeepSeek...');
+      const reader = getReceiptReader();
+      const categories = useDataStore.getState().categories;
+      const parsed = await reader.read(blob, categories);
+      setOcrResult(
+        `PASS: ${parsed.merchant} — total ${parsed.totalAmount} — ${parsed.items.length} item(s)`
+      );
     } catch (err) {
       const e = err as Error;
       setOcrResult(`FAIL: ${e?.name || 'Error'} — ${e?.message || String(err)}`);
@@ -166,7 +166,7 @@ export function CameraDebugPage() {
           Run live getUserMedia test
         </Button>
         <Button fullWidth variant="secondary" onClick={() => void runCaptureAndOcrTest()}>
-          Run test capture + OCR
+          Run test capture + AI scan
         </Button>
         <Button fullWidth variant="dark" onClick={() => void copyReport()}>
           Copy report
