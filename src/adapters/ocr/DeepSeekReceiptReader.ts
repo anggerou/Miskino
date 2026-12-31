@@ -126,6 +126,19 @@ export function mapDeepSeekToParsedReceipt(
   };
 }
 
+function blobToBase64(blob: Blob): Promise<string> {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const str = String(reader.result);
+      const idx = str.indexOf(',');
+      resolve(idx >= 0 ? str.slice(idx + 1) : str);
+    };
+    reader.onerror = () => reject(new Error('Failed to encode image'));
+    reader.readAsDataURL(blob);
+  });
+}
+
 export class DeepSeekReceiptReader implements ReceiptReader {
   readonly name = 'deepseek-vision-proxy';
 
@@ -135,17 +148,20 @@ export class DeepSeekReceiptReader implements ReceiptReader {
     onProgress?: (progressPct: number) => void
   ): Promise<ParsedReceipt> {
     onProgress?.(15);
-    const compressed = await compressReceiptImage(image, 1600, 0.85);
-    const base64 = await new Promise<string>((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const str = String(reader.result);
-        const idx = str.indexOf(',');
-        resolve(idx >= 0 ? str.slice(idx + 1) : str);
-      };
-      reader.onerror = () => reject(new Error('Failed to encode image'));
-      reader.readAsDataURL(compressed.blob);
-    });
+    // Compress down until the base64 payload is small enough for a serverless request body.
+    let compressed = await compressReceiptImage(image, 1280, 0.78);
+    let base64 = await blobToBase64(compressed.blob);
+    const MAX_BASE64 = 1_400_000; // ~1 MB binary
+    const fallbackPresets: Array<[number, number]> = [
+      [1024, 0.7],
+      [900, 0.62],
+      [720, 0.55],
+    ];
+    for (const [maxEdge, quality] of fallbackPresets) {
+      if (base64.length <= MAX_BASE64) break;
+      compressed = await compressReceiptImage(image, maxEdge, quality);
+      base64 = await blobToBase64(compressed.blob);
+    }
 
     onProgress?.(45);
     const res = await fetch('/api/scan-receipt', {

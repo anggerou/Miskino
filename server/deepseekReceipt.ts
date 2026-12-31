@@ -160,7 +160,14 @@ export function validateDeepSeekReceiptJson(raw: unknown): DeepSeekReceiptRespon
 
 export type DeepSeekCallResult =
   | { ok: true; data: DeepSeekReceiptResponse }
-  | { ok: false; status: number; retryAfterSec?: number; invalidKey?: boolean; invalidJson?: boolean };
+  | {
+      ok: false;
+      status: number;
+      retryAfterSec?: number;
+      invalidKey?: boolean;
+      invalidJson?: boolean;
+      detail?: string;
+    };
 
 export async function callDeepSeekReceiptApi(params: {
   apiKey: string;
@@ -212,11 +219,18 @@ export async function callDeepSeekReceiptApi(params: {
       const retryAfterHeader = res.headers.get('retry-after');
       const retryAfterSec = retryAfterHeader ? Number.parseInt(retryAfterHeader, 10) : undefined;
       const invalidKey = res.status === 401 || res.status === 403;
+      let detail = '';
+      try {
+        detail = (await res.text()).slice(0, 300);
+      } catch {
+        // ignore
+      }
       return {
         ok: false,
         status: res.status,
         retryAfterSec: Number.isFinite(retryAfterSec) ? retryAfterSec : undefined,
         invalidKey,
+        detail,
       };
     }
 

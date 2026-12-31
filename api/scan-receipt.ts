@@ -9,17 +9,38 @@ const rateLimiter = new IpRateLimiter(
   Number(process.env.SCAN_RATE_LIMIT_PER_10_MIN) || 20
 );
 
+function normalizeOrigin(origin: string): string {
+  return origin.trim().replace(/\/+$/, '');
+}
+
 function getAllowedOrigins(): string[] {
   return (process.env.ALLOWED_ORIGINS ?? '')
     .split(',')
-    .map((s) => s.trim())
+    .map(normalizeOrigin)
     .filter(Boolean);
+}
+
+interface ScanBody {
+  mimeType?: string;
+  imageBase64?: string;
 }
 
 interface ReqLike {
   method?: string;
   headers: Record<string, string | string[] | undefined>;
-  body?: { mimeType?: string; imageBase64?: string };
+  body?: ScanBody | string | null;
+}
+
+function parseBody(body: ReqLike['body']): ScanBody {
+  if (!body) return {};
+  if (typeof body === 'string') {
+    try {
+      return JSON.parse(body) as ScanBody;
+    } catch {
+      return {};
+    }
+  }
+  return body;
 }
 
 interface ResLike {
@@ -30,10 +51,20 @@ interface ResLike {
 }
 
 export default async function handler(req: ReqLike, res: ResLike) {
+  try {
+    return await handleRequest(req, res);
+  } catch (err) {
+    console.error('[scan-receipt] unhandled error', err);
+    const message = err instanceof Error ? err.message : String(err);
+    return res.status(500).json({ error: `Internal error: ${message}` });
+  }
+}
+
+async function handleRequest(req: ReqLike, res: ResLike) {
   const origin = String(req.headers.origin ?? '');
   const allowedOrigins = getAllowedOrigins();
-  if (allowedOrigins.length > 0 && origin && !allowedOrigins.includes(origin)) {
-    return res.status(403).json({ error: 'Origin not allowed' });
+  if (allowedOrigins.length > 0 && origin && !allowedOrigins.includes(normalizeOrigin(origin))) {
+    return res.status(403).json({ error: `Origin not allowed (${origin})` });
   }
   if (origin) {
     res.setHeader('Access-Control-Allow-Origin', origin);
@@ -62,8 +93,9 @@ export default async function handler(req: ReqLike, res: ResLike) {
     return res.status(503).json({ error: 'DEEPSEEK_API_KEY not configured' });
   }
 
-  const mimeType = req.body?.mimeType ?? '';
-  const imageBase64 = req.body?.imageBase64 ?? '';
+  const body = parseBody(req.body);
+  const mimeType = body.mimeType ?? '';
+  const imageBase64 = body.imageBase64 ?? '';
   if (!ALLOWED_MIMES.has(mimeType)) {
     return res.status(400).json({ error: 'Only image/jpeg and image/png are supported' });
   }
@@ -99,11 +131,15 @@ export default async function handler(req: ReqLike, res: ResLike) {
       pool.markUnhealthy(entry);
       lastFailure = 'invalid API key';
     } else if (result.invalidJson) {
-      pool.markCooldown(entry, 30);
+      pool.markCooldown(entry, 10);
       lastFailure = 'AI returned invalid JSON';
     } else {
-      pool.markCooldown(entry, result.retryAfterSec ?? 60);
-      lastFailure = `upstream HTTP ${result.status}`;
+      // Only cool down on transient/rate-limit errors; a 400 (e.g. image rejected) should not block retries.
+      if (result.status === 429 || result.status >= 500) {
+        pool.markCooldown(entry, result.retryAfterSec ?? 30);
+      }
+      const tail = result.detail ? ` — ${result.detail.replace(/\s+/g, ' ').trim()}` : '';
+      lastFailure = `upstream HTTP ${result.status}${tail}`;
     }
   }
 
