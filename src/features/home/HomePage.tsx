@@ -115,16 +115,18 @@ export function HomePage() {
                   <span className="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
                     Total balance
                   </span>
-                  <p className="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums">
-                    {hideBalances ? MASKED_BALANCE : formatWalletBalance(totalBalance, false)}
-                  </p>
+                  <div className="flex items-center gap-xs">
+                    <p className="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                      {hideBalances ? MASKED_BALANCE : formatWalletBalance(totalBalance, false)}
+                    </p>
+                    <IconButton
+                      icon={hideBalances ? 'visibility_off' : 'visibility'}
+                      aria-label={hideBalances ? 'Show balances' : 'Hide balances'}
+                      onClick={toggleHideBalances}
+                    />
+                  </div>
                 </div>
                 <div className="flex items-center gap-xs shrink-0">
-                  <IconButton
-                    icon={hideBalances ? 'visibility_off' : 'visibility'}
-                    aria-label={hideBalances ? 'Show balances' : 'Hide balances'}
-                    onClick={toggleHideBalances}
-                  />
                   <IconButton
                     icon="account_balance_wallet"
                     aria-label="Manage wallets and cards"
@@ -146,9 +148,17 @@ export function HomePage() {
                     <span className="font-body text-body-md text-dark-card-muted">Current balance</span>
                     <Badge tone="dark">{formatMonthName(monthIso)}</Badge>
                   </div>
-                  <p className="font-display text-display-lg-mobile text-on-dark-card tabular-nums">
-                    {hideBalances ? MASKED_BALANCE : formatWalletBalance(totalBalance, false)}
-                  </p>
+                  <div className="flex items-center gap-xs">
+                    <p className="font-display text-display-lg-mobile text-on-dark-card tabular-nums">
+                      {hideBalances ? MASKED_BALANCE : formatWalletBalance(totalBalance, false)}
+                    </p>
+                    <IconButton
+                      icon={hideBalances ? 'visibility_off' : 'visibility'}
+                      aria-label={hideBalances ? 'Show balances' : 'Hide balances'}
+                      onClick={toggleHideBalances}
+                      className="text-dark-card-muted hover:text-on-dark-card"
+                    />
+                  </div>
                   <Button
                     fullWidth
                     variant="secondary"
