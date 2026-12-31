@@ -13,7 +13,7 @@ import {
   WarningPill,
 } from '../../components/ui';
 import { formatDayHeading, formatTimeNow } from '../../domain/dates';
-import { formatRp, generateId, parseRpInput } from '../../domain/money';
+import { formatRp, generateId } from '../../domain/money';
 import type { Transaction } from '../../domain/types';
 import { useDataStore } from '../../stores/useDataStore';
 import { useScanStore } from '../../stores/useScanStore';
@@ -38,7 +38,7 @@ export function ScanResultPage() {
 
   const [photoOpen, setPhotoOpen] = useState(false);
   const [catSheetOpen, setCatSheetOpen] = useState(false);
-  const [editField, setEditField] = useState<'total' | 'merchant' | 'date' | null>(null);
+  const [editField, setEditField] = useState<'merchant' | 'date' | null>(null);
   const [draftValue, setDraftValue] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -58,10 +58,16 @@ export function ScanResultPage() {
     expenseCategories.find((c) => c.id === parsed.suggestedCategoryId) ?? expenseCategories[0];
   const merchantUncertain = parsed.uncertainFields.includes('merchant');
   const totalUncertain = parsed.uncertainFields.includes('total');
+  const isPayment = parsed.documentType === 'payment';
+  const itemsSum = parsed.items.reduce((acc, i) => acc + i.lineTotal, 0);
+  const hasAdjustments =
+    parsed.discountAmount > 0 ||
+    parsed.taxAmount > 0 ||
+    parsed.serviceAmount > 0 ||
+    parsed.deliveryAmount > 0;
 
-  const openFieldEdit = (field: 'total' | 'merchant' | 'date') => {
+  const openFieldEdit = (field: 'merchant' | 'date') => {
     setEditField(field);
-    if (field === 'total') setDraftValue(String(parsed.totalAmount));
     if (field === 'merchant') setDraftValue(parsed.merchant);
     if (field === 'date') setDraftValue(parsed.date);
   };
@@ -69,9 +75,7 @@ export function ScanResultPage() {
   const applyFieldEdit = () => {
     if (!editField) return;
     const nextUncertain = parsed.uncertainFields.filter((f) => f !== editField);
-    if (editField === 'total') {
-      setParsed({ ...parsed, totalAmount: parseRpInput(draftValue), uncertainFields: nextUncertain });
-    } else if (editField === 'merchant') {
+    if (editField === 'merchant') {
       setParsed({ ...parsed, merchant: draftValue.trim() || 'Store', uncertainFields: nextUncertain });
     } else if (editField === 'date') {
       setParsed({ ...parsed, date: draftValue || parsed.date, uncertainFields: nextUncertain });
@@ -144,7 +148,7 @@ export function ScanResultPage() {
         <div className="flex items-center justify-between gap-sm">
           <div className="flex items-center gap-sm">
             <Badge tone="primary" icon="check_circle">
-              Receipt found
+              {isPayment ? 'Payment found' : 'Receipt found'}
             </Badge>
             {sessionCount > 0 && (
               <Badge tone="dark" icon="layers">
@@ -166,7 +170,7 @@ export function ScanResultPage() {
             onClick={() => setPhotoOpen(true)}
             className="w-full h-36 rounded-lg overflow-hidden relative bg-dark-surface-secondary"
           >
-            <img src={previewUrl} alt="Scanned receipt" className="w-full h-full object-cover" />
+            <img src={previewUrl} alt="Scanned document" className="w-full h-full object-cover" />
             <span className="absolute bottom-2 right-2 px-md py-1 rounded-full bg-black/60 text-white text-label-sm">
               Tap photo to enlarge
             </span>
@@ -177,27 +181,38 @@ export function ScanResultPage() {
       {/* Confirmation Sheet */}
       <div className="rounded-t-[32px] bg-light-surface dark:bg-dark-surface px-page pt-xl pb-safe flex flex-col gap-md">
         <Card variant="secondary" className="p-0 overflow-hidden divide-y divide-light-outline dark:divide-dark-outline">
-          {/* Total */}
-          <button
-            type="button"
-            onClick={() => openFieldEdit('total')}
-            className="w-full min-h-[64px] px-xl py-md flex items-center justify-between gap-md text-left"
-          >
-            <div className="flex flex-col gap-0.5">
+          {/* Total — always calculated, never manually typed */}
+          <div className="w-full min-h-[64px] px-xl py-md flex items-start justify-between gap-md">
+            <div className="flex flex-col gap-0.5 min-w-0">
               <div className="flex items-center gap-sm">
                 <span className="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                  Total
+                  {isPayment ? 'Amount paid' : 'Total (calculated)'}
                 </span>
                 {totalUncertain && <WarningPill />}
               </div>
               <span className="font-display text-display-lg-mobile tabular-nums">
                 {formatRp(parsed.totalAmount)}
               </span>
+              {!isPayment && parsed.items.length > 0 && (
+                <div className="mt-sm flex flex-col gap-0.5 text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">
+                  <span>Items subtotal · {formatRp(itemsSum)}</span>
+                  {parsed.discountAmount > 0 && (
+                    <span>− Discount · {formatRp(parsed.discountAmount)}</span>
+                  )}
+                  {parsed.taxAmount > 0 && <span>+ Tax · {formatRp(parsed.taxAmount)}</span>}
+                  {parsed.serviceAmount > 0 && (
+                    <span>+ Service · {formatRp(parsed.serviceAmount)}</span>
+                  )}
+                  {parsed.deliveryAmount > 0 && (
+                    <span>+ Delivery · {formatRp(parsed.deliveryAmount)}</span>
+                  )}
+                  {!hasAdjustments && <span>No tax, discount, or fees detected</span>}
+                </div>
+              )}
             </div>
-            <Icon name="edit" size={20} className="text-light-on-surface-muted shrink-0" />
-          </button>
+          </div>
 
-          {/* Merchant */}
+          {/* Merchant / payee */}
           <button
             type="button"
             onClick={() => openFieldEdit('merchant')}
@@ -224,6 +239,28 @@ export function ScanResultPage() {
             <Icon name="edit" size={18} className="text-light-on-surface-muted shrink-0" />
           </button>
         </Card>
+
+        {/* Payment proof details */}
+        {isPayment && (parsed.paymentMethod || parsed.reference) && (
+          <Card variant="secondary" className="flex flex-col gap-xs py-md">
+            {parsed.paymentMethod && (
+              <div className="flex items-center justify-between gap-md">
+                <span className="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                  Payment method
+                </span>
+                <span className="font-title text-title-md">{parsed.paymentMethod}</span>
+              </div>
+            )}
+            {parsed.reference && (
+              <div className="flex items-center justify-between gap-md">
+                <span className="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                  Reference
+                </span>
+                <span className="font-label text-label-md truncate">{parsed.reference}</span>
+              </div>
+            )}
+          </Card>
+        )}
 
         {/* Suggested Category */}
         <Card variant="secondary" className="flex items-center justify-between gap-md py-md">
@@ -261,24 +298,26 @@ export function ScanResultPage() {
 
         {/* Primary Actions */}
         <div className="flex flex-col gap-sm pt-xs">
-          <Button fullWidth size="lg" disabled={saving} onClick={handleSave}>
+          <Button fullWidth size="lg" disabled={saving || parsed.totalAmount <= 0} onClick={handleSave}>
             {saving ? 'Saving...' : 'Save'}
           </Button>
-          <Button
-            fullWidth
-            size="lg"
-            variant="secondary"
-            leadingIcon={<Icon name="call_split" size={18} />}
-            onClick={handleSplitBill}
-          >
-            Split this bill
-          </Button>
+          {!isPayment && parsed.items.length > 0 && (
+            <Button
+              fullWidth
+              size="lg"
+              variant="secondary"
+              leadingIcon={<Icon name="call_split" size={18} />}
+              onClick={handleSplitBill}
+            >
+              Split this bill
+            </Button>
+          )}
           <button
             type="button"
             onClick={() => navigate('/scan', { replace: true })}
             className="min-h-[44px] font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted"
           >
-            Scan another receipt
+            Scan another
           </button>
         </div>
       </div>
@@ -306,20 +345,14 @@ export function ScanResultPage() {
       <BottomSheet
         open={editField !== null}
         onClose={() => setEditField(null)}
-        title={
-          editField === 'total' ? 'Edit total' : editField === 'merchant' ? 'Edit store name' : 'Edit date'
-        }
+        title={editField === 'merchant' ? (isPayment ? 'Edit name' : 'Edit store name') : 'Edit date'}
       >
         <div className="flex flex-col gap-md">
           <TextInputPill
             type={editField === 'date' ? 'date' : 'text'}
-            inputMode={editField === 'total' ? 'numeric' : 'text'}
+            inputMode="text"
             value={draftValue}
-            onChange={(e) =>
-              setDraftValue(
-                editField === 'total' ? e.target.value.replace(/[^\d]/g, '') : e.target.value
-              )
-            }
+            onChange={(e) => setDraftValue(e.target.value)}
           />
           <Button fullWidth size="lg" onClick={applyFieldEdit}>
             Apply
@@ -331,11 +364,11 @@ export function ScanResultPage() {
       <ModalDialog
         open={photoOpen && Boolean(previewUrl)}
         onClose={() => setPhotoOpen(false)}
-        title="Receipt photo"
+        title="Document photo"
         actions={<Button fullWidth onClick={() => setPhotoOpen(false)}>Close</Button>}
       >
         {previewUrl && (
-          <img src={previewUrl} alt="Receipt full view" className="w-full max-h-[65dvh] object-contain rounded-lg" />
+          <img src={previewUrl} alt="Document full view" className="w-full max-h-[65dvh] object-contain rounded-lg" />
         )}
       </ModalDialog>
     </div>

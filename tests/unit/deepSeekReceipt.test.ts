@@ -63,12 +63,46 @@ describe('mapDeepSeekToParsedReceipt', () => {
     expect(parsed.uncertainFields).toContain('total');
   });
 
-  it('falls back to the printed total only when no items were extracted', () => {
+  it('falls back to the printed total only when no items were extracted (receipt)', () => {
     const parsed = mapDeepSeekToParsedReceipt(
-      payload({ items: [], total: 50000 }) as never,
+      payload({ documentType: 'receipt', items: [], total: 50000 }) as never,
       categories
     );
     expect(parsed.totalAmount).toBe(50000);
     expect(parsed.uncertainFields).toContain('items');
+  });
+
+  it('treats a payment proof as a payment with the stated amount and no items', () => {
+    const parsed = mapDeepSeekToParsedReceipt(
+      payload({
+        documentType: 'payment',
+        items: [],
+        discount: null,
+        tax: null,
+        serviceCharge: null,
+        deliveryFee: null,
+        total: 75000,
+        paymentMethod: 'OVO',
+        reference: 'TRX-123',
+        merchant: 'Kopi Kenangan',
+      }) as never,
+      categories
+    );
+    expect(parsed.documentType).toBe('payment');
+    expect(parsed.totalAmount).toBe(75000);
+    expect(parsed.items).toHaveLength(0);
+    expect(parsed.paymentMethod).toBe('OVO');
+    expect(parsed.reference).toBe('TRX-123');
+    // Payment proofs have no line items, so 'items' should not be flagged as uncertain.
+    expect(parsed.uncertainFields).not.toContain('items');
+  });
+
+  it('always recalculates the total for a receipt even if the AI total differs', () => {
+    const parsed = mapDeepSeekToParsedReceipt(
+      payload({ documentType: 'receipt', total: 1 }) as never,
+      categories
+    );
+    expect(parsed.documentType).toBe('receipt');
+    expect(parsed.totalAmount).toBe(34000);
   });
 });

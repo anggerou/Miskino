@@ -1,6 +1,10 @@
 import { compressReceiptImage, type CompressedImageResult } from './imageCompress';
 import type { ReceiptReader } from './ReceiptReader';
-import type { ParsedReceipt, ReceiptUncertainField } from '../../domain/receiptParser';
+import type {
+  ParsedDocumentType,
+  ParsedReceipt,
+  ReceiptUncertainField,
+} from '../../domain/receiptParser';
 import { applyLearnedMerchant } from '../../data/learnedCorrections';
 import { todayIso } from '../../domain/dates';
 import { generateId } from '../../domain/money';
@@ -8,6 +12,7 @@ import type { Category, ReceiptLineItem } from '../../domain/types';
 
 /** Shape returned by `/api/scan-receipt` (DeepSeek Vision extraction). */
 export interface DeepSeekReceiptPayload {
+  documentType?: ParsedDocumentType;
   merchant: string | null;
   date: string | null;
   items: Array<{ name: string; quantity: number; unitPrice: number; subtotal: number }>;
@@ -16,6 +21,8 @@ export interface DeepSeekReceiptPayload {
   serviceCharge: number | null;
   deliveryFee: number | null;
   total: number | null;
+  paymentMethod?: string | null;
+  reference?: string | null;
   suggestedCategory: string | null;
   confidence: { merchant: number; date: number; total: number; items: number };
 }
@@ -24,7 +31,7 @@ export interface DeepSeekReceiptPayload {
  * Grand total is always DERIVED from the receipt components:
  *   total = Σ items − discount + tax + serviceCharge + deliveryFee
  * The AI-reported `total` is only used as a cross-check (and as a fallback when
- * no line items could be extracted at all), never trusted blindly.
+ * no line items could be extracted at all, e.g. a payment proof), never trusted blindly.
  */
 export function computeReceiptTotal(params: {
   itemsSum: number;
@@ -72,14 +79,24 @@ export function mapDeepSeekToParsedReceipt(
     deliveryFee: deliveryAmount,
   });
 
-  // Prefer the calculated total whenever we have components (line items).
-  // Only fall back to the AI/printed total when nothing could be itemized.
-  const totalAmount = items.length > 0 ? computedTotal : aiTotal ?? 0;
+  const documentType: ParsedDocumentType =
+    data.documentType ?? (items.length > 0 ? 'receipt' : aiTotal && aiTotal > 0 ? 'payment' : 'unknown');
+
+  // Receipts: total is calculated from the components whenever line items exist.
+  // Payment proofs: there are no components, so the stated amount IS the total.
+  const totalAmount =
+    documentType === 'payment'
+      ? aiTotal ?? 0
+      : items.length > 0
+        ? computedTotal
+        : aiTotal ?? 0;
 
   const reconciled =
-    items.length === 0
-      ? aiTotal !== null && aiTotal > 0
-      : aiTotal === null || Math.abs(computedTotal - aiTotal) <= 100;
+    documentType === 'payment'
+      ? totalAmount > 0
+      : items.length === 0
+        ? aiTotal !== null && aiTotal > 0
+        : aiTotal === null || Math.abs(computedTotal - aiTotal) <= 100;
 
   const uncertainFields: ReceiptUncertainField[] = [];
   const rawMerchant = data.merchant?.trim() ?? '';
@@ -101,7 +118,8 @@ export function mapDeepSeekToParsedReceipt(
   if (totalAmount <= 0 || !reconciled || (data.confidence?.total ?? 1) < 0.75) {
     uncertainFields.push('total');
   }
-  if (items.length === 0 || (data.confidence?.items ?? 1) < 0.7) {
+  // Payment proofs have no line items, so the "items" uncertainty is not meaningful there.
+  if (documentType !== 'payment' && (items.length === 0 || (data.confidence?.items ?? 1) < 0.7)) {
     uncertainFields.push('items');
   }
 
@@ -123,6 +141,9 @@ export function mapDeepSeekToParsedReceipt(
     suggestedCategoryId,
     uncertainFields,
     unreadable: totalAmount <= 0 && items.length === 0,
+    documentType,
+    paymentMethod: data.paymentMethod ?? null,
+    reference: data.reference ?? null,
   };
 }
 

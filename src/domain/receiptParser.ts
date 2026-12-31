@@ -4,6 +4,8 @@ import type { Category, ReceiptLineItem } from './types';
 
 export type ReceiptUncertainField = 'merchant' | 'date' | 'total' | 'items';
 
+export type ParsedDocumentType = 'receipt' | 'payment' | 'unknown';
+
 export interface ParsedReceipt {
   rawText: string;
   merchant: string;
@@ -13,10 +15,14 @@ export interface ParsedReceipt {
   serviceAmount: number; // Integer Rp
   discountAmount: number; // Integer Rp (positive value, subtracted)
   deliveryAmount: number; // Integer Rp
-  totalAmount: number; // Integer Rp
+  totalAmount: number; // Integer Rp — always derived from components when available
   suggestedCategoryId: string;
   uncertainFields: ReceiptUncertainField[];
   unreadable: boolean;
+  /** Distinguishes an itemized shopping receipt from a payment/transfer proof. */
+  documentType?: ParsedDocumentType;
+  paymentMethod?: string | null;
+  reference?: string | null;
 }
 
 const NOISE_HEADER_RE =
