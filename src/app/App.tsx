@@ -31,6 +31,7 @@ import { SplitRecordPage } from '../features/split/SplitRecordPage';
 import { SplitSavedPage } from '../features/split/SplitSavedPage';
 import { MoneyOwedPage } from '../features/money-owed/MoneyOwedPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
+import { WalletsPage } from '../features/wallets/WalletsPage';
 import { CameraDebugPage } from '../features/debug/CameraDebugPage';
 import { OnboardingPage } from '../features/onboarding/OnboardingPage';
 import { OnboardingSetupPage } from '../features/onboarding/OnboardingSetupPage';
@@ -130,6 +131,7 @@ export function App() {
               <Route path="/split/record" element={<SplitRecordPage />} />
               <Route path="/split/saved" element={<SplitSavedPage />} />
               <Route path="/money-owed" element={<MoneyOwedPage />} />
+              <Route path="/wallets" element={<WalletsPage />} />
               <Route path="/settings" element={<SettingsPage />} />
             </Route>
           </Routes>

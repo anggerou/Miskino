@@ -144,6 +144,19 @@ export interface ReceiptImage {
   createdAt: number;
 }
 
+export type WalletKind = 'cash' | 'bank' | 'ewallet' | 'card' | 'other';
+
+export interface Wallet {
+  id: string;
+  userId?: string;
+  name: string;
+  kind: WalletKind;
+  balance: number; // Integer Rp (current nominal saldo, may be negative for credit cards)
+  last4?: string; // Optional last 4 digits for cards/bank accounts
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface AppSettings {
   id: string; // 'default' or `${userId}_default`
   userId?: string;
@@ -156,6 +169,10 @@ export interface AppSettings {
   dailyReminderEnabled: boolean;
   dailyReminderTime: string; // 'HH:mm'
   voiceLanguage: VoiceLanguage;
+  /** When true, balance amounts are masked across the dashboard. */
+  hideBalances: boolean;
+  /** Multiple wallets / bank accounts / cards shown as a stacked deck on the home screen. */
+  wallets: Wallet[];
 }
 
 export interface ExportBundle {

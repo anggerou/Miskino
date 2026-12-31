@@ -218,6 +218,8 @@ function toSettingsRow(s: AppSettings) {
     daily_reminder_enabled: s.dailyReminderEnabled,
     daily_reminder_time: s.dailyReminderTime,
     voice_language: s.voiceLanguage,
+    hide_balances: Boolean(s.hideBalances),
+    wallets: s.wallets ?? [],
   };
 }
 
@@ -233,6 +235,8 @@ function fromSettingsRow(r: any): AppSettings {
     dailyReminderEnabled: Boolean(r.daily_reminder_enabled),
     dailyReminderTime: r.daily_reminder_time ?? '20:00',
     voiceLanguage: r.voice_language ?? 'id-ID',
+    hideBalances: Boolean(r.hide_balances),
+    wallets: Array.isArray(r.wallets) ? r.wallets : [],
   };
 }
 

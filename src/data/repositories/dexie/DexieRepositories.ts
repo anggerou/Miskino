@@ -196,7 +196,9 @@ export function createDexieRepositories(
       async get() {
         const userId = uid();
         const existing = await db.settings.get(settingsKey(userId));
-        return existing ?? { ...DEFAULT_SETTINGS, id: settingsKey(userId), userId };
+        return existing
+          ? { ...DEFAULT_SETTINGS, ...existing, id: settingsKey(userId), userId }
+          : { ...DEFAULT_SETTINGS, id: settingsKey(userId), userId };
       },
       async save(settings: AppSettings) {
         const userId = uid();

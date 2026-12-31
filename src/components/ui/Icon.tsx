@@ -2,6 +2,8 @@ import {
   Wallet,
   Plus,
   ArrowLeft,
+  CreditCard,
+  Landmark,
   ArrowDown,
   ArrowUp,
   Delete,
@@ -75,7 +77,9 @@ import {
 } from 'lucide-react';
 
 const ICON_MAP = {
+  account_balance: Landmark,
   account_balance_wallet: Wallet,
+  credit_card: CreditCard,
   add: Plus,
   arrow_back: ArrowLeft,
   arrow_downward: ArrowDown,

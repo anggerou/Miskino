@@ -22,6 +22,7 @@ import {
 import { formatRp } from '../../domain/money';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useDataStore } from '../../stores/useDataStore';
+import { MASKED_BALANCE, WalletStack, formatWalletBalance } from './WalletStack';
 
 function getGreeting(name: string): string {
   const hour = new Date().getHours();
@@ -38,6 +39,7 @@ export function HomePage() {
   const categories = useDataStore((s) => s.categories);
   const debts = useDataStore((s) => s.debts);
   const settings = useDataStore((s) => s.settings);
+  const updateSettings = useDataStore((s) => s.updateSettings);
 
   const monthIso = currentMonthIso();
   const catMap = new Map(categories.map((c) => [c.id, c]));
@@ -48,7 +50,13 @@ export function HomePage() {
   const totalExpenseAll = transactions
     .filter((t) => t.type === 'expense')
     .reduce((acc, t) => acc + t.amount, 0);
-  const totalBalance = (settings.startingBalance || 0) + totalIncomeAll - totalExpenseAll;
+
+  const wallets = settings.wallets ?? [];
+  const derivedBalance = (settings.startingBalance || 0) + totalIncomeAll - totalExpenseAll;
+  const totalBalance =
+    wallets.length > 0 ? wallets.reduce((acc, w) => acc + w.balance, 0) : derivedBalance;
+  const hideBalances = Boolean(settings.hideBalances);
+  const toggleHideBalances = () => void updateSettings({ hideBalances: !hideBalances });
 
   const monthTxs = transactions.filter((t) => isSameMonth(t.date, monthIso));
   const monthlyIncome = monthTxs
@@ -100,42 +108,83 @@ export function HomePage() {
           </>
         ) : (
           <>
-            {/* Hero Balance Card */}
-            <Card variant="hero" className="flex flex-col gap-xl">
-              <div className="flex items-center justify-between gap-sm">
-                <span className="font-body text-body-md text-dark-card-muted">Total balance</span>
-                <Badge tone="dark">{formatMonthName(monthIso)}</Badge>
+            {/* Balance section — total + stacked wallet/card deck */}
+            <section className="flex flex-col gap-md">
+              <div className="flex items-start justify-between gap-sm">
+                <div className="flex flex-col gap-xs min-w-0">
+                  <span className="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    Total balance
+                  </span>
+                  <p className="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                    {hideBalances ? MASKED_BALANCE : formatWalletBalance(totalBalance, false)}
+                  </p>
+                </div>
+                <div className="flex items-center gap-xs shrink-0">
+                  <IconButton
+                    icon={hideBalances ? 'visibility_off' : 'visibility'}
+                    aria-label={hideBalances ? 'Show balances' : 'Hide balances'}
+                    onClick={toggleHideBalances}
+                  />
+                  <IconButton
+                    icon="account_balance_wallet"
+                    aria-label="Manage wallets and cards"
+                    onClick={() => navigate('/wallets')}
+                  />
+                </div>
               </div>
-              <p className="font-display text-display-lg-mobile text-on-dark-card tabular-nums">
-                {totalBalance < 0 ? `-${formatRp(totalBalance)}` : formatRp(totalBalance)}
-              </p>
-              <div className="grid grid-cols-2 gap-md pt-lg border-t border-dark-outline">
+
+              {wallets.length > 0 ? (
+                <WalletStack
+                  wallets={wallets}
+                  hideBalances={hideBalances}
+                  onEdit={() => navigate('/wallets')}
+                  onAdd={() => navigate('/wallets')}
+                />
+              ) : (
+                <Card variant="hero" className="flex flex-col gap-lg">
+                  <div className="flex items-center justify-between gap-sm">
+                    <span className="font-body text-body-md text-dark-card-muted">Current balance</span>
+                    <Badge tone="dark">{formatMonthName(monthIso)}</Badge>
+                  </div>
+                  <p className="font-display text-display-lg-mobile text-on-dark-card tabular-nums">
+                    {hideBalances ? MASKED_BALANCE : formatWalletBalance(totalBalance, false)}
+                  </p>
+                  <Button
+                    fullWidth
+                    variant="secondary"
+                    leadingIcon={<Icon name="add" size={18} />}
+                    onClick={() => navigate('/wallets')}
+                  >
+                    Add wallet / card
+                  </Button>
+                </Card>
+              )}
+
+              <Card variant="secondary" className="grid grid-cols-2 gap-md">
                 <div className="flex flex-col gap-xs">
-                  <div className="flex items-center gap-xs text-dark-card-muted">
-                    <Icon name="arrow_downward" size={16} className="text-primary" />
+                  <div className="flex items-center gap-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    <Icon name="arrow_downward" size={16} className="text-light-income-text dark:text-dark-income-text" />
                     <span className="font-label text-label-md">Income</span>
                   </div>
-                  <AmountText
-                    amount={monthlyIncome}
-                    kind="income"
-                    onDarkCard
-                    className="font-title text-title-md"
-                  />
+                  {hideBalances ? (
+                    <span className="font-title text-title-md tabular-nums">{MASKED_BALANCE}</span>
+                  ) : (
+                    <AmountText amount={monthlyIncome} kind="income" className="font-title text-title-md" />
+                  )}
                 </div>
                 <div className="flex flex-col gap-xs">
-                  <div className="flex items-center gap-xs text-dark-card-muted">
-                    <Icon name="arrow_upward" size={16} className="text-on-dark-card" />
+                  <div className="flex items-center gap-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    <Icon name="arrow_upward" size={16} className="text-light-expense-text dark:text-dark-expense-text" />
                     <span className="font-label text-label-md">Expense</span>
                   </div>
-                  <AmountText
-                    amount={monthlyExpense}
-                    kind="expense"
-                    onDarkCard
-                    className="font-title text-title-md"
-                  />
+                  {hideBalances ? (
+                    <span className="font-title text-title-md tabular-nums">{MASKED_BALANCE}</span>
+                  ) : (
+                    <AmountText amount={monthlyExpense} kind="expense" className="font-title text-title-md" />
+                  )}
                 </div>
-              </div>
-            </Card>
+              </Card>
+            </section>
 
             {/* Conditional Money Owed banner when pending debts exist */}
             {hasPendingDebts && (
@@ -147,8 +196,8 @@ export function HomePage() {
                   <Icon name="groups" size={20} className="shrink-0" />
                   <span className="font-label text-label-md truncate">
                     {pendingOwedToMe > 0
-                      ? `Friends owe you ${formatRp(pendingOwedToMe)}`
-                      : `You owe ${formatRp(pendingIOwe)}`}
+                      ? `Friends owe you ${hideBalances ? MASKED_BALANCE : formatRp(pendingOwedToMe)}`
+                      : `You owe ${hideBalances ? MASKED_BALANCE : formatRp(pendingIOwe)}`}
                   </span>
                 </div>
                 <Icon name="chevron_right" size={18} className="shrink-0" />
@@ -161,7 +210,7 @@ export function HomePage() {
                 <div className="flex flex-col gap-xs">
                   <h2 className="font-title text-title-md">This week</h2>
                   <p className="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">
-                    {formatRp(weeklySpent)} spent
+                    {hideBalances ? MASKED_BALANCE : formatRp(weeklySpent)} spent
                   </p>
                 </div>
                 <button

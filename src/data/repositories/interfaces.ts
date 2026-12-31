@@ -99,4 +99,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
   dailyReminderEnabled: false,
   dailyReminderTime: '20:00',
   voiceLanguage: 'id-ID',
+  hideBalances: false,
+  wallets: [],
 };

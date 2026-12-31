@@ -11,6 +11,8 @@ import type {
   ReceiptImage,
   SplitBill,
   Transaction,
+  Wallet,
+  WalletKind,
 } from '../domain/types';
 import { DEFAULT_SETTINGS } from '../data/repositories/interfaces';
 import { ensureSeededDefaults, repositories, setActiveUserId } from '../data/repositories';
@@ -46,6 +48,12 @@ interface DataState {
   markDebtPaid: (id: string, paid: boolean) => Promise<void>;
   saveReceiptImage: (img: ReceiptImage) => Promise<void>;
   updateSettings: (patch: Partial<AppSettings>) => Promise<void>;
+  addWallet: (input: { name: string; kind: WalletKind; balance: number; last4?: string }) => Promise<Wallet>;
+  updateWallet: (
+    id: string,
+    patch: Partial<Pick<Wallet, 'name' | 'kind' | 'balance' | 'last4'>>
+  ) => Promise<void>;
+  deleteWallet: (id: string) => Promise<void>;
   exportBundle: () => Promise<ExportBundle>;
   importBundle: (bundle: ExportBundle) => Promise<void>;
   loadDemoData: () => Promise<void>;
@@ -250,6 +258,34 @@ export const useDataStore = create<DataState>((set, get) => ({
     if (patch.darkMode) {
       useUiStore.getState().setTheme(patch.darkMode);
     }
+  },
+
+  async addWallet(input) {
+    const now = Date.now();
+    const wallet: Wallet = {
+      id: generateId('wallet'),
+      name: input.name.trim() || 'Wallet',
+      kind: input.kind,
+      balance: Math.round(input.balance) || 0,
+      last4: input.last4?.trim() || undefined,
+      createdAt: now,
+      updatedAt: now,
+    };
+    await get().updateSettings({ wallets: [...(get().settings.wallets ?? []), wallet] });
+    return wallet;
+  },
+
+  async updateWallet(id, patch) {
+    const now = Date.now();
+    const wallets = (get().settings.wallets ?? []).map((w) =>
+      w.id === id ? { ...w, ...patch, updatedAt: now } : w
+    );
+    await get().updateSettings({ wallets });
+  },
+
+  async deleteWallet(id) {
+    const wallets = (get().settings.wallets ?? []).filter((w) => w.id !== id);
+    await get().updateSettings({ wallets });
   },
 
   exportBundle: () => repositories.exportAllJson(),
