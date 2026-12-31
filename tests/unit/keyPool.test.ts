@@ -1,72 +1,44 @@
 import { describe, expect, it } from 'vitest';
-import { GeminiKeyPool } from '../../server/keyPool';
-import { validateGeminiReceiptJson } from '../../server/geminiReceipt';
+import { DeepSeekKeyPool } from '../../server/keyPool';
+import { validateDeepSeekReceiptJson } from '../../server/deepseekReceipt';
 import { IpRateLimiter } from '../../server/rateLimit';
 
-describe('GeminiKeyPool', () => {
-  it('loads 1..N keys dynamically and ignores empty ones', () => {
-    const pool = new GeminiKeyPool({
-      GEMINI_API_KEY_1: 'AIzaTestKey1111',
-      GEMINI_API_KEY_2: '',
-      GEMINI_API_KEY_3: 'AIzaTestKey3333',
-      GEMINI_API_KEY_5: 'AIzaTestKey5555',
-    });
-    expect(pool.size).toBe(3);
+describe('DeepSeekKeyPool', () => {
+  it('loads the single DEEPSEEK_API_KEY and ignores an empty value', () => {
+    const pool = new DeepSeekKeyPool({ DEEPSEEK_API_KEY: 'sk-test-key-1234' });
+    expect(pool.size).toBe(1);
     const health = pool.getHealth();
-    expect(health.map((h) => h.label)).toEqual(['key_1', 'key_3', 'key_5']);
+    expect(health.map((h) => h.label)).toEqual(['key_1']);
     // Keys must never appear in health snapshot
-    expect(JSON.stringify(health)).not.toContain('AIza');
+    expect(JSON.stringify(health)).not.toContain('sk-test-key');
   });
 
   it('returns 0 keys when none configured', () => {
-    const pool = new GeminiKeyPool({});
+    const pool = new DeepSeekKeyPool({});
     expect(pool.size).toBe(0);
     expect(pool.getOrderForRequest()).toEqual([]);
   });
 
-  it('shuffles keys randomly across calls', () => {
-    const pool = new GeminiKeyPool({
-      GEMINI_API_KEY_1: 'AIzaKey1',
-      GEMINI_API_KEY_2: 'AIzaKey2',
-      GEMINI_API_KEY_3: 'AIzaKey3',
-      GEMINI_API_KEY_4: 'AIzaKey4',
-    });
-    const orders = new Set<string>();
-    for (let i = 0; i < 30; i++) {
-      orders.add(pool.getOrderForRequest().map((k) => k.label).join(','));
-    }
-    expect(orders.size).toBeGreaterThan(1);
-  });
-
-  it('skips cooling-down and unhealthy keys when others are available', () => {
-    const pool = new GeminiKeyPool({
-      GEMINI_API_KEY_1: 'AIzaKey1',
-      GEMINI_API_KEY_2: 'AIzaKey2',
-      GEMINI_API_KEY_3: 'AIzaKey3',
-    });
+  it('skips a cooling-down or unhealthy key and recovers after cooldown', () => {
+    const pool = new DeepSeekKeyPool({ DEEPSEEK_API_KEY: 'sk-test-key-1234' });
     const now = 1_000_000;
-    const all = pool.getOrderForRequest(now);
-    const k1 = all.find((k) => k.label === 'key_1')!;
-    const k2 = all.find((k) => k.label === 'key_2')!;
+    const entry = pool.getOrderForRequest(now)[0];
 
-    pool.markCooldown(k1, 60, now);
-    pool.markUnhealthy(k2);
+    pool.markCooldown(entry, 60, now);
+    expect(pool.getOrderForRequest(now + 1000)).toEqual([]);
+    expect(pool.getOrderForRequest(now + 61_000).map((k) => k.label)).toEqual(['key_1']);
 
-    const next = pool.getOrderForRequest(now + 1000);
-    expect(next.map((k) => k.label)).toEqual(['key_3']);
-
-    // After cooldown expires, key_1 recovers while key_2 stays unhealthy
-    const recovered = pool.getOrderForRequest(now + 61_000).map((k) => k.label).sort();
-    expect(recovered).toEqual(['key_1', 'key_3']);
+    pool.markUnhealthy(entry);
+    expect(pool.getOrderForRequest(now + 61_000)).toEqual([]);
   });
 });
 
-describe('validateGeminiReceiptJson & IpRateLimiter', () => {
-  it('validates structured Gemini JSON and rejects malformed payloads', () => {
-    expect(validateGeminiReceiptJson(null)).toBeNull();
-    expect(validateGeminiReceiptJson({ items: 'not-an-array' })).toBeNull();
+describe('validateDeepSeekReceiptJson & IpRateLimiter', () => {
+  it('validates structured DeepSeek JSON and rejects malformed payloads', () => {
+    expect(validateDeepSeekReceiptJson(null)).toBeNull();
+    expect(validateDeepSeekReceiptJson({ items: 'not-an-array' })).toBeNull();
 
-    const valid = validateGeminiReceiptJson({
+    const valid = validateDeepSeekReceiptJson({
       merchant: 'Indomaret',
       date: '2026-12-20',
       currency: 'IDR',
@@ -76,6 +48,19 @@ describe('validateGeminiReceiptJson & IpRateLimiter', () => {
     });
     expect(valid?.merchant).toBe('Indomaret');
     expect(valid?.total).toBe(15000);
+    expect(valid?.items).toHaveLength(1);
+  });
+
+  it('derives missing item subtotal/unitPrice instead of inventing values', () => {
+    const valid = validateDeepSeekReceiptJson({
+      items: [
+        { name: 'Kopi', quantity: 3, unitPrice: 5000 },
+        { name: 'Roti', quantity: 2, subtotal: 12000 },
+      ],
+      confidence: { merchant: 0.9, date: 0.9, total: 0.9, items: 0.9 },
+    });
+    expect(valid?.items[0]).toEqual({ name: 'Kopi', quantity: 3, unitPrice: 5000, subtotal: 15000 });
+    expect(valid?.items[1]).toEqual({ name: 'Roti', quantity: 2, unitPrice: 6000, subtotal: 12000 });
   });
 
   it('enforces per-IP rate limit', () => {

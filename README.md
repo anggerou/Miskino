@@ -15,7 +15,20 @@ npm run test:e2e   # Run Playwright E2E tests at 390x844
 ## Architecture & Adapters
 
 - **Database (`src/data/repositories`)**: Local-first IndexedDB storage via Dexie (`MiskinoDB` v2 in `src/data/db.ts`) behind repository interfaces (`src/data/repositories/interfaces.ts`), so a cloud backend (such as Supabase) can be swapped in without modifying UI components.
-- **OCR (`src/adapters/ocr`)**: Receipt scanning runs on-device via Tesseract.js behind the `ReceiptReader` adapter interface.
+- **OCR (`src/adapters/ocr`)**: Receipt scanning is powered by DeepSeek Vision (`deepseek-flash`, non-thinking mode) behind the `ReceiptReader` adapter interface, with on-device Tesseract.js fallback (`ScannerV2ReceiptReader`) when offline or when the API fails. The final total is always derived from the extracted components (`items − discount + tax + service charge + delivery fee`), not a hard-coded number.
+  - Server endpoint: `api/scan-receipt.ts` → `server/deepseekReceipt.ts` (uses a single `DEEPSEEK_API_KEY`).
+  - Offline/local fallback: Tesseract.js (`ScannerV2ReceiptReader`).
+
+## Environment Variables
+
+Copy `.env.example` to `.env.local` and fill in the values:
+
+- `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` — optional Supabase cloud backend (falls back to IndexedDB).
+- `DEEPSEEK_API_KEY` — **required** for smart receipt scanning. Only one key is needed.
+- `DEEPSEEK_MODEL` — defaults to `deepseek-flash` (cheapest vision-capable model).
+- `DEEPSEEK_REQUEST_TIMEOUT_MS`, `SCAN_RATE_LIMIT_PER_10_MIN`, `ALLOWED_ORIGINS`, `SCAN_ADMIN_TOKEN` — optional scanner tuning.
+
+For production on Vercel, add `DEEPSEEK_API_KEY` in Project Settings → Environment Variables (do not prefix with `VITE_`).
 - **Authentication (`src/adapters/auth`)**:
   - `AuthRepository` (`src/adapters/auth/AuthRepository.ts`) with local-first `DexieAuthRepository` (`src/adapters/auth/DexieAuthRepository.ts`).
   - Passwords are salted per user and hashed with WebCrypto PBKDF2 (`210,000` iterations, SHA-256) in `src/domain/authCrypto.ts`, compared in constant time.

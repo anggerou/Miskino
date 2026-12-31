@@ -21,48 +21,28 @@ function maskKey(key: string): string {
   return `...${tail}`;
 }
 
-export function cryptoRandomInt(maxExclusive: number): number {
-  if (maxExclusive <= 1) return 0;
-  const buf = new Uint32Array(1);
-  globalThis.crypto.getRandomValues(buf);
-  return buf[0] % maxExclusive;
-}
-
-export function fisherYatesShuffle<T>(items: T[]): T[] {
-  const arr = [...items];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = cryptoRandomInt(i + 1);
-    const tmp = arr[i];
-    arr[i] = arr[j];
-    arr[j] = tmp;
-  }
-  return arr;
-}
-
-export class GeminiKeyPool {
+/**
+ * Single-key holder for the DeepSeek API key (`DEEPSEEK_API_KEY`).
+ * Kept with the same shape as the previous multi-key pool so callers/tests stay simple.
+ */
+export class DeepSeekKeyPool {
   private entries: KeyEntry[];
 
   constructor(env: Record<string, string | undefined> = process.env) {
-    const keys: KeyEntry[] = [];
-    const envKeys = Object.keys(env)
-      .filter((k) => /^GEMINI_API_KEY_\d+$/.test(k))
-      .sort((a, b) => Number(a.split('_').pop()) - Number(b.split('_').pop()));
-
-    for (const envName of envKeys) {
-      const val = env[envName]?.trim();
-      if (!val) continue;
-      const idx = envName.split('_').pop();
-      keys.push({
-        label: `key_${idx}`,
-        key: val,
-        masked: maskKey(val),
-        healthy: true,
-        cooldownUntil: 0,
-        requests: 0,
-        errors: 0,
-      });
-    }
-    this.entries = keys;
+    const val = env.DEEPSEEK_API_KEY?.trim();
+    this.entries = val
+      ? [
+          {
+            label: 'key_1',
+            key: val,
+            masked: maskKey(val),
+            healthy: true,
+            cooldownUntil: 0,
+            requests: 0,
+            errors: 0,
+          },
+        ]
+      : [];
   }
 
   get size(): number {
@@ -70,13 +50,7 @@ export class GeminiKeyPool {
   }
 
   getOrderForRequest(now = Date.now()): KeyEntry[] {
-    const available = this.entries.filter((e) => e.healthy && e.cooldownUntil <= now);
-    if (available.length > 0) {
-      return fisherYatesShuffle(available);
-    }
-    // If all healthy keys are cooling down, try healthy ones in random order as last resort
-    const healthy = this.entries.filter((e) => e.healthy);
-    return fisherYatesShuffle(healthy);
+    return this.entries.filter((e) => e.healthy && e.cooldownUntil <= now);
   }
 
   recordRequest(entry: KeyEntry): void {
@@ -91,7 +65,7 @@ export class GeminiKeyPool {
   markUnhealthy(entry: KeyEntry): void {
     entry.errors += 1;
     entry.healthy = false;
-    console.error(`[scan-receipt] Marked ${entry.label} (${entry.masked}) as unhealthy`);
+    console.error(`[scan-receipt] DeepSeek key marked unhealthy (${entry.masked})`);
   }
 
   getHealth(now = Date.now()): KeyHealthSnapshot[] {
@@ -113,10 +87,10 @@ export class GeminiKeyPool {
   }
 }
 
-let sharedPool: GeminiKeyPool | null = null;
-export function getSharedKeyPool(): GeminiKeyPool {
+let sharedPool: DeepSeekKeyPool | null = null;
+export function getSharedKeyPool(): DeepSeekKeyPool {
   if (!sharedPool) {
-    sharedPool = new GeminiKeyPool(process.env);
+    sharedPool = new DeepSeekKeyPool(process.env);
   }
   return sharedPool;
 }

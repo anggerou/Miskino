@@ -2,7 +2,6 @@ import { compressReceiptImage } from './imageCompress';
 import type { ReceiptReader } from './ReceiptReader';
 import { ScannerV2ReceiptReader } from './ScannerV2ReceiptReader';
 import type { ParsedReceipt, ReceiptUncertainField } from '../../domain/receiptParser';
-import { reconcileReceiptMath } from '../../domain/receiptParserV2';
 import { applyLearnedMerchant } from '../../data/learnedCorrections';
 import { todayIso } from '../../domain/dates';
 import { generateId } from '../../domain/money';
@@ -21,7 +20,25 @@ interface ProxyReceiptPayload {
   confidence: { merchant: number; date: number; total: number; items: number };
 }
 
-export function mapGeminiToParsedReceipt(
+/**
+ * Total is always DERIVED from the receipt components:
+ *   total = Σ items − discount + tax + serviceCharge + deliveryFee
+ * The AI-reported `total` is only used as a cross-check (and as a fallback when
+ * no line items could be extracted at all). This avoids trusting a single
+ * hard-coded number.
+ */
+export function computeReceiptTotal(params: {
+  itemsSum: number;
+  discount: number;
+  tax: number;
+  serviceCharge: number;
+  deliveryFee: number;
+}): number {
+  const { itemsSum, discount, tax, serviceCharge, deliveryFee } = params;
+  return Math.max(0, itemsSum - discount + tax + serviceCharge + deliveryFee);
+}
+
+export function mapDeepSeekToParsedReceipt(
   data: ProxyReceiptPayload,
   categories: Category[],
   now: Date = new Date()
@@ -44,16 +61,26 @@ export function mapGeminiToParsedReceipt(
   const serviceAmount = Math.max(0, Math.round(data.serviceCharge ?? 0));
   const discountAmount = Math.max(0, Math.round(data.discount ?? 0));
   const deliveryAmount = Math.max(0, Math.round(data.deliveryFee ?? 0));
-  const totalAmount = Math.max(0, Math.round(data.total ?? 0));
+  const aiTotal = data.total !== null && data.total !== undefined ? Math.max(0, Math.round(data.total)) : null;
 
-  const { reconciled } = reconcileReceiptMath(
-    items,
-    taxAmount,
-    serviceAmount,
-    discountAmount,
-    deliveryAmount,
-    totalAmount
-  );
+  const itemsSum = items.reduce((acc, i) => acc + i.lineTotal, 0);
+  const computedTotal = computeReceiptTotal({
+    itemsSum,
+    discount: discountAmount,
+    tax: taxAmount,
+    serviceCharge: serviceAmount,
+    deliveryFee: deliveryAmount,
+  });
+
+  // Prefer the calculated total whenever we have components (line items).
+  // Only fall back to the AI/printed total when nothing could be itemized.
+  const totalAmount = items.length > 0 ? computedTotal : aiTotal ?? 0;
+
+  // Cross-check calculated total against the printed total (if the AI read one).
+  const reconciled =
+    items.length === 0
+      ? aiTotal !== null && aiTotal > 0
+      : aiTotal === null || Math.abs(computedTotal - aiTotal) <= 100;
 
   const uncertainFields: ReceiptUncertainField[] = [];
   const rawMerchant = data.merchant?.trim() ?? '';
@@ -71,7 +98,7 @@ export function mapGeminiToParsedReceipt(
       dateValid = true;
     }
   }
-  if (!dateValid || (data.confidence?.date ?? 1) < 0.7) uncertainFields.push('date');
+  if (!dateValid || (data.confidence?.date ?? 0) < 0.7) uncertainFields.push('date');
   if (totalAmount <= 0 || !reconciled || (data.confidence?.total ?? 1) < 0.75) {
     uncertainFields.push('total');
   }
@@ -100,8 +127,8 @@ export function mapGeminiToParsedReceipt(
   };
 }
 
-export class GeminiReceiptReader implements ReceiptReader {
-  readonly name = 'gemini-vision-proxy';
+export class DeepSeekReceiptReader implements ReceiptReader {
+  readonly name = 'deepseek-vision-proxy';
   private fallback = new ScannerV2ReceiptReader();
 
   async read(
@@ -147,7 +174,7 @@ export class GeminiReceiptReader implements ReceiptReader {
       }
 
       onProgress?.(100);
-      return mapGeminiToParsedReceipt(json.receipt, categories);
+      return mapDeepSeekToParsedReceipt(json.receipt, categories);
     } catch {
       return this.fallback.read(image, categories, onProgress);
     }

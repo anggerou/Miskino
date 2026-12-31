@@ -1,4 +1,4 @@
-import { callGeminiReceiptApi, DEFAULT_GEMINI_MODEL } from '../server/geminiReceipt';
+import { callDeepSeekReceiptApi, DEFAULT_DEEPSEEK_MODEL } from '../server/deepseekReceipt';
 import { getSharedKeyPool } from '../server/keyPool';
 import { IpRateLimiter } from '../server/rateLimit';
 
@@ -59,7 +59,7 @@ export default async function handler(req: ReqLike, res: ResLike) {
 
   const pool = getSharedKeyPool();
   if (pool.size === 0) {
-    return res.status(503).json({ error: 'scanner key not configured' });
+    return res.status(503).json({ error: 'DEEPSEEK_API_KEY not configured' });
   }
 
   const mimeType = req.body?.mimeType ?? '';
@@ -75,14 +75,14 @@ export default async function handler(req: ReqLike, res: ResLike) {
     return res.status(413).json({ error: 'Image exceeds 4 MB limit' });
   }
 
-  const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
-  const timeoutMs = Number(process.env.GEMINI_REQUEST_TIMEOUT_MS) || 25000;
+  const model = process.env.DEEPSEEK_MODEL?.trim() || DEFAULT_DEEPSEEK_MODEL;
+  const timeoutMs = Number(process.env.DEEPSEEK_REQUEST_TIMEOUT_MS) || 25000;
   const candidates = pool.getOrderForRequest();
 
   for (let i = 0; i < candidates.length; i++) {
     const entry = candidates[i];
     pool.recordRequest(entry);
-    const result = await callGeminiReceiptApi({
+    const result = await callDeepSeekReceiptApi({
       apiKey: entry.key,
       model,
       mimeType: mimeType as 'image/jpeg' | 'image/png',
@@ -101,5 +101,9 @@ export default async function handler(req: ReqLike, res: ResLike) {
     }
   }
 
-  return res.status(502).json({ error: 'All scanner keys failed or are cooling down' });
+  if (candidates.length === 0) {
+    return res.status(429).json({ error: 'Scanner key is cooling down. Please try again shortly.' });
+  }
+
+  return res.status(502).json({ error: 'Scanner key failed or is cooling down' });
 }
