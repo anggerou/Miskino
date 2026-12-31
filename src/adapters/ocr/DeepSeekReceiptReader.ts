@@ -1,6 +1,5 @@
 import { compressReceiptImage } from './imageCompress';
 import type { ReceiptReader } from './ReceiptReader';
-import { ScannerV2ReceiptReader } from './ScannerV2ReceiptReader';
 import type { ParsedReceipt, ReceiptUncertainField } from '../../domain/receiptParser';
 import { applyLearnedMerchant } from '../../data/learnedCorrections';
 import { todayIso } from '../../domain/dates';
@@ -129,59 +128,46 @@ export function mapDeepSeekToParsedReceipt(
 
 export class DeepSeekReceiptReader implements ReceiptReader {
   readonly name = 'deepseek-vision-proxy';
-  private fallback = new ScannerV2ReceiptReader();
 
   async read(
     image: Blob,
     categories: Category[],
     onProgress?: (progressPct: number) => void
   ): Promise<ParsedReceipt> {
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      return this.fallback.read(image, categories, onProgress);
+    onProgress?.(15);
+    const compressed = await compressReceiptImage(image, 1600, 0.85);
+    const base64 = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const str = String(reader.result);
+        const idx = str.indexOf(',');
+        resolve(idx >= 0 ? str.slice(idx + 1) : str);
+      };
+      reader.onerror = () => reject(new Error('Failed to encode image'));
+      reader.readAsDataURL(compressed.blob);
+    });
+
+    onProgress?.(45);
+    const res = await fetch('/api/scan-receipt', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mimeType: compressed.mimeType === 'image/png' ? 'image/png' : 'image/jpeg',
+        imageBase64: base64,
+      }),
+    });
+
+    if (!res.ok) {
+      const detail = res.status === 503 ? ' (DEEPSEEK_API_KEY not configured on the server)' : '';
+      throw new Error(`DeepSeek scan failed: HTTP ${res.status}${detail}`);
     }
 
-    try {
-      onProgress?.(15);
-      const compressed = await compressReceiptImage(image, 1600, 0.85);
-      const base64 = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const str = String(reader.result);
-          const idx = str.indexOf(',');
-          resolve(idx >= 0 ? str.slice(idx + 1) : str);
-        };
-        reader.onerror = () => reject(new Error('Failed to encode image'));
-        reader.readAsDataURL(compressed.blob);
-      });
-
-      onProgress?.(45);
-      const res = await fetch('/api/scan-receipt', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          mimeType: compressed.mimeType === 'image/png' ? 'image/png' : 'image/jpeg',
-          imageBase64: base64,
-        }),
-      });
-
-      if (!res.ok) {
-        console.warn(
-          `[scan] DeepSeek scan failed (HTTP ${res.status}); falling back to on-device OCR.` +
-            (res.status === 503 ? ' Is DEEPSEEK_API_KEY set?' : '')
-        );
-        return this.fallback.read(image, categories, onProgress);
-      }
-
-      const json = (await res.json()) as { ok?: boolean; receipt?: ProxyReceiptPayload };
-      if (!json.ok || !json.receipt) {
-        console.warn('[scan] DeepSeek returned no receipt data; falling back to on-device OCR.');
-        return this.fallback.read(image, categories, onProgress);
-      }
-
-      onProgress?.(100);
-      return mapDeepSeekToParsedReceipt(json.receipt, categories);
-    } catch {
-      return this.fallback.read(image, categories, onProgress);
+    const json = (await res.json()) as { ok?: boolean; receipt?: ProxyReceiptPayload };
+    if (!json.ok || !json.receipt) {
+      throw new Error('DeepSeek scan returned no receipt data');
     }
+
+    onProgress?.(100);
+    return mapDeepSeekToParsedReceipt(json.receipt, categories);
   }
 }

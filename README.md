@@ -15,9 +15,8 @@ npm run test:e2e   # Run Playwright E2E tests at 390x844
 ## Architecture & Adapters
 
 - **Database (`src/data/repositories`)**: Local-first IndexedDB storage via Dexie (`MiskinoDB` v2 in `src/data/db.ts`) behind repository interfaces (`src/data/repositories/interfaces.ts`), so a cloud backend (such as Supabase) can be swapped in without modifying UI components.
-- **OCR (`src/adapters/ocr`)**: Receipt scanning is powered by DeepSeek Vision (`deepseek-flash`, non-thinking mode) behind the `ReceiptReader` adapter interface, with on-device Tesseract.js fallback (`ScannerV2ReceiptReader`) when offline or when the API fails. The final total is always derived from the extracted components (`items − discount + tax + service charge + delivery fee`), not a hard-coded number.
+- **OCR (`src/adapters/ocr`)**: Receipt scanning is powered by DeepSeek Vision (`deepseek-flash`, non-thinking mode) behind the `ReceiptReader` adapter interface. There is no on-device OCR fallback — if the DeepSeek API fails, the scan shows an error. The final total is always derived from the extracted components (`items − discount + tax + service charge + delivery fee`), not a hard-coded number.
   - Server endpoint: `api/scan-receipt.ts` → `server/deepseekReceipt.ts` (uses a single `DEEPSEEK_API_KEY`).
-  - Offline/local fallback: Tesseract.js (`ScannerV2ReceiptReader`).
 
 ## Environment Variables
 

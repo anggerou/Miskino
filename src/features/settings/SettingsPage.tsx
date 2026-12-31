@@ -20,9 +20,7 @@ import { useAuthStore } from '../../stores/useAuthStore';
 import { useDataStore } from '../../stores/useDataStore';
 import {
   getNewTabNavigationEnabled,
-  getScannerV2Enabled,
   setNewTabNavigationEnabled,
-  setScannerV2Enabled,
 } from '../../config/featureFlags';
 import { resetLearnedCorrections } from '../../data/learnedCorrections';
 import { useUiStore } from '../../stores/useUiStore';
@@ -52,7 +50,6 @@ export function SettingsPage() {
 
   const [profileOpen, setProfileOpen] = useState(false);
   const [newTabNav, setNewTabNav] = useState(() => getNewTabNavigationEnabled());
-  const [scannerV2, setScannerV2] = useState(() => getScannerV2Enabled());
   const [exportOpen, setExportOpen] = useState(false);
   const [clearOpen, setClearOpen] = useState(false);
   const [changePassOpen, setChangePassOpen] = useState(false);
@@ -285,23 +282,6 @@ export function SettingsPage() {
             </div>
 
             <div className="min-h-[56px] px-xl py-xs flex items-center justify-between gap-md">
-              <div className="flex flex-col min-w-0">
-                <span className="font-body text-body-lg">Enhanced receipt scanner (V2)</span>
-                <span className="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                  On-device preprocessing &amp; math check
-                </span>
-              </div>
-              <ToggleSwitch
-                checked={scannerV2}
-                onChange={(v) => {
-                  setScannerV2(v);
-                  setScannerV2Enabled(v);
-                }}
-                ariaLabel="Toggle enhanced receipt scanner V2"
-              />
-            </div>
-
-            <button
               type="button"
               onClick={() => {
                 resetLearnedCorrections(authUser?.id ?? 'guest');
