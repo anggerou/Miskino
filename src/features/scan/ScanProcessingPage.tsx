@@ -25,7 +25,8 @@ export function ScanProcessingPage() {
     }
 
     let cancelled = false;
-    async function runOcr() {
+    async function runScan() {
+      setScanError(null);
       try {
         const reader = getReceiptReader();
         const result = await reader.read(compressed!.blob, categories, (pct) => {
@@ -34,6 +35,7 @@ export function ScanProcessingPage() {
         if (cancelled) return;
         setParsed(result);
         if (result.unreadable) {
+          setScanError('No readable total or items were found in that photo.');
           navigate('/scan/error', { replace: true });
         } else {
           navigate('/scan/result', { replace: true });
@@ -46,11 +48,11 @@ export function ScanProcessingPage() {
       }
     }
 
-    void runOcr();
+    void runScan();
     return () => {
       cancelled = true;
     };
-  }, [compressed, categories, navigate, setParsed]);
+  }, [compressed, categories, navigate, setParsed, setScanError]);
 
   return (
     <div className="min-h-[100dvh] w-full px-page pt-safe pb-safe flex flex-col justify-between gap-lg">
@@ -74,9 +76,9 @@ export function ScanProcessingPage() {
         <div className="flex flex-col items-center text-center gap-sm w-full max-w-[280px]">
           <h2 className="font-headline text-headline-md">Reading your receipt...</h2>
           <p className="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
-            Finding the store, total, and items
+            Sending it to DeepSeek AI to find the store, items, and total
           </p>
-          <ProgressBar value={progress} ariaLabel="OCR reading progress" className="mt-sm" />
+          <ProgressBar value={progress} ariaLabel="Receipt reading progress" className="mt-sm" />
           <span className="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">
             {progress}%
           </span>

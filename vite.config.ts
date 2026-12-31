@@ -17,27 +17,22 @@ function localApiDevPlugin(): Plugin {
         req.on('end', async () => {
           try {
             const raw = Buffer.concat(chunks).toString('utf8');
-            const body = raw ? JSON.parse(raw) : {};
+            const headers = new Headers();
+            for (const [key, value] of Object.entries(req.headers)) {
+              if (Array.isArray(value)) headers.set(key, value.join(', '));
+              else if (typeof value === 'string') headers.set(key, value);
+            }
+            const method = req.method ?? 'GET';
+            const request = new Request(`http://localhost${req.url ?? '/api/scan-receipt'}`, {
+              method,
+              headers,
+              body: method === 'GET' || method === 'HEAD' ? undefined : raw,
+            });
             const { default: handler } = await import('./api/scan-receipt');
-            const mockRes = {
-              statusCode: 200,
-              status(code: number) {
-                this.statusCode = code;
-                res.statusCode = code;
-                return this;
-              },
-              setHeader(name: string, value: string) {
-                res.setHeader(name, value);
-              },
-              json(data: unknown) {
-                res.setHeader('Content-Type', 'application/json');
-                res.end(JSON.stringify(data));
-              },
-              end() {
-                res.end();
-              },
-            };
-            await handler({ method: req.method, headers: req.headers, body }, mockRes);
+            const response = await handler(request);
+            res.statusCode = response.status;
+            response.headers.forEach((value, key) => res.setHeader(key, value));
+            res.end(await response.text());
           } catch (err) {
             res.statusCode = 500;
             res.setHeader('Content-Type', 'application/json');

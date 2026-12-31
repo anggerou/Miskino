@@ -1,4 +1,4 @@
-import { compressReceiptImage } from './imageCompress';
+import { compressReceiptImage, type CompressedImageResult } from './imageCompress';
 import type { ReceiptReader } from './ReceiptReader';
 import type { ParsedReceipt, ReceiptUncertainField } from '../../domain/receiptParser';
 import { applyLearnedMerchant } from '../../data/learnedCorrections';
@@ -6,7 +6,8 @@ import { todayIso } from '../../domain/dates';
 import { generateId } from '../../domain/money';
 import type { Category, ReceiptLineItem } from '../../domain/types';
 
-interface ProxyReceiptPayload {
+/** Shape returned by `/api/scan-receipt` (DeepSeek Vision extraction). */
+export interface DeepSeekReceiptPayload {
   merchant: string | null;
   date: string | null;
   items: Array<{ name: string; quantity: number; unitPrice: number; subtotal: number }>;
@@ -20,11 +21,10 @@ interface ProxyReceiptPayload {
 }
 
 /**
- * Total is always DERIVED from the receipt components:
+ * Grand total is always DERIVED from the receipt components:
  *   total = Σ items − discount + tax + serviceCharge + deliveryFee
  * The AI-reported `total` is only used as a cross-check (and as a fallback when
- * no line items could be extracted at all). This avoids trusting a single
- * hard-coded number.
+ * no line items could be extracted at all), never trusted blindly.
  */
 export function computeReceiptTotal(params: {
   itemsSum: number;
@@ -38,7 +38,7 @@ export function computeReceiptTotal(params: {
 }
 
 export function mapDeepSeekToParsedReceipt(
-  data: ProxyReceiptPayload,
+  data: DeepSeekReceiptPayload,
   categories: Category[],
   now: Date = new Date()
 ): ParsedReceipt {
@@ -60,7 +60,8 @@ export function mapDeepSeekToParsedReceipt(
   const serviceAmount = Math.max(0, Math.round(data.serviceCharge ?? 0));
   const discountAmount = Math.max(0, Math.round(data.discount ?? 0));
   const deliveryAmount = Math.max(0, Math.round(data.deliveryFee ?? 0));
-  const aiTotal = data.total !== null && data.total !== undefined ? Math.max(0, Math.round(data.total)) : null;
+  const aiTotal =
+    data.total !== null && data.total !== undefined ? Math.max(0, Math.round(data.total)) : null;
 
   const itemsSum = items.reduce((acc, i) => acc + i.lineTotal, 0);
   const computedTotal = computeReceiptTotal({
@@ -75,7 +76,6 @@ export function mapDeepSeekToParsedReceipt(
   // Only fall back to the AI/printed total when nothing could be itemized.
   const totalAmount = items.length > 0 ? computedTotal : aiTotal ?? 0;
 
-  // Cross-check calculated total against the printed total (if the AI read one).
   const reconciled =
     items.length === 0
       ? aiTotal !== null && aiTotal > 0
@@ -139,8 +139,28 @@ function blobToBase64(blob: Blob): Promise<string> {
   });
 }
 
+/** Keep the base64 payload comfortably below serverless request-body limits. */
+const MAX_BASE64_CHARS = 1_200_000;
+
+async function compressForUpload(image: Blob): Promise<CompressedImageResult> {
+  let compressed = await compressReceiptImage(image, 1280, 0.78);
+  let base64 = await blobToBase64(compressed.blob);
+
+  const presets: Array<[number, number]> = [
+    [1024, 0.72],
+    [900, 0.64],
+    [720, 0.55],
+  ];
+  for (const [maxEdge, quality] of presets) {
+    if (base64.length <= MAX_BASE64_CHARS) break;
+    compressed = await compressReceiptImage(image, maxEdge, quality);
+    base64 = await blobToBase64(compressed.blob);
+  }
+  return compressed;
+}
+
 export class DeepSeekReceiptReader implements ReceiptReader {
-  readonly name = 'deepseek-vision-proxy';
+  readonly name = 'deepseek-vision';
 
   async read(
     image: Blob,
@@ -148,20 +168,8 @@ export class DeepSeekReceiptReader implements ReceiptReader {
     onProgress?: (progressPct: number) => void
   ): Promise<ParsedReceipt> {
     onProgress?.(15);
-    // Compress down until the base64 payload is small enough for a serverless request body.
-    let compressed = await compressReceiptImage(image, 1280, 0.78);
-    let base64 = await blobToBase64(compressed.blob);
-    const MAX_BASE64 = 1_400_000; // ~1 MB binary
-    const fallbackPresets: Array<[number, number]> = [
-      [1024, 0.7],
-      [900, 0.62],
-      [720, 0.55],
-    ];
-    for (const [maxEdge, quality] of fallbackPresets) {
-      if (base64.length <= MAX_BASE64) break;
-      compressed = await compressReceiptImage(image, maxEdge, quality);
-      base64 = await blobToBase64(compressed.blob);
-    }
+    const compressed = await compressForUpload(image);
+    const base64 = await blobToBase64(compressed.blob);
 
     onProgress?.(45);
     const res = await fetch('/api/scan-receipt', {
@@ -174,18 +182,17 @@ export class DeepSeekReceiptReader implements ReceiptReader {
     });
 
     if (!res.ok) {
-      let bodyError = '';
+      let detail = '';
       try {
         const body = (await res.json()) as { error?: string };
-        if (body?.error) bodyError = ` — ${body.error}`;
+        if (body?.error) detail = ` — ${body.error}`;
       } catch {
-        // ignore non-JSON error body
+        // non-JSON error body
       }
-      const detail = res.status === 503 ? ' (DEEPSEEK_API_KEY not configured on the server)' : '';
-      throw new Error(`DeepSeek scan failed: HTTP ${res.status}${detail}${bodyError}`);
+      throw new Error(`DeepSeek scan failed: HTTP ${res.status}${detail}`);
     }
 
-    const json = (await res.json()) as { ok?: boolean; receipt?: ProxyReceiptPayload };
+    const json = (await res.json()) as { ok?: boolean; receipt?: DeepSeekReceiptPayload };
     if (!json.ok || !json.receipt) {
       throw new Error('DeepSeek scan returned no receipt data');
     }
